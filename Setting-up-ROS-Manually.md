@@ -8,3 +8,9 @@ curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo ap
 sudo apt update
 sudo apt install ros-noetic-desktop-full
 ```
+
+Also install the new version of `catkin`
+```
+sudo apt install python3-catkin-tools
+```
+Note: Many tutorials say use `catkin_make` use `catkin build` instead
