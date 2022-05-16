@@ -13,7 +13,7 @@ ROS is an open source framework for developing robotics software. It is short fo
 
 ROS is the standard for research in robotics and there is a huge, very active community behind it. This also means there are lots of online resources to learn about ROS. 
 
-## FAQ about ROS
+## FAQs about ROS
 Q: Are we limited to only using ROS libraries and packages since we are using ROS? 
 
 A: No. ROS provides packages for many common robotics libraries so that they can be used with ROS easily. In some cases, these libraries even provide nodes that can be executed and used. A great example of this is the ARUCO library and OpenCV. We could install OpenCV as usual, link it with Catkin, and make use of the ARUCO functions in our code. However, the ROS package for ARUCO actually provides a node that subscribes to camera images and outputs detections, which lets the user avoid even writing code. 
