@@ -42,6 +42,7 @@ if __name__ == '__main__':
 
 
 Q. How does the interprocess communication actually work? 
+
 A. It is implemented via UDP. There is a ROS master server which is configured by the enviornment variable `ROS_MASTER_URI` which by default is set to `localhost`. Each device must specify its `ROS_IP` and connect to the master server, which knows about the various channels of information and the running nodes across devices. 
  
 
