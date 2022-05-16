@@ -11,7 +11,7 @@ Another thing to be aware of is launch files. Launch files are an XML specificat
 * `rostopic list` shows you all the topics. You can get further info about topics like the message type with other `rostopic` commands. 
 * `rosrun <package-name> <node>` will run a particular node from the specified package 
 * `roslaunch <package-name> <launchfile>` will run a particular launch file in the specified package 
-* `roscd <package>` will show you where a package actually lives on your system 
+* `roscd <package>` will navigate to where a package actually lives on your system 
 * `apt install ros-<version>-<package>` will let you install existing ROS packages that are in the package repositories. For example, `apt install ros-noetic-moveit` installs the moveit package for ROS1 on Ubuntu 20.04. Note that some packages are not in the repositories and will have to be built from sources. More on this later. 
 * `rosrun rqt_tf_tree rqt_tf_tree` shows the hierarchy of defined transformations 
 
