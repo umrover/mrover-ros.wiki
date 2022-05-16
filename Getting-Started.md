@@ -1,4 +1,8 @@
+## Operating Systems and Requirements
+
+You will need roughly X amount of space. 
+
 ## Install ROS
 
 
-## Setup a dev environment 
+## Setup MRover codebase 
