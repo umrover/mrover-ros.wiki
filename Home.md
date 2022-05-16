@@ -18,6 +18,9 @@ Q: Are we limited to only using ROS libraries and packages since we are using RO
 
 A: No. ROS provides packages for many common robotics libraries so that they can be used with ROS easily. In some cases, these libraries even provide nodes that can be executed and used. A great example of this is the ARUCO library and OpenCV. We could install OpenCV as usual, link it with Catkin, and make use of the ARUCO functions in our code. However, the ROS package for ARUCO actually provides a node that subscribes to camera images and outputs detections, which lets the user avoid even writing code. 
 
+Q: What about vice versa? Can ROS libraries be used outside of ROS?
+
+A: Not always. A lot of ROS libraries fundamentally rely on the infrastructure of ROS itself, and thus can only be used with ROS. This means that by using ROS we gain access to a wealth of really great software that top robotics researchers have developed. 
 
 Q. What does it mean for a program to be a "ROS program"? 
 
