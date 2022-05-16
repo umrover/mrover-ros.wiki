@@ -14,6 +14,8 @@ Another thing to be aware of is launch files. Launch files are an XML specificat
 * `roscd <package>` will show you where a package actually lives on your system 
 * `apt install ros-<version>-<package>` will let you install existing ROS packages that are in the package repositories. For example, `apt install ros-noetic-moveit` installs the moveit package for ROS1 on Ubuntu 20.04. Note that some packages are not in the repositories and will have to be built from sources. More on this later. 
 
+## The whole setup.bash thing
+
 ## Catkin workspaces 
 
 ## URDFs 
