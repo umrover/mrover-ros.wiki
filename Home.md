@@ -13,4 +13,15 @@ ROS is an open source framework for developing robotics software. It is short fo
 
 ROS is the standard for research in robotics and there is a huge, very active community behind it. This also means there are lots of online resources to learn about ROS. 
 
+## FAQ about ROS
+Q: Are we limited to only using ROS libraries and packages since we are using ROS? 
+A: No. Ros 
+
+Q. What does it mean for a program to be a "ROS program"? 
+A. Typically this would mean that the program is connected to the ROS network 
+
+Q. How does the interprocess communication actually work? 
+A. It is implemented via UDP. There is a ROS master server which is configured by the enviornment variable `ROS_MASTER_URI` which by default is set to `localhost`. Each device must specify its `ROS_IP` and connect to the master server, which knows about the various channels of information and the running nodes across devices. 
+ 
+
 
