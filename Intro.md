@@ -15,3 +15,11 @@ Another thing to be aware of is launch files. Launch files are an XML specificat
 * `apt install ros-<version>-<package>` will let you install existing ROS packages that are in the package repositories. For example, `apt install ros-noetic-moveit` installs the moveit package for ROS1 on Ubuntu 20.04. Note that some packages are not in the repositories and will have to be built from sources. More on this later. 
 
 ## Catkin workspaces 
+
+## URDFs 
+
+## Robot State and Joint State Publishers 
+
+## RViz 
+
+## Gazebo 
