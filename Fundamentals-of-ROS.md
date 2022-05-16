@@ -23,6 +23,8 @@ Another thing to be aware of is launch files. Launch files are an XML specificat
 
 ## Robot State and Joint State Publishers 
 
+## TF
+
 ## RViz 
 
 ## Gazebo 
