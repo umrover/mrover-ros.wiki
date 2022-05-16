@@ -2,7 +2,7 @@ Welcome to the Wiki for MRover's Autonomy ROS Package.
 
 
 ## What is ROS? 
-ROS is an open source framework for developing robotics software. It is short for robot operating system, but it is not truly an operating system like Ubuntu or Windows. Instead it is "middle-ware" that provides some common things needed for a robotic system. Robots typically run many pieces of software ranging from high level autonomy like computer vision to lower level software like device drivers and control loops. In many cases, this software is even distributed across computing devices such as on peripheral microelectronics driving sensors offboard a main computer or on high powered servers communicating with onboard computers via radio. ROS provides the following capabilities: 
+ROS is an open source framework for developing robotics software. It is short for robot operating system, but it is not truly an operating system like Ubuntu or Windows. Instead it is "middle-ware" that provides some common things needed for a robotic system. Robots typically run many pieces of software ranging from high level autonomy like computer vision to lower level software like device drivers and control loops. In many cases, this software is even distributed across computing devices such as on peripheral microcontrollers driving sensors or on high powered servers communicating with onboard computers via radio. ROS provides the following capabilities: 
 * Interprocess communication via publisher-subscriber model 
 * Communication between distributed processes over serial, network, and other types of connections
 * Its own build system (Catkin) that isolates build environments and provides simple dependency resolution 
