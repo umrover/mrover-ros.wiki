@@ -1,5 +1,4 @@
-# Making a Workspace
-Fill in later, put information about running Docker container
+## Install ROS
 
-# View rover
-`roslaunch mrover minimal.launch`
+
+## Setup a dev environment 
