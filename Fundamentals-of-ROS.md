@@ -23,6 +23,7 @@ For ROS packages that are not packaged with apt we can instead build them from s
 2. `cd mrover-catkin`
 3. `mkdir src`
 4. `catkin init` 
+5. `git clone git@github.com:niwhsa9/mrover.git` into `src`
 5. `catkin build`
 At this point, you should see that catkin has generated some new directories. The build directory contains 
 * `src` which is where you should clone packages you want to develop with
