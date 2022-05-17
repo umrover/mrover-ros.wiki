@@ -11,7 +11,7 @@ ROS is an open source framework for developing robotics software. It is short fo
 * Fantastic tooling and infastructure for things like IK, motion planning, visualization, and localization 
 * Much more 
 
-ROS is the standard for research in robotics and there is a huge, very active community behind it. This also means there are lots of online resources to learn about ROS. 
+ROS is the standard ecosystem for research in robotics and there is a huge, very active community behind it. This also means there are lots of online resources to learn about ROS. 
 
 ## FAQs about ROS
 Q: Are we limited to only using ROS libraries and packages since we are using ROS? 
@@ -20,7 +20,7 @@ A: No. ROS provides packages for many common robotics libraries so that they can
 
 Q: What about vice versa? Can ROS libraries be used outside of ROS?
 
-A: Not always. A lot of ROS libraries fundamentally rely on the infrastructure of ROS itself, and thus can only be used with ROS. This means that by using ROS we gain access to a wealth of really great software that top robotics researchers have developed. 
+A: Not always. A lot of ROS libraries fundamentally rely on the infrastructure of ROS itself, and thus can only be used with ROS. This means that by using ROS we gain access to a wealth of really great software that top robotics researchers have developed that we can't use otherwise. 
 
 Q. What does it mean for a program to be a "ROS program"? 
 
