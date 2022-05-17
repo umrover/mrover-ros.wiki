@@ -18,6 +18,22 @@ Another thing to be aware of is launch files. Launch files are an XML specificat
 ## The whole setup.bash thing
 
 ## Catkin workspaces 
+For ROS packages that are not packaged with apt we can instead build them from source. This is also the workflow for our Mrover package since we are always actively developing and are not creating releases. ROS packages must be built in a catkin workspace, which is a special directory structure that the catkin build system uses. A brand new catkin workspace can be created by the following:
+1. `mkdir mrover-catkin` (or whatever you want to call the workspace) 
+2. `cd mrover-catkin`
+3. `mkdir src`
+4. `catkin init` 
+5. `catkin build`
+At this point, you should see that catkin has generated some new directories. The build directory contains 
+* `src` which is where you should clone packages you want to develop with
+* `build` which has files for the build system 
+* `devel` which is where targets go and has a very specific directory structure 
+
+To start developing a package, simply clone the package directory into `src` and run `catkin build`. Note that catkin build invokes the compiler and some other catkin initialization for your package. For python packages you do not have to catkin build for each change to `.py` files since python is interpreted. 
+
+In order to actually execute code in your workspace you must run `source devel/setup.bash`. This sets environment variables like `PYTHON_PATH` to point toward the devel directory so that your code can correctly resolve dependencies. It is important to do this each time you want to run code in the workspace. Note that once you've sourced the `setup.bash` you can do things like `rosrun mrover navigation.py` and ROS is aware of the `mrover` package. 
+
+One useful thing about catkin workspaces is that they provide isolation. Because we have to source the setup.bash for each indiviudal workspace, I could have different versions of the same package in different catkin workspaces for different projects without them interfering with each other. 
 
 ## URDFs 
 
