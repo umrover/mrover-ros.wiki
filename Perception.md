@@ -4,7 +4,7 @@ We use a modified version of the [aruco_detect](http://wiki.ros.org/aruco_detect
 
 ![image](https://user-images.githubusercontent.com/20666629/168959240-7a4b6670-731c-42c0-8a82-066cf0825432.png)
 
-We then publish the tags to the ![tf](http://wiki.ros.org/tf) tree. 
+We then publish the tags to the [tf](http://wiki.ros.org/tf) tree.
 
 ## Visual Odometery
 
