@@ -1,8 +1,10 @@
 ## ARUCO 
 
-We use a modified version of the [aruco_detect](http://wiki.ros.org/aruco_detect) package to detect AR tags. [OpenCV](https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html) is used to run detection on the camera stream. This gives us information about where the tag is in pixel space, specifically its four corners. We can then fuse this with point cloud data, which gives us the xyz position for any given pixel relative to the camera. So we query the pointcloud at the center of the marker and thus find its transform relative to the rover.
+We use a modified version of the [aruco_detect](http://wiki.ros.org/aruco_detect) package to detect AR tags. [OpenCV](https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html) is used to run detection on the camera stream. This gives us information about where the tag is in pixel space, specifically its four corners. We can then fuse this with point cloud data, which gives us the xyz position for any given pixel relative to the camera. Specifically, we query the pointcloud at the center of the marker and thus find its transform relative to the rover.
 
 ![image](https://user-images.githubusercontent.com/20666629/168959240-7a4b6670-731c-42c0-8a82-066cf0825432.png)
+
+We then publish the tags to the ![tf](http://wiki.ros.org/tf) tree. 
 
 ## Visual Odometery
 
