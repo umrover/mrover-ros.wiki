@@ -1,5 +1,7 @@
 ## Representing Poses
-Representation of poses is a very important topic in robotics. While it might seem simple to pass around state variables like three Euler angles and a three element position vector for attitude, this will quickly lead to some serious pitfalls. For one thing, we will often be manipulating poses and passing around this many variables is messy. However, the larger issue with this simplistic representation is that it does not lend itself well to certain tasks. 
+
+### Pose
+An object's pose refers to both its position and orientation in space. Representation of poses is a very important topic in robotics. While it might seem simple to pass around state variables like three Euler angles and a three element position vector for attitude, this will quickly lead to some serious pitfalls. For one thing, we will often be manipulating poses and passing around this many variables is messy. However, the larger issue with this simplistic representation is that it does not lend itself well to certain tasks. 
 
 ### Motivating example
 
@@ -8,15 +10,19 @@ Lets say I'm trying to compute a target orientation for the robot relative to th
 How do I compose these rotations? If I just add them up and modulo by 360 I will produce a nonsense result. Instead, I will need to write dozens of lines of confusing conditional logic to handle a variety of wrap around cases, axis flips, and frame conversions to make summing headings like this possible. On the other hand, lets say we were to represent all of these angles as matrices clearly denoted with their parent frame. Here, we use the notation $R_{object}^{parent}$. Now I can compute the composition as follows:
 $R_{target}^{world} = R_{rover}^{world} R_{camera}^{rover} R^{target}_{camera}$
 
-This is not only much easier to read, but it is also extremely computationally efficient due to the existence of hardware optimized matrix routines. 
+This is not only much easier to read, but it is also extremely computationally efficient due to the existence of hardware optimized matrix routines. The point of this example is to highlight how we need to be flexible in our representation of poses. While Euler angles may be nice to print out for a user to debug, they are often not good for internal state-keeping or operations.
+
+### SE(3)
+Extending on the above example even further, there are many representations of rotations. There are matrices, quaternions, euler angles, and Rodrigues vectors. Depending on what you are doing, there is likely an optimal representation. All of these representations are a way to encode information about a 3D rotation. In formal terms, they are all a way to represent an element of the SO3 group*, which is the group of all 3D rotations. 
+
+To represent position, we use the R^3 group which you might be familiar with already. This is just the group of all 3-vectors. 
+
+Poses are a combination of position and rotation, and thus belong to the group of R3 x SO3. This combination is so common that it has a name of its own. That group is the special euclidean group denoted as SE(3). You can think of it as the set of all possible 3D poses.
+
+We created the `SE3` class in order to represent 3D poses and provide the power to request different representations of the same rotation on the fly. This is essentially just a wrapper class around ROS's own geometry_msgs/Pose that provides utility functions for common operations on poses. See the docstrings in SE3.py for details on creating and using `SE3` objects.
 
 ### Quaternions
 A quaternion is a 4 element vector [x,y,z,w] used to represent the orientation of an object in 3D space.
 
-### Pose
-An object's pose refers to both its position and orientation in space.
 
-### SE(3)
-The Special Euclidean group in 3 dimensions, denoted as SE(3), is a topological space consisting of 3D rotations and translations. You can think of it as the set of all possible 3D poses (?).
 
-We created the `SE3` class in order to represent 3D poses. This is essentially just a wrapper class around ROS's own geometry_msgs/Pose that provides utility functions for common operations on poses. See the docstrings in SE3.py for details on creating and using `SE3` objects.
