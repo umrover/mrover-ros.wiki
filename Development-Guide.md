@@ -9,7 +9,7 @@ Lets say I'm trying to compute a target orientation for the robot relative to th
 
 How do I compose these rotations? If I just add them up and modulo by 360 I will produce a nonsense result. Instead, I will need to write dozens of lines of confusing conditional logic to handle a variety of wrap around cases, axis flips, and frame conversions to make summing headings like this possible. On the other hand, lets say we were to represent all of these angles as matrices clearly denoted with their parent frame. Here, we use the notation $R_{object}^{parent}$. Now I can compute the composition as follows:
 
-![CodeCogsEqn](https://user-images.githubusercontent.com/10037572/172074089-dee9dc21-3968-4228-bf89-d703981540f7.png)
+![CodeCogsEqn (1)](https://user-images.githubusercontent.com/10037572/172074100-fa816cf6-5b1b-4211-9cd9-74f18feb88e0.png)
 
 
 This is not only much easier to read, but it is also extremely computationally efficient due to the existence of hardware optimized matrix routines. The point of this example is to highlight how we need to be flexible in our representation of poses. While Euler angles may be nice to print out for a user to debug, they are often not good for internal state-keeping or operations.
