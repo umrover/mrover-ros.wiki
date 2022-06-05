@@ -1,7 +1,7 @@
 ## Representing Poses
 
 ### Pose
-An object's pose refers to both its position and orientation in space. Representation of poses is a very important topic in robotics. While it might seem simple to pass around state variables like three Euler angles and a three element position vector for attitude, this will quickly lead to some serious pitfalls. For one thing, we will often be manipulating poses and passing around this many variables is messy. However, the larger issue with this simplistic representation is that it does not lend itself well to certain tasks. 
+An object's pose refers to both its position and orientation in space. Representation of poses is a very important topic in robotics. While it might seem simple to pass around state variables like three Euler angles and a three element position vector, this will quickly lead to some serious pitfalls. For one thing, we will often be manipulating poses and passing around this many variables is messy. However, the larger issue with this simplistic representation is that it does not lend itself well to certain tasks. 
 
 ### Motivating example
 
