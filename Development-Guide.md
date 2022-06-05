@@ -8,7 +8,9 @@ An object's pose refers to both its position and orientation in space. Represent
 Lets say I'm trying to compute a target orientation for the robot relative to the world coordinate frame. In particular, I have a target angle from perception relative to the frame of the camera, the current angle of the rover relative to the global frame, and the current angle of the Camera's gimbal relative relative to the frame of the rover. However, heres the catch: all these angles are measured slightly differently. The GPS returns an angle from [-180, 180], the gimbal angle is between [0, 360], and the target angle is from [-90, 90]. Worse yet, the target angle is actually measured in a left handed coordinate system meaning the positive angle is achieved by going clockwise. 
 
 How do I compose these rotations? If I just add them up and modulo by 360 I will produce a nonsense result. Instead, I will need to write dozens of lines of confusing conditional logic to handle a variety of wrap around cases, axis flips, and frame conversions to make summing headings like this possible. On the other hand, lets say we were to represent all of these angles as matrices clearly denoted with their parent frame. Here, we use the notation $R_{object}^{parent}$. Now I can compute the composition as follows:
-$R_{target}^{world} = R_{rover}^{world} R_{camera}^{rover} R^{target}_{camera}$
+
+![CodeCogsEqn](https://user-images.githubusercontent.com/10037572/172074089-dee9dc21-3968-4228-bf89-d703981540f7.png)
+
 
 This is not only much easier to read, but it is also extremely computationally efficient due to the existence of hardware optimized matrix routines. The point of this example is to highlight how we need to be flexible in our representation of poses. While Euler angles may be nice to print out for a user to debug, they are often not good for internal state-keeping or operations.
 
@@ -22,7 +24,8 @@ Poses are a combination of position and rotation, and thus belong to the group o
 We created the `SE3` class in order to represent 3D poses and provide the power to request different representations of the same rotation on the fly. This is essentially just a wrapper class around ROS's own geometry_msgs/Pose that provides utility functions for common operations on poses. See the docstrings in SE3.py for details on creating and using `SE3` objects.
 
 ### Quaternions
-A quaternion is a 4 element vector [x,y,z,w] used to represent the orientation of an object in 3D space.
+A quaternion is a 4
+ element vector [x,y,z,w] used to represent the orientation of an object in 3D space.
 
 
 
