@@ -17,7 +17,7 @@ This is not only much easier to read, but it is also extremely computationally e
 ### SE(3)
 Extending on the above example even further, there are many representations of rotations. There are matrices, quaternions, euler angles, and Rodrigues vectors. Depending on what you are doing, there is likely an optimal representation. All of these representations are a way to encode information about a 3D rotation. In formal terms, they are all a way to represent an element of the SO3 group*, which is the group of all 3D rotations. 
 
-To represent position, we use the R^3 group which you might be familiar with already. This is just the group of all 3-vectors. 
+To represent position, we use the R^3 group which you might be familiar with already. This is just the group of all 3-vectors, or the group of all 3D translations. 
 
 Poses are a combination of position and rotation, and thus belong to the group of R3 x SO3. This combination is so common that it has a name of its own. That group is the special euclidean group denoted as SE(3). You can think of it as the set of all possible 3D poses.
 
