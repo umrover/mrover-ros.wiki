@@ -1,5 +1,14 @@
 ## Representing Poses
-First, some backround information:
+Representation of poses is a very important topic in robotics. While it might seem simple to pass around state variables like three Euler angles and a three element position vector for attitude, this will quickly lead to some serious pitfalls. For one thing, we will often be manipulating poses and passing around this many variables is messy. However, the larger issue with this simplistic representation is that it does not lend itself well to certain tasks. 
+
+### Motivating example
+
+Lets say I'm trying to compute a target orientation for the robot relative to the world coordinate frame. In particular, I have a target angle from perception relative to the frame of the camera, the current angle of the rover relative to the global frame, and the current angle of the Camera's gimbal relative relative to the frame of the rover. However, heres the catch: all these angles are measured slightly differently. The GPS returns an angle from [-180, 180], the gimbal angle is between [0, 360], and the target angle is from [-90, 90]. Worse yet, the target angle is actually measured in a left handed coordinate system meaning the positive angle is achieved by going clockwise. 
+
+How do I compose these rotations? If I just add them up and modulo by 360 I will produce a nonsense result. Instead, I will need to write dozens of lines of confusing conditional logic to handle a variety of wrap around cases, axis flips, and frame conversions to make summing headings like this possible. On the other hand, lets say we were to represent all of these angles as matrices clearly denoted with their parent frame. Here, we use the notation $R_{object}^{parent}$. Now I can compute the composition as follows:
+$R_{target}^{world} = R_{rover}^{world} R_{camera}^{rover} R^{target}_{camera}$
+
+This is not only much easier to read, but it is also extremely computationally efficient due to the existence of hardware optimized matrix routines. 
 
 ### Quaternions
 A quaternion is a 4 element vector [x,y,z,w] used to represent the orientation of an object in 3D space.
