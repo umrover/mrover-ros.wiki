@@ -22,7 +22,7 @@ We then publish the tags to the [tf](http://wiki.ros.org/tf) tree.
 
 ## Starter project: use OpenCV to detect the target
 
-### Glossary
+## Glossary
 
 - AruCo: Special pattern of black and white blocks that encode a number. Often times called a fiducial marker
 - OpenCV: A computer vision library
