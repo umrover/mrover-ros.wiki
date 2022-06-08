@@ -1,4 +1,14 @@
-## ARUCO 
+## ArUco
+
+### Overview
+
+ArUco markers (which are a type of fiducial markers) are special patterns than encode numbers:
+
+![image](https://user-images.githubusercontent.com/20666629/172561442-05b84fd3-aab9-4d5b-88d1-87579985dcff.png)
+
+Often time the course will have these placed around so we can orient our rover and execute a certain task.
+
+### Detection Method
 
 We use a modified version of the [aruco_detect](http://wiki.ros.org/aruco_detect) package to detect AR tags. [OpenCV](https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html) is used to run detection on the camera stream. This gives us information about where the tag is in pixel space, specifically its four corners. We can then fuse this with point cloud data, which gives us the xyz position for any given pixel relative to the camera. Specifically, we query the pointcloud at the center of the marker and thus find its transform relative to the rover.
 
@@ -11,3 +21,7 @@ We then publish the tags to the [tf](http://wiki.ros.org/tf) tree.
 ## Obstacle Detection 
 
 ## Starter project: use OpenCV to detect the target
+
+### Glossary
+
+OpenCV: A computer vision library
