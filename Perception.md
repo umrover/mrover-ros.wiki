@@ -25,8 +25,9 @@ We then publish the tags to the [tf](http://wiki.ros.org/tf) tree.
 ## Glossary
 
 - **AruCo**: Special pattern of black and white blocks that encode a number. Often times called a fiducial marker
-- **OpenCV**: A computer vision library
-- **Point Cloud**: A collection of 3D points that roughly describe a scene
 - **Stereo Camera**: A camera that uses [stereo rectification](https://en.wikipedia.org/wiki/Image_rectification) to produce point clouds
+- [**Zed 2i**](https://www.stereolabs.com/zed-2i/): The stereo camera that we use
+- [**OpenCV**](https://opencv.org/): A computer vision library
+- **Point Cloud**: A collection of 3D points that roughly describe a scene
 - **Odometry**: The "pose" of an object, in other words description of where it is in the world (usually position and rotation)
 - **Pixel Space (or Camera Space)**: x and y coordinates of where a pixel is in an image
