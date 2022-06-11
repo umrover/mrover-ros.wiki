@@ -1,3 +1,7 @@
 Representing Poses: 
 * Always represent pose with the `SE3` type from our library for internal states
-* Function signatures that require a pose should always have an SE3, this creates a unified interface for our libaries. Functions can internally unpack SE3 into the necessary forms for work
+* Function signatures that require a pose should always have an SE3, this creates a unified interface for our libraries. Functions can internally unpack SE3 into the necessary forms for work
+* It is worth noting that there is a semantic difference between the word "pose" and "transform", but they are mathematically related by the same object - an SE3. One could have the pose of an object in the world frame, which when thought of or applied as a transform is the transform from the object's frame to the world. For this reason, unlike the ROS messages, we have a single type for poses and transforms. 
+* Because of the fact that we do not distinguish between poses and transforms with the type, it is critical to follow a consistent naming convention to make it clear what a particular instance of `SE3` actually encodes. If you have a transform, name your variable like `{frameA}to{frameB}`. If you have a pose, name your variable `{frameA}in{frameB}`. Make sure to following the naming conventions of the language you are using. Here are some examples: 
+
+
