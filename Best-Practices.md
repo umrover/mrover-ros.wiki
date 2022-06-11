@@ -4,4 +4,9 @@ Representing Poses:
 * It is worth noting that there is a semantic difference between the word "pose" and "transform", but they are mathematically related by the same object - an SE3. One could have the pose of an object in the world frame, which when thought of or applied as a transform is the transform from the object's frame to the world. For this reason, unlike the ROS messages, we have a single type for poses and transforms. 
 * Because of the fact that we do not distinguish between poses and transforms with the type, it is critical to follow a consistent naming convention to make it clear what a particular instance of `SE3` actually encodes. If you have a transform, name your variable like `{frameA}to{frameB}`. If you have a pose, name your variable `{frameA}in{frameB}`. Make sure to following the naming conventions of the language you are using. Here are some examples: 
 
+Rover's pose in the world for python: 
+`rover_in_world = SE3(...)`
+
+Transformation from camera frame to rover base frame in C++
+`SE3 cameraToBase(...)`
 
