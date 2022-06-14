@@ -1,5 +1,5 @@
 # ESW
-This page will list all the systems that the ESW sub-team is responsible for.
+This page will list all the systems that the ESW sub-team must write code for.
 
 ## Motors
 ### Hardware
