@@ -2,4 +2,4 @@ Welcome to the MRover wiki! Please check out the right sidebar for specific info
 
 ## Important Links
 
-### [I want to jump in!](../2.-Install-ROS)
+### [I want to jump in!](./2.-Install-ROS)
