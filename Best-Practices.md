@@ -10,5 +10,5 @@ Rover's pose in the world for python:
 Transformation from camera frame to rover base frame in C++
 `SE3 cameraToBase(...)`
 
-## Misc.
-* Use [`ROS_INFO`, `ROS_WARN`, `ROS_ERROR`](http://wiki.ros.org/roscpp/Overview/Logging) etc. to print information to console
+## Logging
+* Use [`ROS_INFO`, `ROS_WARN`, `ROS_ERROR`](http://wiki.ros.org/roscpp/Overview/Logging) etc. to print information to console.
