@@ -13,3 +13,15 @@
     - To install use pip (`pip install isort pycodestyle flake8 pylint`)
     - While in the `src` directory run `isort .`, `pycodestyle . --max-line-length=119`, `pylint. --max-line-length=119`, etc.
 - If you are writing a function, *please use [type hinting](https://docs.python.org/3/library/typing.html) for the signature*. For other places, only use if necessary, for example a situation where the types are confusing.
+- Document your code! Use the reST standard specifically
+
+Here is a good concrete example:
+```python
+def pos_distance_to(self, p: SE3) -> float:
+    """
+    Get the euclidean distance from the position of this SE3 pose to the position of another SE3 pose.
+    :param p: another SE3 pose object
+    :returns: euclidean distance between the two SE3 poses
+    """
+    return np.linalg.norm(p.position_vector() - self.position_vector())
+```
