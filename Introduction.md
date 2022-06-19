@@ -6,10 +6,9 @@
 * You should NOT join if one of your primary reasons is that MRover will look good on your resume.
 
 ### What experience do I need to join MRover Software?
-* Prior experience is not required to join. However, if you are not familiar with programming languages like C++ or Python at least to the level of EECS 280, you have a serious learning curve ahead of you. Climbing this curve is your responsibility. We will guide you and provide resources to help you along, but you must take the initiative to learn on your own, including spending time outside of rover meetings.
+* Prior experience is not required to join, and we will do our best to help get you up to speed. If you do not have experience with programming languages like C++ or Python, there will be a sizable learning curve ahead of you, but it is manageable. We will guide you and provide resources to help you along. With that said, be prepared to take initiative for your own learning, and ask for help when you need it.
 * If you _are_ familiar with C++ and/or Python (or other languages/skills), you still must be ready to learn.
-* You are also responsible for learning how to use Git for version control. This is essential for contributing to our codebase. Once again, we will provide support as you go along, but you must be the driver of your own learning. Be sure to read the Git tutorials later on in this wiki!
-* Other prior knowledge, such as in robotics or specific fields, can be helpful but is of course not required upon joining.
+* Beyond programming languages, learning to use Git for version control is essential for contributing to our codebase. Again, we will help along the way, but you must put in effort to learn about Git. Be sure to read the Git tutorials later on in this wiki!
 
 ### What sort of traits and skills do I need to be successful in MRover Software? 
 This is an engineering project team, and the goal is to learn-by-doing. While senior members will teach and mentor as much as possible, ultimately they are not professors. 90% of what you get out of this will be self-taught. As such, you will get out of this exactly what you put into it. You need to be patient, curious, and determined. There is a lot to learn which can be overwhelming but you need to take the initiative to catch up and start contributing. If you have those character traits, you will be able to contribute a lot to the team in a relatively short amount of time!
