@@ -1,8 +1,8 @@
-Welcome to the MRover wiki!
+Welcome to the MRover wiki! This is the primary source of documentation and tutorials for MRover Software. Check out the right sidebar for specific information!
 
-This is the primary source of documentation and tutorials for MRover Software. In you've recently joined, make sure you have access to the Google Drive and Slack (ask a lead if you don't).
+In you've recently joined, make sure you have access to the Google Drive and Slack (ask a lead if you don't).
 
-If you haven't already, check out the right sidebar for specific information!
+If you notice any part of this wiki being out-of-date, conflicting with something else, or just unclear, please let a lead know.
 
 ## Important Links
 
