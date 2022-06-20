@@ -2,10 +2,10 @@ Welcome to the MRover wiki! This is the primary source of documentation and tuto
 
 In you've recently joined, make sure you have access to the Google Drive and Slack (ask a lead if you don't).
 
-If you notice any part of this wiki being out-of-date, conflicting with something else, or just unclear, please let a lead know.
+If you notice any part of this wiki being out-of-date, conflicting with something else, or just unclear, please let a lead know or open an issue with the documentation label. 
 
 ## Important Links
-
+* Check out the workflow intro: https://github.com/umrover/workflow-intros
 * [I want to jump in!](./2.-Install-ROS)
 
 ## Contact
