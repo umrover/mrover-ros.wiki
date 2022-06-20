@@ -16,7 +16,6 @@
 
 [Code Style](Code-Style)
 
-[3D Poses, Transforms, & Rotations](Intro-to-3D-Poses,-Transforms,-and-Rotations)
 
 
 ### Subteam-Specific Documentation
@@ -29,6 +28,7 @@
 
 #### Auton All 
 [Autonomy Overview](4.-Autonomy-Overview)
+[3D Poses, Transforms, & Rotations](Intro-to-3D-Poses,-Transforms,-and-Rotations)
 
 #### Navigation
 [Navigation](Navigation)
