@@ -22,12 +22,6 @@ Poses are a combination of position and rotation, and thus belong to the group o
 We created the `SE3` class in order to represent 3D poses and provide the power to request different representations of the same rotation on the fly. This is essentially just a wrapper class around ROS's own geometry_msgs/Pose that provides utility functions for common operations on poses. See the docstrings in SE3.py for details on creating and using `SE3` objects.
 
 ### Pose vs Transform 
-
-### Variable naming (make it clear) 
-
-### Quaternions
-A quaternion is a 4
- element vector [x,y,z,w] used to represent the orientation of an object in 3D space.
-
+While there is a semantic difference between a pose and a transform, mathematically we represent both with `SE3`. See best practices for more info on this. 
 
 
