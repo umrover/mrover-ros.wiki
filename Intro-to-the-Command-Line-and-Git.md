@@ -14,7 +14,7 @@ TODO: Possibly delete this section and just mention that bash should be easily a
 
 * [List of basic commands](https://www.educative.io/blog/bash-shell-command-cheat-sheet)
 * [List of keyboard shortcuts](https://www.howtogeek.com/howto/ubuntu/keyboard-shortcuts-for-bash-command-shell-for-ubuntu-debian-suse-redhat-linux-etc/)
-* [Intro to Vim](https://opensource.com/article/19/3/getting-started-vim)
+* [Intro to Vim](https://opensource.com/article/19/3/getting-started-vim) (This is optional, but super useful!) 
 
 # Git
 
