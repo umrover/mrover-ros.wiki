@@ -18,7 +18,6 @@
 
 [3D Poses, Transforms, & Rotations](Intro-to-3D-Poses,-Transforms,-and-Rotations)
 
-[Autonomy Overview](4.-Autonomy-Overview)
 
 ### Subteam-Specific Documentation
 
@@ -27,6 +26,9 @@
 
 #### Teleop
 [Teleop](Teleop)
+
+#### Auton All 
+[Autonomy Overview](4.-Autonomy-Overview)
 
 #### Navigation
 [Navigation](Navigation)
