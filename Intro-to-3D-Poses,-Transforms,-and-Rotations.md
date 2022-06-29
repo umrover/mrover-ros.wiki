@@ -19,7 +19,9 @@ To represent position, we use the R^3 group which you might be familiar with alr
 
 Poses are a combination of position and rotation, and thus belong to the group of R3 x SO3. This combination is so common that it has a name of its own. That group is the special euclidean group denoted as SE(3). You can think of it as the set of all possible 3D poses.
 
-We created the `SE3` class in order to represent 3D poses and provide the power to request different representations of the same rotation on the fly. This is essentially just a wrapper class around ROS's own geometry_msgs/Pose that provides utility functions for common operations on poses. See the docstrings in SE3.py for details on creating and using `SE3` objects.
+We created an `SE3` class in both C++ and Python in order to represent 3D poses and provide the power to request different representations of the same rotation on the fly. This class provides utility functions for common operations on poses. See the documentation in this wiki about SE3 as well as the code docstrings for more information. 
+
+Finally, it is worth noting that there are open source libraries out there that implement a similar thing such as [Sophus](https://github.com/strasdat/Sophus). This may seem contrary to our advice in the autonomy philosophy about not re-inventing the wheel. However, use of Sophus requires understanding some terminology from a very technical field of mathematics called Lie Groups, so to simplify things we have opted to provide a simpler implementation that is consistent with the ethos of our philosophy on writing libraries. 
 
 ### Pose vs Transform 
 While there is a semantic difference between a pose and a transform, mathematically we represent both with `SE3`. See best practices for more info on this. 
