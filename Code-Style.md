@@ -7,6 +7,8 @@
 - Pass primitives by value (`int`, `float`, etc.) and complex types by reference or smart pointers
 - Do not use references (&) types for out parameters in functions, prefer returning a struct
 - Prefer using an explicit struct instead of `std::pair` or `std::tuple`
+- Use [structured binding](https://en.cppreference.com/w/cpp/language/structured_binding) when possible (e.g. iterating named map, unpacking a `std::pair`, ...)
+- Avoid `std::bind`, use an explicit lambda
 
 ### Python
 - Currently `pycodestyle`, `flake8`, and `isort` are used as a basic check. Read [this for VSCode](https://code.visualstudio.com/docs/python/linting), ideally you adhere to `pylint` too but it can be very strict so right now it wont be enforced.
