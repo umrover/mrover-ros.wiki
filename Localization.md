@@ -17,7 +17,7 @@ Since pose is relative (see SE3 wiki entry), we need to define where the robot i
 The base_link frame is simply the frame of the robot. It is rigidly attached to the robot, and in our case is located at the center of the chassis (TODO: is this true?).
 
 ### `odom`
-The odom frame is an intermediate frame in between map and base_link. It doesn't really have a physical representation, but it gives us a good way to separate local and global data sources. Odom essentially acts as a local reference frame for the robot. This means that the pose of the robot relative to the odom frame should be locally accurate, but doesn't need to be globally accurate.
+The odom frame is an intermediate frame in between map and base_link. It doesn't really have a physical representation, but it gives us a good way to separate local and global data sources. Odom essentially acts as a local reference frame for the robot. This means that the pose of the robot relative to the odom frame should always be locally accurate, but doesn't need to be globally accurate.
 
 TODO: transforms between frames and how they solve the problem, how to use them etc
 
