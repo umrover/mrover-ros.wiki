@@ -36,6 +36,7 @@ return coordinates
 ``` 
 
 ## Code Walkthrough 
+The strateg
 
 ## Closing Remarks
 
