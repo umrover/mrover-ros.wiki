@@ -2,6 +2,8 @@
 
 ## Stater project: filter data with a KF
 
+## TODO: copy/adapt David's RTK wiki page (and any other useful pages) from the old mrover workspace into here
+
 ## Map frame vs Odom frame
 When determining and defining where the robot is, we have to deal with an inherent tradeoff in data quality. Usually data sources can be either locally accurate but subject to long term drift, or they can be consistently accurate on a global scale but subject to discrete jumps, but it is much more difficult to get data that is both globally and locally accurate.
 
