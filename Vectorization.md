@@ -35,7 +35,11 @@ coordinates = np.cumsum(np.vstack((center, deltas)), axis=0)
 return coordinates
 ``` 
 
-In some ways, vectorizing this particular example is overkill. In practice we will be generating spirals with 3-4 turns and we don't need the speed improvements from vectorization. However, in the interest of staying idiomatic, we want to use vectorized code anyway. Just for fun, lets evaluate the runtime performance of these two examples for a large spiral with 1000 turns: 
+## Code Walkthrough 
+
+## Closing Remarks
+
+In some ways, vectorizing this spiral example is overkill. In practice we will be generating spirals with 3-4 turns and we don't need the speed improvements from vectorization. However, in the interest of staying idiomatic, we want to use vectorized code anyway. Just for fun, lets evaluate the runtime performance of these two examples for a large spiral with 1000 turns: 
 ```
 Time for generating 1000 turns: 
 Old: 5.66 ms
