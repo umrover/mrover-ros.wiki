@@ -1,6 +1,6 @@
 ## EKF
 
-## Stater project: filter data with a KF
+## Starter project: filter data with a KF
 
 ## TODO: copy/adapt David's RTK wiki page (and any other useful pages) from the old mrover workspace into here
 
