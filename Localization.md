@@ -3,11 +3,16 @@
 ## Stater project: filter data with a KF
 
 ## Map frame vs Odom frame
-When determining and defining where the robot is, we have to deal with an inherent tradeoff in data quality. Usually data sources can be either locally accurate but subject to long term drift, or they can be consistently accurate on a global scale but subject to local jumps, but it is much more difficult to get data that is both globally and locally accurate.
+When determining and defining where the robot is, we have to deal with an inherent tradeoff in data quality. Usually data sources can be either locally accurate but subject to long term drift, or they can be consistently accurate on a global scale but subject to discrete jumps, but it is much more difficult to get data that is both globally and locally accurate.
 
 This problem is addressed by the standards introduced in [REP 105](https://www.ros.org/reps/rep-0105.html) (which you should read to get a general overview). Unfortunately, the REP uses some misleading terms and gives a somewhat confusing explanation, so here is a hopefully more clear way of explaining it:
 
+TODO: upload diagram I made to repo and insert image here
+
 ### local vs global accuracy
+TODO
+
+### abstraction of sensor data sources into transforms, global sensor tf vs local sensor tf
 TODO
 
 ### `map`
@@ -19,6 +24,14 @@ The base_link frame is simply the frame of the robot. It is rigidly attached to 
 ### `odom`
 The odom frame is an intermediate frame in between map and base_link. It doesn't really have a physical representation, but it gives us a good way to separate local and global data sources. Odom essentially acts as a local reference frame for the robot. This means that the pose of the robot relative to the odom frame should always be locally accurate, but doesn't need to be globally accurate.
 
-TODO: transforms between frames and how they solve the problem, how to use them etc
+There are two transforms we need to define in order to connect these three frames, which thereby defines the pose of the robot:
+
+### `odom_to_base_link`
+The transform from the odom frame to the base_link frame, which we will call odom_to_base_link, will be defined using locally accurate sensor data. This means the pose of the robot in the odom frame (which is the exact same thing as this transform) will be locally accurate, i.e it can drift over time, but must always change smoothly and continuously without discrete jumps.
+
+### `map_to_odom`
+The transform from the map frame to the odom frame, which we will call map_to_odom in this case, will be defined using globally accurate sensor data. Our goal here is to use this data to make the transform from map to baseframe (which is equal to map_to_odom * odom_to_baselink) globally accurate, i.e it will not drift over time, but it may change non-continuously with discrete jumps. We want to do this by only changing the map_to_odom frame, which means we have to figure out what the odom_to_base_link transform is (by asking the TF tree) and then "subtract" that from our global sensor transform in order to determine the correct map_to_odom transform.
+
+
 
 
