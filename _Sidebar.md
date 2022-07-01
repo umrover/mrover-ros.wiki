@@ -33,6 +33,8 @@
 
 [3D Poses, Transforms, & Rotations](Intro-to-3D-Poses,-Transforms,-and-Rotations)
 
+[Vectorization](Vectorization)
+
 #### Navigation
 [Navigation](Navigation)
 
