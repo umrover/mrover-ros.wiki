@@ -10,7 +10,7 @@ Other than speed, there are significant advantages to vectorized code. This styl
 The following code snippets can both be used to generate square spirals like the one shown here: 
 ![176356593-a915270c-ebe6-49b2-b05e-c4568ac5abfd](https://user-images.githubusercontent.com/10037572/176975408-136e39d6-9d59-4545-ac06-bfd6f324170b.png)
 
-**Without Vectorization**
+**Before**
 ```
 out = []
 cur = center
@@ -25,7 +25,7 @@ while cur_segment_len <= coverage_radius:
 return out
 ```
 
-**With Vectorization**
+**After**
 ```
 dirs = np.array([ [0, -1], [-1, 0], [0, 1], [1, 0] ])
 deltas = np.tile(dirs, (num_turns, 1))
@@ -42,7 +42,7 @@ return coordinates
 In some ways, vectorizing this spiral example is overkill. In practice we will be generating spirals with 3-4 turns and we don't need the speed improvements from vectorization. However, in the interest of staying idiomatic, we want to use vectorized code anyway. Just for fun, lets evaluate the runtime performance of these two examples for a large spiral with 1000 turns: 
 ```
 Time for generating 1000 turns: 
-Old: 5.66 ms
-New: 0.22 ms
+Before: 5.66 ms
+After: 0.22 ms
 ```
 As you can see, this improvement is dramatic. The vectorized code is upwards of 25 times faster. 
