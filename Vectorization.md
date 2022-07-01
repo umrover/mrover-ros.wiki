@@ -33,8 +33,12 @@ dist_coefs = distance * np.repeat(np.arange(1, num_turns*2+1), 2).reshape(-1, 1)
 deltas *= dist_coefs
 coordinates = np.cumsum(np.vstack((center, deltas)), axis=0)
 return coordinates
+``` 
+
+In some ways, vectorizing this particular example is overkill. In practice we will be generating spirals with 3-4 turns and we don't need the speed improvements from vectorization. However, in the interest of staying idiomatic, we want to use vectorized code anyway. Just for fun, lets evaluate the runtime performance of these two examples for a large spiral with 1000 turns: 
 ```
-
-Lets break down 
-
-Another thing we can try is evaluate runtime performance. 
+Time for generating 1000 turns: 
+Old: 5.66 ms
+New: 0.22 ms
+```
+As you can see, this improvement is dramatic. The vectorized code is upwards of 25 times faster. 
