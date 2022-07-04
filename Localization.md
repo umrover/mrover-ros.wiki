@@ -4,7 +4,7 @@
 
 TODO: copy/adapt [David's RTK wiki page](https://github.com/umrover/mrover-workspace/wiki/Introduction-to-RTK) (and any other useful pages) from the old mrover workspace into here 
 
-## Map frame vs Odom frame
+## Guide to Localization Frames
 When determining and defining where the robot is, we have to deal with an inherent tradeoff in data quality. Usually data sources can be either locally accurate but subject to long term drift, or they can be consistently accurate on a global scale but subject to discrete jumps, but it is much more difficult to get data that is both globally and locally accurate.
 
 This problem is addressed by the standards introduced in [REP 105](https://www.ros.org/reps/rep-0105.html) (which you should read to get a general overview). Unfortunately, the REP uses some misleading terms and gives a somewhat confusing explanation, so here is a hopefully more clear way of explaining it.
@@ -38,7 +38,17 @@ The transform from the map frame to the odom frame, which we will call map_to_od
 
 TODO: figure out how to insert some latex so I can do some simple equations explaining how the tfs are calculated
 
-TODO: how to use these frames for different auton tasks
+### Using these frames in practice
+The main benefit of this system is having an organized way of separately accessing local and global localization data. For applications where you need a locally accurate localization source, you can get the `odom_to_base_link` transform from the TF tree and use that as your robot pose. Similarly, for applications where you need globally accurate localization, you can get the `map_to_odom` transform from the TF tree and use it as your robot pose (for exact syntax, see the wiki section about the TF tree or just google it).
+
+Here's a simple example of using these localization frames: suppose we have a simple 4 wheeled robot equipped with a GPS unit and wheel encoders. The GPS provides a globally accurate source of localization data, while the wheel encoder data can be fed into a sensor processing algorithm to produce a locally accurate source of localization data. 
+
+In order to use these two data sources, our first step is to publish the wheel encoder localization data as the `odom_to_base_link` transform to the TF tree. Similarly, we will also use the GPS data to publish the `map_to_odom` transform to the TF tree, as described in the `map_to_odom` section. Once this is done, we can actually use this data for some autonomous routines.
+
+Suppose we want to write a function that rotates the robot 90 degrees in place. Since this is a routine that won't take very much time, is only based on relative measurements, and needs to be quite accurate on a local scale, we want to use a locally accurate data source. To do this, we will get the `odom_to_base_link` transform from the TF tree, look it's rotation, and then send the robot rotation drive commands until the rotation we read from `odom_to_baselink` has increased by 90 degrees.
+
+Now suppose we want to write a function to drive to a specific waypoint on our map, a mile away. Since this routine will take a while and is based on absolute measurements (relative to the map frame), we need to use a globally accurate data source to avoid drift and so we can measure relative to the map frame. To do this, we will get the `map_to_odom` transform from the TF tree, look at its position, and then use a drive controller to drive the robot in the direction of the waypoint until the position we read from `map_to_odom` is close enough to our target waypoint.
+
 
 
 
