@@ -14,7 +14,7 @@ First, a few important notes and definitions:
 ### local vs global accuracy
 In the context of localization, we often talk about local and global accuracy, so we need to be very clear about what these things mean. Locally accurate data must change in a smooth way, i.e. no discrete/discontinuous jumps. However, it may drift over time without bounds, meaning it can gradually accumulate large errors. On the other hand, globally accurate data must not drift significantly over time, but may have discrete/discontinuous jumps at any time.
 
-### abstraction of sensor data sources into transforms, global sensor tf vs local sensor tf
+### abstraction of sensor data sources into transforms
 For the purposes of this explanation, we will abstract away any sensor processing/fusion algorithms and just imagine all localization data sources as providing a transform telling us where the robot is located. A global sensor transform will be relative to our global frame, in this case the `map` frame. A local sensor transform on the other hand may be relative to any arbitrary starting point, so long as the transform obeys the rules of local accuracy.
 
 ![image](https://user-images.githubusercontent.com/32557768/176823827-a4c61cc4-6ba2-439a-bf2e-8cc24bcfda09.png)
