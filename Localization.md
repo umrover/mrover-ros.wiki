@@ -17,7 +17,7 @@ In the context of localization, we often talk about local and global accuracy, s
 ### abstraction of sensor data sources into transforms
 For the purposes of this explanation, we will abstract away any sensor processing/fusion algorithms and just imagine all localization data sources as providing a transform telling us where the robot is located. A global sensor transform will be relative to a fixed frame, in this case the `map` frame. A local sensor transform on the other hand may be relative to any arbitrary starting point, so long as the transform obeys the rules of local accuracy.
 
-![image](https://user-images.githubusercontent.com/32557768/176823827-a4c61cc4-6ba2-439a-bf2e-8cc24bcfda09.png)
+<img src="https://user-images.githubusercontent.com/32557768/176823827-a4c61cc4-6ba2-439a-bf2e-8cc24bcfda09.png" width=1000>
 
 ### `map`
 Since pose is relative (see SE3 wiki entry), we need to define where the robot is relative to some "fixed" frame. Fixed in this case means it does not move relative to the thing/place we are navigating in, which we will call the world. We will use the "map" frame as our fixed frame, and the pose of the robot will be defined relative to that frame, i.e. it will be defined as a transform from map to the robot.
@@ -36,7 +36,8 @@ The transform from the odom frame to the base_link frame, which we will call odo
 ### `map_to_odom`
 The transform from the map frame to the odom frame, which we will call map_to_odom in this case, will be defined using globally accurate sensor data. Our goal here is to use this data to make the transform from map to base_link (which is equal to map_to_odom * odom_to_base_link) globally accurate, i.e it will not drift over time, but it may change non-continuously with discrete jumps. We want to do this by only changing the map_to_odom frame, which means we have to first figure out what the odom_to_base_link transform is (by asking the TF tree) and then "subtract" that from our global sensor transform in order to determine the correct map_to_odom transform.
 
-<img src="https://user-images.githubusercontent.com/32557768/177185418-258179ae-1e88-42d4-a8c6-0e0f4500d880.png" width="600">
+<img src="https://user-images.githubusercontent.com/32557768/177239122-fb3d19a4-214c-44d9-af39-f42034a063ed.png" width="600">
+
 
 
 ### Using these frames in practice
