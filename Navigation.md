@@ -8,8 +8,20 @@
 The Base State is a custom parent class created to more cleanly handle termination of states. When developing states be sure to inherit from Base State and override evaluate() instead of execute(). Execute() has been defined within BaseState to call evaluate() and has logic to stop state machine execution if the software is terminated early.
 
 
-### Drive State:
+### Waypoint State:
 
+Summary: The Waypoint State (inherited from Base State) was created to command the rover along a course of waypoints.
+
+Actions (Published messages): The Waypoint state publishes drive commands (Twist messages) that are calculated via the get_drive_command function. It will use the `waypoint_index`th waypoint in the course as input to the get_drive_command function and if the get_drive_command function returns true, we have reached the current waypoint so we then increment the `waypoint_index` variable.
+
+Transitions: 
+If the waypoint at `waypoint_index` is None: transition into the done state
+
+If we see an AR tag (via a message from perception): Transition into the AR-tag state
+
+If we complete a waypoint with an attached AR Tag ID: Transition into AR-tag state (IN DEVELOPMENT: transition into search state)
+
+Else: Stay in Waypoint State
 
 ### AR Tag State:
 
@@ -40,5 +52,8 @@ Summary of drive algorithm:
 
 The current drive algorithm is quite simple. At a high level, we start by turning to face the target point and then drive straight towards it. This is implemented via calculating first whether we are within the tolerance of facing towards the target (and if we are we add an x component to the output vector) and then calculating a corrective turning factor based on our angular offset from our current direction vector and the vector facing towards the target. This will result in us either driving towards the target while trying to correct for any angular errors if we are within the dot product tolerance or just simply turning in place until we are within the dotproduct tolerance.
 
+##Context
+
+##Course
 
 ## Starter project: add a new state 
