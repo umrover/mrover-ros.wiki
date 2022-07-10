@@ -17,11 +17,22 @@ Actions (Published messages): The Waypoint state publishes drive commands (Twist
 Transitions: 
 
 * If the waypoint at `waypoint_index` is None: transition into the done state
-* If we see an AR tag (via a message from perception): Transition into the AR-tag state
-* If we complete a waypoint with an attached AR Tag ID: Transition into AR-tag state (IN DEVELOPMENT: transition into search state)
+* If we see an AR tag (via a message from perception): Transition into the Single Fiducial state
+* If we complete a waypoint with an attached AR Tag ID: Transition into Single Fiducial state (IN DEVELOPMENT: transition into search state)
 * Else: Stay in Waypoint State
 
-### AR Tag State:
+### Single Fiducial State:
+
+Summary: The Single Fiducial State (inherited from Base State) was created to command the rover towards a spotted fiducial target (AR tag).
+
+Actions (Published messages): The Single Fiducial state publishes drive commands (Twist messages) that are calculated via the get_drive_command function. It uses the position of the spotted AR tag as the position input to the get_drive_command function and if the function returns true, we have reached the AR tag so we exit the state.
+
+
+Transitions:
+
+* If fiducial tag position is None: Stay in Single Fiducial State (TODO: fix)
+* If we have arrived at the AR Tag: Return WaypointTraverse
+* Else stay in Single Fiducial State
 
 
 ### Search State (In development):
