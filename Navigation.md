@@ -16,10 +16,10 @@ Actions (Published messages): The Waypoint state publishes drive commands (Twist
 
 Transitions: 
 
-*If the waypoint at `waypoint_index` is None: transition into the done state
-*If we see an AR tag (via a message from perception): Transition into the AR-tag state
-*If we complete a waypoint with an attached AR Tag ID: Transition into AR-tag state (IN DEVELOPMENT: transition into search state)
-*Else: Stay in Waypoint State
+* If the waypoint at `waypoint_index` is None: transition into the done state
+* If we see an AR tag (via a message from perception): Transition into the AR-tag state
+* If we complete a waypoint with an attached AR Tag ID: Transition into AR-tag state (IN DEVELOPMENT: transition into search state)
+* Else: Stay in Waypoint State
 
 ### AR Tag State:
 
