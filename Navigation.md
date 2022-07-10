@@ -61,8 +61,14 @@ Summary of drive algorithm:
 
 The current drive algorithm is quite simple. At a high level, we start by turning to face the target point and then drive straight towards it. This is implemented via calculating first whether we are within the tolerance of facing towards the target (and if we are we add an x component to the output vector) and then calculating a corrective turning factor based on our angular offset from our current direction vector and the vector facing towards the target. This will result in us either driving towards the target while trying to correct for any angular errors if we are within the dot product tolerance or just simply turning in place until we are within the dotproduct tolerance.
 
-##Context
+## Context
 
-##Course
+Context is a class that holds many common functions and variables between the states. It serves as the bridge between the Navigation node and the other ROS nodes. The current functions of the Context class are as follows:
+
+* course_callback(Course): A callback function that is called every time we receive a course update message. Simply updates the course object in memory with whatever has been sent over the message
+* drive_command(Twist): Publishes a given Twist message to ROS
+* drive_stop(): Publishes a zeroed Twist message to ROS
+* get_transform(str, str) -> SE3: returns an SE3 Pose object of a given frame in the given parent frame (for example we may ask for the pose of a given fid tag in the Odom frame
+* get_rover_pose() -> SE3: returns an SE3 Pose object of the rover in the odom frame
 
 ## Starter project: add a new state 
