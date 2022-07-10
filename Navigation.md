@@ -15,13 +15,11 @@ Summary: The Waypoint State (inherited from Base State) was created to command t
 Actions (Published messages): The Waypoint state publishes drive commands (Twist messages) that are calculated via the get_drive_command function. It will use the `waypoint_index`th waypoint in the course as input to the get_drive_command function and if the get_drive_command function returns true, we have reached the current waypoint so we then increment the `waypoint_index` variable.
 
 Transitions: 
-If the waypoint at `waypoint_index` is None: transition into the done state
 
-If we see an AR tag (via a message from perception): Transition into the AR-tag state
-
-If we complete a waypoint with an attached AR Tag ID: Transition into AR-tag state (IN DEVELOPMENT: transition into search state)
-
-Else: Stay in Waypoint State
+*If the waypoint at `waypoint_index` is None: transition into the done state
+*If we see an AR tag (via a message from perception): Transition into the AR-tag state
+*If we complete a waypoint with an attached AR Tag ID: Transition into AR-tag state (IN DEVELOPMENT: transition into search state)
+*Else: Stay in Waypoint State
 
 ### AR Tag State:
 
