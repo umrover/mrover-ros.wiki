@@ -3,8 +3,9 @@
 
 ## State descriptions 
 
-### Base Waypoint State:
+### Base State:
 
+The Base State is a custom parent class created to more cleanly handle termination of states. When developing states be sure to inherit from Base State and override evaluate() instead of execute(). Execute() has been defined within BaseState to call evaluate() and has logic to stop state machine execution if the software is terminated early.
 
 
 ### Drive State:
