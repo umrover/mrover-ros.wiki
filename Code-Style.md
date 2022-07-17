@@ -11,10 +11,12 @@
 - Avoid `std::bind`, use an explicit lambda
 
 ### Python
-- Currently `pycodestyle`, `flake8`, and `isort` are used as a basic check. Read [this for VSCode](https://code.visualstudio.com/docs/python/linting), ideally you adhere to `pylint` too but it can be very strict so right now it wont be enforced.
-    - To install use pip (`pip install isort pycodestyle flake8 pylint`)
-    - While in the `src` directory run `isort .`, `pycodestyle . --max-line-length=119`, `pylint. --max-line-length=119`, etc.
+- Currently `black`, and `mypy` are enforced style checks
+    - To install use `sudo apt install mypy` and `pip3 install black`
+    - In the top level directory of the mrover package, run `black --line-length=120 .` and `mypy .` to check your code 
 - If you are writing a function, *please use [type hinting](https://docs.python.org/3/library/typing.html) for the signature*. For other places, only use if necessary, for example a situation where the types are confusing.
+- Black is an autoformating tool that will control the format of your code
+- MyPy is a static type analysis tool that will make sure you don't violate type hinted functions
 - Document your code! Use the reST standard specifically
 
 Here is a good concrete example:
