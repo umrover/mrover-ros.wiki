@@ -24,7 +24,7 @@ The science system allows the user to control various operations needed for the 
 ### Hardware
 USB Cameras
 ### Description
-The camera system allows the user to access the views of the onboard USB cameras. The Jetson takes a camera and streams it to an IP via RTP protocol through the dusty-nv/jetson-utils library. The base station script then accesses the streams via GStreamer.
+The camera system allows the user to access the views of the onboard USB cameras. The Jetson takes a camera and streams it to an IP via RTP protocol through the dusty-nv/jetson-utils library. The base station script then accesses the streams via GStreamer. The user can stream a maximum of 4 streams from the camera system as well as change camera resolution depending on the mission.
 
 ## Raman Spectrometer
 ### Hardware
