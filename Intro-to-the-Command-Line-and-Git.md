@@ -29,4 +29,4 @@ Whether or not you're familiar with git, and whether or not you're returning to 
 If you get stuck along the way to creating your own pull request, or if you just want to read more, see [this page](https://www.howtogeek.com/devops/what-are-git-pull-requests-and-how-do-you-use-them/). If you still have questions, please ask!
 
 ## Collaborating with others on a branch
-TODO: Add in Zack's branch
+TODO: Add in Zack's tutorial
