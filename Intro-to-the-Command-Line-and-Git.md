@@ -20,4 +20,13 @@ TODO: Possibly delete this section and just mention that bash should be easily a
 
 After you're somewhat familiar with navigating around bash or the shell of your choice, you can move on to git. If you have very little or no Git experience, reading through [this tutorial](https://www.w3schools.com/git/git_intro.asp?remote=github) is a good starting point.
 
-TODO: Find a good resource explaining PR methodology, or write our own tutorial on it.
+## Pull Requests
+
+One of the most fundamental Git tools when working with a large software team is the pull request (AKA the PR). PRs allow you to merge your code into the code that everyone else uses in a controlled process, and incorporates a review process to (hopefully) ensure code quality.
+
+Whether or not you're familiar with git, and whether or not you're returning to the team, please follow the steps found in [this repo](https://github.com/umrover/workflow-intros) we made called workflow-intros. This will either serve as a good way to dip your toes into Pull Requests, or as a quick refresher. It'll also force you to introduce yourself, and you can feel free to read others' introductions!
+
+If you get stuck along the way to creating your own pull request, or if you just want to read more, see [this page](https://www.howtogeek.com/devops/what-are-git-pull-requests-and-how-do-you-use-them/). If you still have questions, please ask!
+
+## Collaborating with others on a branch
+TODO: Add in Zack's branch
