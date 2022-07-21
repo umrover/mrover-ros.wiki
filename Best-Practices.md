@@ -11,4 +11,5 @@ Transformation from camera frame to rover base frame in C++
 `SE3 cameraToBase(...)`
 
 ## Logging
-* Use [`ROS_INFO`, `ROS_WARN`, `ROS_ERROR`](http://wiki.ros.org/roscpp/Overview/Logging) etc. to print information to console.
+* Use [`ROS_INFO`, `ROS_WARN`, `ROS_ERROR`](http://wiki.ros.org/roscpp/Overview/Logging) etc. to print information to console for roscpp.
+* Use [`rospy.loginfo`, `rospy.logwarn`, `rospy.logerr`](http://wiki.ros.org/rospy/Overview/Logging) etc. to print information to console for rospy.
