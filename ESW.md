@@ -39,7 +39,7 @@ The Jetson is the one that runs the program to connect the science board system 
 
 See the picture below for a block diagram of the science board system. The hardware involved includes a custom science board with STM32G050C8 chip, 3 spectroscopy sensors, I2C mux, 3 servo motors, 3 thermistors, 1 MOSFET, 3 nichrome wires, 2 UV LEDs, white LED, LED array, and the arm laser.
 
-![science drawio](https://user-images.githubusercontent.com/71603173/182417375-3432d736-79a7-42b7-9e33-7845df17af21.png)
+![science drawio](https://user-images.githubusercontent.com/71603173/182423903-2bfb082a-d557-445a-a512-36ddf4575a57.png)
 
 ## Cameras
 ### Description
