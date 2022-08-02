@@ -1,12 +1,18 @@
 # ESW
-This page will list all the systems that the ESW sub-team must write code for.  
-For more detailed tutorials visit the [embedded-testbench wiki](https://github.com/umrover/embedded-testbench/wiki).
+
+The embedded software (ESW) writes the high performance driver code that allows the other programming subteams to utilize the electronic equipment on the rover. ESW works primarily with libraries in C, Python, and C++ to abstract the functions needed by the other teams for easy use. To do this we use different communication protocols such as I2C and UART to transmit and receive relative data from sensors.
+
+This page will list all the systems that the ESW sub-team must write code for. If you are interested in helping out or in any of these systems or offering suggestions for improvement, please reach out! You can do this via by sending a message on Slack or by submitting a Github issue ticket.
+
+To view our detailed tutorials, visit the [embedded-testbench wiki](https://github.com/umrover/embedded-testbench/wiki).
 
 ## Motors
-### Hardware
-3 STM32F303RE Nucleo boards, 6 Cytron DC Motor Drivers, 2 H-bridges, brushed motors, absolute encoders, relative encoders, limit switches
 ### Description
-The motor system allows the user to control the brushed motors for the 6 DOF robotic arm, end effector, sample acquisition system, and mast gimbal. Communication between the Jetson and 3 Nucleo boards is done via I2C, where the Jetson is the master. The Nucleo boards control the Cytrons or the h-bridges which drive the brushed motors. The limit switches and encoders are connected directly to the Nucleo boards.
+There are many brushed motors on the rover which ESW must write code for. All of these motors can be controlled in open-loop mode (input a velocity and receive no feedback) and some offer the option to be controlled in closed-loop mode (input a position and receive feedback from the absolute and relative encoders). Limit switches are also used to limit movement of some motors.
+
+See the picture below for a block diagram for the motor system. The hardware components involved are 3 STM32F303RE Nucleo boards, 6 Cytron DC Motor Drivers, 4 H-bridges, brushed motors, absolute encoders, relative encoders, and limit switches. 
+
+![motors drawio](https://user-images.githubusercontent.com/71603173/182405812-74c76e27-d810-4443-86a4-b4dcacbebb56.png)
 
 ## Drive
 ### Hardware
