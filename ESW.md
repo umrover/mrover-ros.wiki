@@ -12,7 +12,7 @@ There are many brushed motors on the rover. All of these motors can be controlle
 
 See the picture below for a block diagram for the motor system. The hardware components involved are 3 STM32F303RE Nucleo boards, 6 Cytron DC Motor Drivers, 4 H-bridges, brushed motors, absolute encoders, relative encoders, and limit switches. 
 
-![motors drawio](https://user-images.githubusercontent.com/71603173/182405812-74c76e27-d810-4443-86a4-b4dcacbebb56.png)
+![motors drawio](https://user-images.githubusercontent.com/71603173/182417480-e7f45dae-a49a-45da-97fc-676219e38a4a.png)
 
 ## Drive
 ### Description
@@ -22,12 +22,9 @@ The ESW program and the ODrive firmware have watchdog capabilities. If the ODriv
 
 See the picture below for a block diagram for the drive system.
 
-![drive drawio](https://user-images.githubusercontent.com/71603173/182411184-e340d278-24ff-46f8-96f2-066646fce2c8.png)
+![drive drawio](https://user-images.githubusercontent.com/71603173/182417440-042903c9-8999-40ac-9751-95deb11355e2.png)
 
 ## Science
-### Hardware
-Custom science board with STM32G050C8 chip, 3 spectroscopy sensors, I2C mux, 3 servo motors, 3 thermistors, 1 MOSFET, 3 nichrome wires, 2 UV LEDs, white LED, LED array, arm laser.
-### Description
 Almost all of the onboard science system is controlled by the science board. The science system can be described as follows: On the rover is a carousel that houses three sites that have instruments to test soil samples. Soil is deposited on the top of carousel to one of the sites, where the soil travels through funnels to beakers that test for different things.
 
 Each site has their own thermistor, heater, spectral sensor, and servos motors. The thermistor and heater are used for the ninhydrin test. The servo motors are used for the strip test to test for ammonia, nitrates, and nitrites as well as pH. The servo motors dip the strips into the solution containing the soil. The spectral sensor is used for the autofluorescence test which tests for chlorophyll. A shared UV LED is used inside the carousel for all the sites, as well as a white LED to aid with camera viewing. There is also another UV LED used for disinfecting the scoop after soil acquisitions.
@@ -39,6 +36,10 @@ Our science board has an STM32 chip which we write code for that controls all th
 The three spectral sensors are close to identical. The communication protocol between the science board and the spectral sensors is I2C, which requires each of the slave devices to have different addresses. Thus, we use an I2C mux. The thermistor data is read in through the STM32 chip's ADC input pins. The servo sensors are commanded via PWM (where a certain PWM corresponds to a certain angle).
 
 The Jetson is the one that runs the program to connect the science board system to the ROS network. A script runs on the Jetson to run all the logic to handle this connection. The Jetson is connected to the STM32 chip via USART. NMEA-like messages are used to transmit information via USART.
+
+See the picture below for a block diagram for the science board system. The hardware involved includes a custom science board with STM32G050C8 chip, 3 spectroscopy sensors, I2C mux, 3 servo motors, 3 thermistors, 1 MOSFET, 3 nichrome wires, 2 UV LEDs, white LED, LED array, and the arm laser.
+
+![science drawio](https://user-images.githubusercontent.com/71603173/182417375-3432d736-79a7-42b7-9e33-7845df17af21.png)
 
 ## Cameras
 ### Hardware
