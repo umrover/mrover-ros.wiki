@@ -1,4 +1,4 @@
-# ESW
+# Embedded Software
 
 The embedded software team of MRover (ESW) writes the driver code that allows the other programming subteams to utilize the electronic equipment on the rover. ESW works primarily with libraries in C, Python, and C++ to abstract the functions needed by the other teams for easy use. To do this we use different communication protocols such as I2C and UART to transmit and receive relative data from sensors.
 
@@ -10,7 +10,7 @@ To view our detailed tutorials, visit the [embedded-testbench wiki](https://gith
 ### Description
 There are many brushed motors on the rover. All of these motors can be controlled in open-loop mode (input a velocity and receive no feedback) and some offer the option to be controlled in closed-loop mode (input a position and receive feedback from the absolute and relative encoders). Limit switches are also used to limit movement of some motors.
 
-See the picture below for a block diagram for the motor system. The hardware components involved are 3 STM32F303RE Nucleo boards, 6 Cytron DC Motor Drivers, 4 H-bridges, brushed motors, absolute encoders, relative encoders, and limit switches. 
+See the picture below for a block diagram of the motor system. The hardware components involved are 3 STM32F303RE Nucleo boards, 6 Cytron DC Motor Drivers, 4 H-bridges, brushed motors, absolute encoders, relative encoders, and limit switches. 
 
 ![motors drawio](https://user-images.githubusercontent.com/71603173/182417480-e7f45dae-a49a-45da-97fc-676219e38a4a.png)
 
@@ -20,7 +20,7 @@ The rover drives on 6 brushless motors. 3 ODrive motor controllers are used to c
 
 The ESW program and the ODrive firmware have watchdog capabilities. If the ODrive disconnects from the Jetson, then the wheels will stop moving. If the Jetson no longer receives new comms from the base station, then the wheels will stop moving. In all states, our program is able to recover (whether there be a watchdog error, ODrive error, a disconnection error, and more). In our system, if there is an error in one axis, then the corresponding axis of that same ODrive will not run (e.g. if encoder does not work for left front wheel, then the front ODrive will run into an error state, and the right front wheel will not process commands either).
 
-See the picture below for a block diagram for the drive system.
+See the picture below for a block diagram of the drive system.
 
 ![drive drawio](https://user-images.githubusercontent.com/71603173/182417440-042903c9-8999-40ac-9751-95deb11355e2.png)
 
@@ -37,19 +37,21 @@ The three spectral sensors are close to identical. The communication protocol be
 
 The Jetson is the one that runs the program to connect the science board system to the ROS network. A script runs on the Jetson to run all the logic to handle this connection. The Jetson is connected to the STM32 chip via USART. NMEA-like messages are used to transmit information via USART.
 
-See the picture below for a block diagram for the science board system. The hardware involved includes a custom science board with STM32G050C8 chip, 3 spectroscopy sensors, I2C mux, 3 servo motors, 3 thermistors, 1 MOSFET, 3 nichrome wires, 2 UV LEDs, white LED, LED array, and the arm laser.
+See the picture below for a block diagram of the science board system. The hardware involved includes a custom science board with STM32G050C8 chip, 3 spectroscopy sensors, I2C mux, 3 servo motors, 3 thermistors, 1 MOSFET, 3 nichrome wires, 2 UV LEDs, white LED, LED array, and the arm laser.
 
 ![science drawio](https://user-images.githubusercontent.com/71603173/182417375-3432d736-79a7-42b7-9e33-7845df17af21.png)
 
 ## Cameras
-### Hardware
-USB Cameras
 ### Description
 The Rosie '22 rover uses multiple USB cameras for every mission. The USB Cameras are connected straight into the Jetson via USB (the Jetson does not have that many USB ports so we use a USB Hub too). The Jetson views these cameras as /dev/video* depending on the order they are read into the system (e.g. /dev/video0 or /dev/video6). We have up to 8 devices connected at the same time so we cycle through these cameras and stream the desired cameras only when we need to.
 
 The camera program running on the Jetson takes in requests of which cameras to stream and then publishes it to specific endpoints. An endpoint consists of an IP and a port. The IP is either the base station laptop, or the alternate laptop which is used only during the science mission. We stream up to 2 streams per laptop at once. Because of bandwidth issues, we choose to stream a specific number of cameras at maximum at a specific resolution quality. The number of cameras and the resolution quality is changed depending on the mission.
 
 Our program streams the cameras to a specific stream using a library called jetson-utils, which uses GStreamer. Our base station laptops listen to the streams using GStreamer in the command line. When the base station laptop listens to the stream at a particular endpoint and the Jetson is streaming camera feed to that specific endpoint, a screen will pop-up on the laptop. The people operating the base station may choose to turn off the streams whenever or switch to alternate camera views.
+
+See the picture below for a block diagram of the camera system.
+
+![cameras drawio](https://user-images.githubusercontent.com/71603173/182421681-b1decc2b-3375-40cc-89c2-c488f7204a33.png)
 
 ## Raman Spectrometer
 ### Hardware
