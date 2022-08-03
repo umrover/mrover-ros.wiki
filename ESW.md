@@ -12,7 +12,7 @@ There are many brushed motors on the rover. All of these motors can be controlle
 
 See the picture below for a block diagram of the motor system. The hardware components involved are 3 STM32F303RE Nucleo boards, 6 Cytron DC Motor Drivers, 4 H-bridges, brushed motors, absolute encoders, relative encoders, and limit switches. 
 
-![motors drawio](https://user-images.githubusercontent.com/71603173/182417480-e7f45dae-a49a-45da-97fc-676219e38a4a.png)
+![motors drawio](https://user-images.githubusercontent.com/71603173/182596805-d169fda2-a9c5-46e8-a073-8179b0ab5e9b.png)
 
 ## Drive
 ### Description
