@@ -1,7 +1,7 @@
 ## GUI Setup
 The Base Station GUI requires a little bit of additional setup when compared to the rest of the codebase on account of it being a web app as opposed to a Python/C++ script.
 
-First, you will need to install yarn on your system, this will act as the package manager for all of the javascript libraries used for the gui.
+First, you will need to install yarn on your system, this will act as the package manager for all of the javascript libraries used for the GUI.
 ``` bash
 sudo apt install yarn
 ```
@@ -23,4 +23,4 @@ Now that you have installed all of the neccesary packages you can run
 ```bash
 roslaunch mrover base-station.launch
 ```
-This will launch the ros bridge server that allows the GUI to send ROS topics messages, as well as webpack dev server to run the GUI code and allow for live reloading and other nice features for web development. Open your browser and navigate to http://localhost:8080/ and the GUI should be running.
+This will launch the ROS bridge server that allows the GUI to send ROS topics messages, as well as webpack dev server to run the GUI code and allow for live reloading and other nice features for web development. Open your browser and navigate to http://localhost:8080/ and the GUI should be running.
