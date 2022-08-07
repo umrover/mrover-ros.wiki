@@ -28,6 +28,8 @@
 #### Teleop
 [Teleop Overview](Teleop-Overview)
 
+[GUI Setup](GUI-Setup)
+
 #### Auton All 
 [Autonomy Overview](4.-Autonomy-Overview)
 
