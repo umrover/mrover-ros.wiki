@@ -13,3 +13,8 @@ Transformation from camera frame to rover base frame in C++
 ## Logging
 * Use [`ROS_INFO`, `ROS_WARN`, `ROS_ERROR`](http://wiki.ros.org/roscpp/Overview/Logging) etc. to print information to console for roscpp.
 * Use [`rospy.loginfo`, `rospy.logwarn`, `rospy.logerr`](http://wiki.ros.org/rospy/Overview/Logging) etc. to print information to console for rospy.
+
+## Python (General) 
+* Keep logic associated with objects as much as possible. Sometimes this means making use of `@classmethod` or `@staticmethod`. Do not write stuff like `utils.py` with completely random helper functions. 
+* Classes that are essentially data storage containers should be `@dataclass`. In general prefer to make classes data storage containers and do complex initialization logic with static factory methods instead of relying on `__init__`
+
