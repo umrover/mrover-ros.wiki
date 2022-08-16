@@ -11,7 +11,7 @@ The following code snippets can both be used to generate square spirals like the
 ![176356593-a915270c-ebe6-49b2-b05e-c4568ac5abfd](https://user-images.githubusercontent.com/10037572/176975408-136e39d6-9d59-4545-ac06-bfd6f324170b.png)
 
 **Before**
-```
+```python
 out = []
 cur = center
 cur_segment_len = spacing / 2
@@ -26,7 +26,7 @@ return out
 ```
 
 **After**
-```
+```python
 dirs = np.array([ [0, -1], [-1, 0], [0, 1], [1, 0] ])
 deltas = np.tile(dirs, (num_turns, 1))
 dist_coefs = distance * np.repeat(np.arange(1, num_turns*2+1), 2).reshape(-1, 1)
@@ -42,7 +42,7 @@ The vectorized example applies the same strategy, but using numpy operations on 
 
 Below is the fully commented version of the code.
 
-```
+```python
 # First we will attempt to create the "delta" vectors that get added add each point 
 # in the spiral to get to the next. 
 dirs = np.array([ [0, -1], [-1, 0], [0, 1], [1, 0] ])
