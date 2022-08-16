@@ -13,7 +13,7 @@ How do I compose these rotations? If I just add them up and modulo by 360 I will
 This is not only much easier to read, but it is also extremely computationally efficient due to the existence of hardware optimized matrix routines. The point of this example is to highlight how we need to be flexible in our representation of poses. While Euler angles may be nice to print out for a user to debug, they are often not good for internal state-keeping or operations.
 
 ### SE(3)
-Extending on the above example even further, there are many representations of rotations. There are matrices, quaternions, euler angles, and Rodrigues vectors. Depending on what you are doing, there is likely an optimal representation. All of these representations are a way to encode information about a 3D rotation. In formal terms, they are all a way to represent an element of the SO3 group*, which is the group of all 3D rotations. 
+Extending on the above example even further, there are many representations of rotations. There are matrices, quaternions, euler angles, and Rodrigues vectors. Depending on what you are doing, there is likely an optimal representation. All of these representations are a way to encode information about a 3D rotation. In formal terms, they are all a way to represent an element of the SO3 group[^1], which is the group of all 3D rotations. 
 
 To represent position, we use the R^3 group which you might be familiar with already. This is just the group of all 3-vectors, or the group of all 3D translations. 
 
@@ -26,4 +26,5 @@ Finally, it is worth noting that there are open source libraries out there that 
 ### Pose vs Transform 
 While there is a semantic difference between a pose and a transform, mathematically we represent both with `SE3`. See best practices for more info on this. 
 
+[^1]: There is some more nuance with quaternions since they technically belong to a different group called S4, but this is not super important since we can map elements of S^4 to SO^3.
 
