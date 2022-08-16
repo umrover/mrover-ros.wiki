@@ -26,5 +26,5 @@ Finally, it is worth noting that there are open source libraries out there that 
 ### Pose vs Transform 
 While there is a semantic difference between a pose and a transform, mathematically we represent both with `SE3`. See best practices for more info on this. 
 
-* There is some more nuance with quaternions since they technically belong to a different group called S4, but this is not super important since we can map elements of S^4 to SO^3.
+\* There is some more nuance with quaternions since they technically belong to a different group called S4, but this is not super important since we can map elements of S^4 to SO^3.
 
