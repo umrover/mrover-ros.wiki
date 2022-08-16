@@ -36,7 +36,28 @@ return coordinates
 ``` 
 
 ## Code Walkthrough 
-The strateg
+Start by reading and understanding the original code: it builds the spiral iteratively by applying some "delta" to the previous point in the spiral to get the next one.
+
+The vectorized example applies the same strategy, but using numpy operations on 2d arrays. This makes it a nice example to study to understand how to vectorize something. However, keep in mind that often the optimal vectorized strategy for solving a problem looks nothing like its iterative counterpart. 
+
+Below is the fully commented version of the code.
+
+```
+# First we will attempt to create the "delta" vectors that get added add each point 
+# in the spiral to get to the next. 
+dirs = np.array([ [0, -1], [-1, 0], [0, 1], [1, 0] ])
+deltas = np.tile(dirs, (num_turns, 1))
+# We will build the coeficients for the delta vecs now that we have the correct
+# layout of unit vectors Given the distance parameter 'd', the coef layout we 
+# need is [d,d,2d,2d,3d,3d...]
+dist_coefs = distance * np.repeat(np.arange(1, num_turns*2+1), 2).reshape(-1, 1)
+deltas *= dist_coefs
+# At this point we use cumsum to create a new array of vectors where each vector
+# is the sum of all the previous deltas up to that index in the old array. We
+# also make sure to add the center coordinate in here too so the spiral is in
+# the correct location
+coordinates = np.cumsum(np.vstack((center, deltas)), axis=0)
+```
 
 ## Closing Remarks
 
