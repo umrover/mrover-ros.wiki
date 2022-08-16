@@ -40,7 +40,7 @@ Start by reading and understanding the original code: it builds the spiral itera
 
 The vectorized example applies the same strategy, but using numpy operations on 2d arrays. This makes it a nice example to study to understand how to vectorize something. However, keep in mind that often the optimal vectorized strategy for solving a problem looks nothing like its iterative counterpart. 
 
-Below is the fully commented version of the code.
+Below is the fully commented version of the code. Check out the numpy api docs [here](https://numpy.org/doc/stable/reference/index.html#reference). Try to understand what each line does. First get a conceptual understanding from the comment, then look up the numpy function that was used to understand how it is used to achieve the desired result. 
 
 ```python
 # First we will attempt to create the "delta" vectors that get added add each point 
