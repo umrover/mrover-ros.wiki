@@ -14,10 +14,10 @@ Follow [this](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Cube-IDE
 
 Follow [this](https://github.com/umrover/embedded-testbench/wiki/Nucleo-New-Project-Tutorial) guide to create a new project for the Nucleo STM32F303RE.
 
-# Project Part 1
+# Part 1 - Nucleo LED Starter Project
 
-Part 1 of the project will make it so that clicking a button on the Nucleo makes the LED light up. Follow [this](https://github.com/umrover/embedded-testbench/wiki/Cube-IDE-New-Project-Guide) guide for the project.
+Part 1 of the project will make it so that clicking a button on the Nucleo makes the LED light up. Follow [this](https://github.com/umrover/embedded-testbench/wiki/Nucleo-LED-Starter-Project) guide for the project.
 
-# Project Part 2
+# Part 2 - Nucleo Accelerometer Starter Project
 
-Part 2 of the project will make you read from an accelerometer. You will also use learn how to use the debugger. Follow [this](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Accel-Tutorial) guide for the project.
+Part 2 of the project will make you read from an accelerometer. You will also use learn how to use the debugger. Follow [this](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Accel-Starter-Project) guide for the project.
