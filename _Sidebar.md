@@ -23,7 +23,9 @@
 ### Subteam-Specific Documentation
 
 #### ESW
-[ESW](ESW)
+[ESW](ESW Overview)
+
+[ESW Starter Project](ESW-Starter-Project)
 
 #### Teleop
 [Teleop Overview](Teleop-Overview)
