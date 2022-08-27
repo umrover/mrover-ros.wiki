@@ -2,6 +2,10 @@
 
 Welcome to the ESW starter project tutorial. Here, you will learn how to get some experience with microcontrollers and various communication protocols.
 
+# About Nucleos
+
+For this project, we will be using a Nucleo. If you would like to learn more about Nucleos, read [this](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Quick-Start) quick start guide.
+
 # Installing Cube IDE
 
 Follow [this](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Cube-IDE-Install-Guide) guide to install Cube IDE.
@@ -12,7 +16,7 @@ Follow [this](https://github.com/umrover/embedded-testbench/wiki/Nucleo-New-Proj
 
 # Project Part 1
 
-(TODO - MAKE THE TUTORIAL FAR SIMPLER). Part 1 of the project will make it so that clicking a button on the Nucleo makes the LED light up. Follow [this] guide for the tutorial.
+(TODO - MAKE THE TUTORIAL FAR SIMPLER). Part 1 of the project will make it so that clicking a button on the Nucleo makes the LED light up. Follow [this](https://github.com/umrover/embedded-testbench/wiki/Cube-IDE-New-Project-Guide) guide for the tutorial.
 
 # Project Part 2
 
