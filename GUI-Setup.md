@@ -23,6 +23,6 @@ sudo yarn install
 
 Now that you have installed all of the neccesary packages you can run 
 ```bash
-roslaunch mrover base-station.launch
+roslaunch mrover teleop.launch
 ```
 This will launch the ROS bridge server that allows the GUI to send ROS topics messages, as well as webpack dev server to run the GUI code and allow for live reloading and other nice features for web development. Open your browser and navigate to http://localhost:8080/ and the GUI should be running.
