@@ -4,7 +4,14 @@ The embedded software team of MRover (ESW) writes the driver code that allows th
 
 This page will list all the systems that the ESW sub-team must write code for. If you are interested in helping out or in any of these systems or offering suggestions for improvement, please reach out! You can do this via by sending a message on Slack or by submitting a GitHub issue ticket.
 
-To view our detailed tutorials, visit the [embedded-testbench wiki](https://github.com/umrover/embedded-testbench/wiki).
+If you want to jump straight into the starter project, click [here](https://github.com/umrover/mrover-ros/wiki/ESW-Starter-Project).
+
+Wiki has been updated as of August 27, 2022.
+
+## IMPORTANT NOTE
+
+Until this section is deleted, all of the following sections are subject to change! This is currently all accurate for the 2022 rover Rosie.
+TODO - Update the wiki once the 2023 design has been made.
 
 ## Motors
 ### Description
