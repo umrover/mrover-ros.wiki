@@ -1,10 +1,10 @@
 # Overview
 
-Welcome to the ESW starter project tutorials. Here, you will learn how to get some experience with using microcontrollers and communication protocols.
+Welcome to the ESW starter projects. Here, you will learn how to get some experience with using microcontrollers and communication protocols.
 
 # About Nucleos
 
-For this project, we will be using a Nucleo. If you would like to learn more about Nucleos, read [this](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Quick-Start) quick start guide.
+For these projects, we will be using a Nucleo. If you would like to learn more about Nucleos, read [this](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Quick-Start) quick start guide.
 
 # Installing Cube IDE
 
