@@ -16,8 +16,8 @@ Follow [this](https://github.com/umrover/embedded-testbench/wiki/Nucleo-New-Proj
 
 # Project Part 1
 
-Part 1 of the project will make it so that clicking a button on the Nucleo makes the LED light up. Follow [this](https://github.com/umrover/embedded-testbench/wiki/Cube-IDE-New-Project-Guide) guide for the tutorial.
+Part 1 of the project will make it so that clicking a button on the Nucleo makes the LED light up. Follow [this](https://github.com/umrover/embedded-testbench/wiki/Cube-IDE-New-Project-Guide) guide for the project.
 
 # Project Part 2
 
-(TODO - create the tutorial and asks others if the difficulty should be changed). Read from an i2c device (not sure which one yet). Figure out the information using the debugger.
+Part 2 of the project will make you read from an accelerometer. You will also use learn how to use the debugger. Follow [this](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Accel-Tutorial) guide for the project.
