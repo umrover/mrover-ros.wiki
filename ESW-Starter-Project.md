@@ -12,7 +12,7 @@ Follow [this](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Cube-IDE
 
 # Create a project
 
-Follow [this](https://github.com/umrover/embedded-testbench/wiki/Nucleo-New-Project-Tutorial) guide to create a new project for the Nucleo STM32F303RE.
+Follow [this](https://github.com/umrover/embedded-testbench/wiki/Cube-IDE-New-Project-Guide) guide to create a new project for the Nucleo STM32F303RE.
 
 # Part 1 - Nucleo LED Starter Project
 
