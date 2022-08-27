@@ -1,6 +1,6 @@
 # Overview
 
-Welcome to the ESW starter project tutorial. Here, you will learn how to get some experience with microcontrollers and various communication protocols.
+Welcome to the ESW starter project tutorials. Here, you will learn how to get some experience with microcontrollers and communication protocols.
 
 # About Nucleos
 
