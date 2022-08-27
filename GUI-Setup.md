@@ -3,7 +3,9 @@ The Base Station GUI requires a little bit of additional setup when compared to 
 
 First, you will need to install yarn on your system, this will act as the package manager for all of the javascript libraries used for the GUI.
 ``` bash
-sudo apt install yarn
+curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
+echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
+sudo apt update && sudo apt install yarn
 ```
 
 Then you will need to navigate to the src/teleop/gui directory of the mrover code workspace.
