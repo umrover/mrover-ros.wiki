@@ -21,12 +21,11 @@ Then use yarn to install the dependencies that are defined in the package.json f
 sudo yarn install --ignore-engines
 ```
 
-Make sure to run
+Make sure that you have all dependencies installed and have built your workspace.
 ```bash
 rosdep install --from-paths ~/catkin_ws/src --ignore-src -y --rosdistro=noetic
 catkin build
 ```
-before running the roslaunch command if your environment is new.
 
 Now that you have installed all of the necessary packages you can run 
 ```bash
