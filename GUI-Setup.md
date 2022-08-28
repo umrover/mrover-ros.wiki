@@ -18,11 +18,19 @@ cd src/teleop/gui/
 Then use yarn to install the dependencies that are defined in the package.json file in this directory.
 
 ```bash
-sudo yarn install
+sudo yarn install --ignore-engines
 ```
 
-Now that you have installed all of the neccesary packages you can run 
+Make sure to run
+```bash
+rosdep install --from-paths ~/catkin_ws/src --ignore-src -y --rosdistro=noetic
+catkin build
+```
+before running the roslaunch command if your environment is new.
+
+Now that you have installed all of the necessary packages you can run 
 ```bash
 roslaunch mrover teleop.launch
 ```
+
 This will launch the ROS bridge server that allows the GUI to send ROS topics messages, as well as webpack dev server to run the GUI code and allow for live reloading and other nice features for web development. Open your browser and navigate to http://localhost:8080/ and the GUI should be running.
