@@ -16,16 +16,22 @@ Turn towards the AR tag so you are directly aligned. Then drive forward until yo
 
 # Localization
 
-TODO: link to localization page
+For localization, you will write a ROS node that uses GPS and IMU data to figure out where the rover is, and then publish this information as a transform in the TF tree. Make sure you read the beginning of the [Localization page](https://github.com/umrover/mrover-ros/wiki/Localization) before working on this part of the project. Here is the interface your node should follow:
 
-### Data Input
-Your node will use data from a GPS unit and an IMU to figure out where the rover is. The GPS data will be provided to you as [NavSatFix messages](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/NavSatFix.html) published to the topic `/gps/fix`. The IMU data will be provided as [IMU messages](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/Imu.html) published to the topic `/imu`.
+### Inputs
+- GPS data: [NavSatFix messages](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/NavSatFix.html) published to the `/gps/fix` topic
+- IMU data: [IMU messages](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/Imu.html) published to the `/imu` topic
 
-First, you should make your node subscribe to these topics and print out the data
+### Outputs
+- Rover pose: transform published to TF tree
 
-Once we have this data, we need to use it to create an SE3 that represents the pose of the rover in the world.
+### Subscribing to Sensor Data
+
+You should start by subscribing to the GPS and IMU sensor data provided as inputs. To do this, you will have to create two `rospy.Subscriber` objects, as well as a callback function for each. In your callback function, all you should do for now is print out the data you're receiving, that way you can make sure you're successfully getting the data. For more help on writing a subscriber, read [this ROS tutorial](http://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber%28python%29) on writing a Publisher/Subscriber Node.
+
 
 ### Linearize GPS coordinates into euclidean coordinates
+Now that we have our data, we need to use it to figure out where the rover is; Let's start with GPS. The GPS latitude and longitude coordinates tell us where we are in spherical earth coordinates, but what we really want are cartesian (x, y, z) coordinates.
 
 ### Publish pose to TF tree
 
