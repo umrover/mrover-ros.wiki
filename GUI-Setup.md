@@ -18,7 +18,7 @@ cd src/teleop/gui/
 Then use yarn to install the dependencies that are defined in the package.json file in this directory.
 
 ```bash
-sudo yarn install --ignore-engines
+sudo yarn install
 ```
 
 Make sure that you have all dependencies installed and have built your workspace.
