@@ -21,6 +21,13 @@ Then use yarn to install the dependencies that are defined in the package.json f
 sudo yarn install
 ```
 
+If you are having trouble installing yarn, you may need to update your version of node.
+
+```bash
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+sudo apt-get install -y nodejs
+```
+
 Make sure that you have all dependencies installed and have built your workspace.
 ```bash
 rosdep install --from-paths ~/catkin_ws/src --ignore-src -y --rosdistro=noetic
