@@ -1,8 +1,17 @@
-## EKF
+## What is Localization?
+In simple terms, localization is just figuring out where the robot is. In the case of our rover, we need to know what point it is located at in 3D space, as well as what the angle it is rotated in each axis. We need to have this data at all times, and it needs to be updated frequently enough to keep up with the rover's motion. To get this information, we employ a variety of sensors:
 
-## Starter project: filter data with a KF
+### GPS
+GPS (Global Positioning System) is a system that uses signals from an array of satellites orbiting earth to figure out where you are on the planet (read more about how this works [here](https://en.wikipedia.org/wiki/Global_Positioning_System)). We use a GPS unit mounted to the rover, which outputs our position on the earth in latitude and longitude coordinates.
 
 TODO: copy/adapt [David's RTK wiki page](https://github.com/umrover/mrover-workspace/wiki/Introduction-to-RTK) (and any other useful pages) from the old mrover workspace into here 
+
+### IMU
+An IMU (Inertial Measurement Unit) is a device that contains several sensors that are used in combination to measure orientation and movement. A 9DoF (Degree of Freedom) IMU like the one we use consists of:
+- A 3 axis gyroscope, which can measure angular velocity in each axis
+- A 3 axis accelerometer, which can measure linear acceleration in each axis
+- A 3 axis magnetometer, which essentially acts as a compass and can measure the direction of magnetic north in each axis
+All of this data is then combined using sensor fusion algorithms (more on this later) in order to produce a bearing measurement, AKA the angle of rotation around the Z axis.
 
 ## Guide to Localization Frames
 When determining and defining where the robot is, we have to deal with an inherent tradeoff in data quality. Usually data sources can be either locally accurate or globally accurate, but it is much more difficult to get a single source of data that is both globally and locally accurate.
