@@ -21,6 +21,8 @@ __TODO__: add an image of an IMU
 
 __TODO__: add section about cameras and visual odometry
 
+__TODO__: section about GPS linearization and how accurate it is
+
 ## Guide to Localization Frames
 When determining and defining where the robot is, we have to deal with an inherent tradeoff in data quality. Usually data sources can be either locally accurate or globally accurate, but it is much more difficult to get a single source of data that is both globally and locally accurate.
 
