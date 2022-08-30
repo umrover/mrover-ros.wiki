@@ -15,8 +15,9 @@ Identify an AR tag
 Turn towards the AR tag so you are directly aligned. Then drive forward until you are within a set threshold.
 
 # Localization
+Make sure you read the beginning of the [Localization page](https://github.com/umrover/mrover-ros/wiki/Localization) before working on this part of the project.
 
-For localization, you will write a ROS node that uses GPS and IMU data to figure out where the rover is, and then publish this information as a transform in the TF tree. Make sure you read the beginning of the [Localization page](https://github.com/umrover/mrover-ros/wiki/Localization) before working on this part of the project. Here is the interface your node should follow:
+For localization, you will write a ROS node that uses GPS and IMU data to figure out where the rover is, and then publish this information as a transform in the TF tree. Here is the interface your node should follow:
 
 ### Inputs
 - GPS data: [NavSatFix messages](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/NavSatFix.html) published to the `/gps/fix` topic
@@ -31,7 +32,14 @@ You should start by subscribing to the GPS and IMU sensor data provided as input
 
 
 ### Linearize GPS coordinates into euclidean coordinates
-Now that we have our data, we need to use it to figure out where the rover is; Let's start with GPS. The GPS latitude and longitude coordinates tell us where we are in spherical earth coordinates, but what we really want are cartesian (x, y, z) coordinates.
+Now that we have our data, we need to use it to figure out where the rover is; Let's start with GPS. The GPS latitude and longitude coordinates tell us where we are in spherical earth coordinates, but what we really want are cartesian (x, y, z) coordinates. Because our rover is driving in an area that is tiny relative to the size of the earth, we can approximate the area the rover drives in as a flat plane tangent to the surface of the earth:
+
+![image](https://user-images.githubusercontent.com/32557768/187351874-6eb6fe51-17bd-49cd-bf08-f6d99abbad5e.png)
+
+For this to work, we will need to define a point on the earth in (latitude, longitude) coordinates where the center of our tangent plane will be; this point will be called the reference point. As long as this reference point is close to where the rover is going to be (close on the scale of the earth), this tangent plane will be a provide a pretty good approximation, so for this project we will simulate the rover as driving near ann arbor, so we will use reference coordinates of `latitude = 42.2, longitude = -83.7`.
+
+
+
 
 ### Publish pose to TF tree
 
