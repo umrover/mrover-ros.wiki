@@ -21,7 +21,7 @@ For localization, you will write a ROS node that uses GPS and IMU data to figure
 
 ### Inputs
 - GPS data: [NavSatFix messages](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/NavSatFix.html) published to the `/gps/fix` topic
-- IMU data: [IMU messages](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/Imu.html) published to the `/imu` topic
+- IMU data: [Imu messages](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/Imu.html) published to the `/imu` topic
 
 ### Outputs
 - Rover pose: transform published to TF tree
