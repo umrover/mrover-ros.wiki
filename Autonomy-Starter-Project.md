@@ -14,6 +14,16 @@ Identify an AR tag
 
 Turn towards the AR tag so you are directly aligned. Then drive forward until you are within a set threshold.
 
+For navigation, you will write a ROS node that uses the outputs of the localization and perception nodes in order to command the rover towards the AR tag. It is often easiest to think in terms of inputs and outputs so here are the inputs and outputs for this node:
+
+### Inputs
+- Course data: [Course message] (https://github.com/umrover/mrover-ros/blob/master/msg/Course.msg)
+- Rover pose: transform from TF tree
+- AR tag position: transform from TF tree 
+
+### Outputs
+- Velocity data: [Twist message] (http://docs.ros.org/en/lunar/api/geometry_msgs/html/msg/Twist.html)
+
 # Localization
 Make sure you read the beginning of the [Localization page](https://github.com/umrover/mrover-ros/wiki/Localization) before working on this part of the project.
 
