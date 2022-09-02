@@ -6,8 +6,9 @@ If you notice any part of this wiki being out-of-date, conflicting with somethin
 
 ## Important Links
 * Check out the workflow intro: https://github.com/umrover/workflow-intros
-* [Autonomy starter project](Autonomy-Starter-Project)
 * [I want to jump in!](2.-Install-ROS)
+* [Autonomy starter project](Autonomy-Starter-Project)
+* [ESW starter project](ESW-Starter-Project)
 
 ## Contact
 
