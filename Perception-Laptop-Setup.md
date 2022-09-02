@@ -19,3 +19,5 @@ https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html#ubuntu-ins
 ## Install ZED SDK
 
 https://www.stereolabs.com/developers/release/
+
+`wget https://download.stereolabs.com/zedsdk/3.7/cu117/ubuntu20`
