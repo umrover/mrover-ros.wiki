@@ -1,6 +1,6 @@
 ### Creating a Custom Tag Message
 
-One can think of an entire ROS project as a collection of nodes that talk to each other via named [topics](http://wiki.ros.org/Topics). Without any extra info, the data flowing between the nodes are just bytes. [Messages](http://wiki.ros.org/msg) identify how this data is structured (go ahead and read the linked Wiki page). We want to make a message that tells Navigation where the tag is in camera space. Here is one possible solution:
+One can think of an entire ROS project as a collection of nodes that talk to each other via named [topics](http://wiki.ros.org/Topics). Without any extra info, the data flowing between the nodes are just bytes. [Messages](http://wiki.ros.org/msg) identify how this data is structured (go ahead and read the linked Wiki page). We want to make a message that tells Navigation where the tag is. Here is one possible solution:
 
 ```
 int32 tag_id
