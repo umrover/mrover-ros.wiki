@@ -41,6 +41,8 @@
 
 [Vectorization](Vectorization)
 
+[Autonomy Starter Project](Autonomy-Starter-Project)
+
 #### Navigation
 [Navigation](Navigation)
 
