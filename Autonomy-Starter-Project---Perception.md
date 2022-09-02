@@ -50,7 +50,7 @@ If you are done early, try to subscribe to the point cloud topic and generate a 
 
 #### What is Camera Space?
 
-![ArUco tag](https://user-images.githubusercontent.com/20666629/188225154-544900f7-f7c1-41b3-82fd-4d0ccfa1dcd9.png)
+![ArUco Tag Camera Space Example](https://user-images.githubusercontent.com/20666629/188225154-544900f7-f7c1-41b3-82fd-4d0ccfa1dcd9.png)
 
-Consider the following image. Let's say it is 400x400 pixels. We can define a coordinate system that starts at the top left corner, consider that (0,0) with positive values of x extending right and positive values of y extending downward. The center of the tag would be about (300,100) in this space.
+Consider the following image. Let's say it is 400x400 pixels. We can define a coordinate system that starts at the top left corner, consider that `(0,0)` with positive values of x extending right and positive values of y extending downward. The center of the tag would be about `(300,100)` in this space.
 
