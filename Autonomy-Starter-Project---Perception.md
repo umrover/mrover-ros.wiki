@@ -1,25 +1,12 @@
-### Detecting ArUco tags
-
-Direct your attention to the `Perception::findTagsInImage` function. Our first task will be to extract the ArUco tags from the `image` parameter and place them into the `tags` output vector.
-
-You will want to use the [`cv::aruco::detectMarkers`](https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html) function for this. Read the hint to understand what parameters you need to pass.
-
-### Selecting the Center-most Tag
-
-Next you will want to select the tag from this vector that is closest to the center of the camera. In other words the distance to (0,0) is smallest. Go ahead and fill in the `Perception::selectTag` function.
-
-### Publishing the Tag
-
-Now that we have our desired tag, it is time to publish it to the proper topic. Implement `Perception::publishTag`.
-
 ### Creating a Custom Tag Message
 
 One can think of an entire ROS project as a collection of nodes that talk to each other via named [topics](http://wiki.ros.org/Topics). Without any extra info, the data flowing between the nodes are just bytes. [Messages](http://wiki.ros.org/msg) identify how this data is structured (go ahead and read the linked Wiki page). We want to make a message that tells Navigation where the tag is in camera space. Here is one possible solution:
 
 ```
 int32 tag_id
-float32 x
-float32 y
+float32 xTagCenterPixel
+float32 yTagCenterPixel
+float32 distance
 ```
 
 Make this a new file called `StarterProjectTag.msg` under the `msg` folder in the top-level `mrover` directory. You know you are in the right place if you see the `Course` and `Waypoint` messages already.
@@ -34,6 +21,25 @@ add_message_files(
         StarterProjectTag.msg    <------ add your new message here
 )
 ```
+
+
+### Detecting ArUco tags
+
+Direct your attention to the `Perception::findTagsInImage` function. Our first task will be to extract the ArUco tags from the `image` parameter and place them into the `tags` output vector.
+
+You will want to use the [`cv::aruco::detectMarkers`](https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html) function for this. Read the hint to understand what parameters you need to pass.
+
+Make sure to also fill in `Perception::getDistanceApproxFromTagCorners` and `Perception::getCenterFromTagCorners`. You should use these in the `Perception::findTagsInImage`.
+
+Implementing these two functions will require from thought and we will not provide a way to do it. Discuss with your partners or others about how to solve both. `xTagCenterPixel` and `yTagCenterPixel` can be thought of as the center of the four corners of the tags, which you have access to via `std::vector<cv::Point2f>`. Note the types carefull! It is worth reading them in `perception.hpp`. For distance, you only need an approximation. It will be used to drive towards the tag and stop within a distance. Be creative!
+
+### Selecting the Center-most Tag
+
+Next you will want to select the tag from this vector that is closest to the center of the camera. In other words the distance to (0,0) is smallest. Go ahead and fill in the `Perception::selectTag` function.
+
+### Publishing the Tag
+
+Now that we have our desired tag, it is time to publish it to the proper topic. Implement `Perception::publishTag`.
 
 ### Extra Work
 
