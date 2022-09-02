@@ -27,3 +27,5 @@ https://www.stereolabs.com/developers/release/
 `chmod +x ./ZED_Installer`
 
 `./ZED_Installer`
+
+Spam enter, all the default settings are good enough
