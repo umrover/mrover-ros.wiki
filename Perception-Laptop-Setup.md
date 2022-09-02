@@ -20,4 +20,8 @@ https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html#ubuntu-ins
 
 https://www.stereolabs.com/developers/release/
 
-`wget https://download.stereolabs.com/zedsdk/3.7/cu117/ubuntu20`
+`wget https://download.stereolabs.com/zedsdk/3.7/cu117/ubuntu20 -O ZED_Installer`
+
+`chmod +x ./ZED_Installer`
+
+`./ZED_Installer`
