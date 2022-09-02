@@ -11,6 +11,14 @@ float32 distance
 
 Make this a new file called `StarterProjectTag.msg` under the `msg` folder in the top-level `mrover` directory. You know you are in the right place if you see the `Course` and `Waypoint` messages already.
 
+<details open>
+<summary>What is camera space?</summary>
+<br>
+![ArUco Tag](https://user-images.githubusercontent.com/20666629/188224875-84ee8bd6-f231-489e-b35b-b5e607b86ea5.png)
+
+Consider the following image. Let's say it is 500x500 pixels. We can define a coordinate system that starts at the top left corner, consider that (0, 0) with positive values of x extending right and positive values of y extending downward.
+</details>
+
 You may be asking now, how do I use this in C++? I just made some text file? The answer is that you have to now add your file to the `CMakeList.txt` file present in the top-level directory. CMake will *automatically* generate the C++ code for this message!
 
 ```cmake
