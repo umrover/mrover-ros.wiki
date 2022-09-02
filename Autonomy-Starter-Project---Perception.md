@@ -4,13 +4,13 @@ Direct your attention to the `Perception::findTagsInImage` function. Our first t
 
 You will want to use the [`cv::aruco::detectMarkers`](https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html) function for this. Read the hint to understand what parameters you need to pass.
 
-### Selecting the Center-most tag
+### Selecting the Center-most Tag
 
-Next you will want to select the tag from this vector that is closest to the center of the camera. In other words the distance to (0,0) is smallest. Go ahead and fill in the `selectTag` function.
+Next you will want to select the tag from this vector that is closest to the center of the camera. In other words the distance to (0,0) is smallest. Go ahead and fill in the `Perception::selectTag` function.
 
 ### Publishing the Tag
 
-Now that we have our desired tag, it is time to publish it to the proper topic. Implement `publishTag`.
+Now that we have our desired tag, it is time to publish it to the proper topic. Implement `Perception::publishTag`.
 
 ### Creating a Custom Tag Message
 
