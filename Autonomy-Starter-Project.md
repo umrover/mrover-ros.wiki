@@ -8,7 +8,15 @@ Follow the setup instructions [here](./2.-Install-ROS) to setup up the codebase.
 
 # Perception
 
-Identify an AR tag
+Make sure you read the "Overview" of the [Perception page](./Perception) before working on this part of the project.
+
+For perception, you will write a ROS node that uses camera data to detect ArUco tags using [OpenCV](https://github.com/opencv/opencv), a popular computer vision library. Navigation will read this data in order to align the rover with it.
+
+### Inputs
+- Image data: [`ImageConstPtr` messages from image transport](http://wiki.ros.org/image_transport) published to the `camera/color/image_raw` topic
+
+### Outputs
+- Tag position in camera space: Custom message published to `tag`
 
 # Navigation
 
