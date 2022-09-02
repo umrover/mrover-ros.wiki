@@ -18,6 +18,8 @@ For perception, you will write a ROS node that uses camera data to detect ArUco 
 ### Outputs
 - Tag position in camera space: Custom message published to `tag`
 
+Now proceed to [perception-specific page](./Autonomy-Starter-Project---Perception) for the implementation! You will notice a common theme on MRover is breaking down problems into inputs and outputs then providing more details on specifics in separate locations.
+
 # Navigation
 
 Turn towards the AR tag so you are directly aligned. Then drive forward until you are within a set threshold.
@@ -33,7 +35,7 @@ For navigation, you will write a ROS node that uses the outputs of the localizat
 - Velocity data: [Twist message] (http://docs.ros.org/en/lunar/api/geometry_msgs/html/msg/Twist.html)
 
 # Localization
-Make sure you read the beginning of the [Localization page](https://github.com/umrover/mrover-ros/wiki/Localization) before working on this part of the project.
+Make sure you read the beginning of the [Localization page](./Localization) before working on this part of the project.
 
 For localization, you will write a ROS node that uses GPS and IMU data to figure out where the rover is, and then publish this information as a transform in the TF tree. Here is the interface your node should follow:
 
