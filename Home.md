@@ -16,7 +16,7 @@ Reach out to the 2022-2023 Software Branch Lead, Cameron Tressler, at [mrover-so
 
 Reach out to all the 2022-2023 software leads at [rover-software-23@umich.edu](mailto:rover-software-23@umich.edu).
 
-## Diversity, Equity, and Inclusion
+## Inclusivity
 
 MRover, and specifically the Software Branch, is committed to creating an environment in which all members are comfortable. Any student at UMich should be able to join the Software Branch, put in the work, and feel included as a valued member. A culture of inclusivity will lead to Software members being able to contribute their best work and get the most out of their experience.
 
