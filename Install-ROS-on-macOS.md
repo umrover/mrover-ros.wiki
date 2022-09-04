@@ -13,6 +13,7 @@ Download Ubuntu server ISO here:
 1) Make sure you have [brew](https://brew.sh/) installed
 2) `brew install --cask utm`
 3) Install the downloaded OS from the iso file, make sure you enabled experimental GPU acceleration with OpenGL
+4) Run `sudo apt install tasksel && sudo tasksel install ubuntu-desktop` to install GNOME (the display manager)
 
 ### VMWare (preferred for Intel)
 
