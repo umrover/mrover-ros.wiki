@@ -6,8 +6,9 @@ Download Ubuntu server ISO here: https://cdimage.ubuntu.com/releases/20.04/relea
 
 ### Main Option - UTM
 
-1) `brew install utm`
-2) Install the downloaded OS from the iso file
+1) Make sure you have [brew](https://brew.sh/) installed
+2) `brew install --cask utm`
+3) Install the downloaded OS from the iso file
 
 ### Other Option - VMWare
 
