@@ -12,13 +12,10 @@ Download Ubuntu server ISO here:
 
 1) Make sure you have [brew](https://brew.sh/) installed
 2) `brew install --cask utm`
-3) Install the downloaded OS from the iso file
+3) Install the downloaded OS from the iso file, make sure you enabled experimental GPU acceleration with OpenGL
 
 ### VMWare (preferred for Intel)
 
 1) Request a license to VMWare Fusion following this guide: https://its.umich.edu/computing/computers-software/software-services/software-information/vmware
 2) M1: Download the preview here: https://customerconnect.vmware.com/downloads/get-download?downloadGroup=FUS-PUBTP-22H2, Intel: Download the regular version
-3) Install the downloaded OS from the iso file
-
-### Important Notes
-- Enable 3D acceleration in the settings under "Display"
+3) Install the downloaded OS from the iso file, make sure you enable 3D acceleration
