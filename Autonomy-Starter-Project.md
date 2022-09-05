@@ -30,7 +30,7 @@ For navigation, you will write a ROS node that uses the outputs of the localizat
 
 ### Inputs
 - Rover pose: transform from TF tree
-- AR tag position: transform from TF tree 
+- Tag message published from the perception node (from channel `tag`)
 
 ### Outputs
 - Velocity data: [Twist message](http://docs.ros.org/en/lunar/api/geometry_msgs/html/msg/Twist.html)
