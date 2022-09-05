@@ -29,12 +29,31 @@ Turn towards the AR tag so you are directly aligned. Then drive forward until yo
 For navigation, you will write a ROS node that uses the outputs of the localization and perception nodes in order to command the rover towards the AR tag. It is often easiest to think in terms of inputs and outputs so here are the inputs and outputs for this node:
 
 ### Inputs
-- Course data: [Course message] (https://github.com/umrover/mrover-ros/blob/master/msg/Course.msg)
 - Rover pose: transform from TF tree
 - AR tag position: transform from TF tree 
 
 ### Outputs
-- Velocity data: [Twist message] (http://docs.ros.org/en/lunar/api/geometry_msgs/html/msg/Twist.html)
+- Velocity data: [Twist message](http://docs.ros.org/en/lunar/api/geometry_msgs/html/msg/Twist.html)
+
+### General Project Structure
+
+We've created the base structure of the project for you in order to mimic the structure of our current code. We recognize that there are other ways to do this and probably ways to do the same thing in less code however we want you to gain an understanding of [smach](http://wiki.ros.org/smach) and the general way we structure code in the navigation subsystem. With that said here is an outline of each subcomponent of the navigation system and what it is responsible for as well as what you will need to do in each one in order to complete the project.
+
+#### Context class
+
+##### Rover class
+
+##### Enviornment class
+
+#### Navigation class
+
+#### Base state (no todo's, fully provided)
+
+#### Done state (no todo's, fully provided)
+
+#### Tag Seek State
+
+#### main function
 
 # Localization
 Make sure you read the beginning of the [Localization page](./Localization) before working on this part of the project.
