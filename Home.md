@@ -1,5 +1,8 @@
 Welcome to the MRover wiki! This is the primary source of documentation and tutorials for MRover Software. Check out the right sidebar for specific information!
 
+![20220603_080304](https://user-images.githubusercontent.com/10037572/188723433-21ef7d4c-9f5f-47fb-96da-323b737878c8.jpg)
+
+
 In you've recently joined, make sure you have access to the Google Drive and Slack (ask a lead if you don't).
 
 If you notice any part of this wiki being out-of-date, conflicting with something else, or just unclear, please let a lead know or open an issue with the documentation label. 
