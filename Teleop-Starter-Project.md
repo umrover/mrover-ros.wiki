@@ -98,8 +98,10 @@ export default {
 }
 ```
 Your menu will now look like this:
-(IMAGE OF MENU VUE)
-but you'll notice that when you click the button it takes you to a blank page. This is because we need to define the route. Open the src/router/index.js file. We are going to add a route that looks very much like the one that is already present for the menu. 
+<br/>
+![image](https://user-images.githubusercontent.com/71604997/188680144-724e2145-3ba5-48e5-b25e-42cc5fed8122.png)
+<br/>
+You'll likely notice that when you click the button it takes you to a blank page. This is because we need to define the route. Open the src/router/index.js file. We are going to add a route that looks very much like the one that is already present for the menu. 
 
 ``` javascript
 import Vue from 'vue'
@@ -133,7 +135,9 @@ export default new Router({
 Next we are going to send the values from the joysticks that are currently being gotten in the interval to a ros joystick topic. To do this, first we are going to create a message file. Create a new directory in the top-level of your teleop_training workspace called "msg" and inside this folder create a new file called Joystick.msg. 
 <br/>
 Your workspace should now look like this:
-******** Image of msg folder *************
+<br/>
+<br/>
+![image](https://user-images.githubusercontent.com/71604997/188680669-3c3122ef-8c10-43d7-9aff-6d3d348133ac.png)
 <br/>
 <br/>
 For any returning members, this is the replacement for the old rover_msgs folder that held all of the .lcm files. Inside the Joystick.msg file we will define the members of the message we are going to be sending:
