@@ -236,7 +236,11 @@ def main():
     drive = DriveControl()
     rospy.init_node("teleop_starter")
     rospy.Subscriber("/joystick", Joystick, drive.joystick_callback)
+
+    rospy.spin()
 ```
+
+Note the rospy.spin() function at the end, this just tells ROS to continue running this node and checking the subscriptions until the node is shut down manually (using ctrl+C in the terminal)
 
 This will subscribe to the /joystick topic and run the joystick_callback function that we are about to define each time a message is received. Now we need to actually translate the joystick values to motor values. Create a new message called WheelCmd.msg to send values to the wheels.
 
@@ -415,8 +419,8 @@ This should display the same values that are displayed on the GUI end of things.
 # Final Outputs
 Your final Motor sim screen should look something like this:
 <br/>
-(IMAGE OF MOTOR_SIM)
+![image](https://user-images.githubusercontent.com/71604997/188685081-a38dc3c0-9d51-4933-9ad6-ce20ed944bbc.png)
 <br/>
-I reccomend that you use rostopic and send several /joystick messages and think about whether the outputs make sense for our rover. Remember that the rover turns by having opposite values sent to each side of the drivetrain and not by steering like a car.
+It is highly reccomended that you use rostopic and send several /joystick messages and think about whether the outputs make sense for our rover. Remember that the rover turns by having opposite values sent to each side of the drivetrain and not by steering like a car.
 
 With this, you have finished the teleop starter project and hopefully should feel comfortable writing code that can be used to control the rover. Congratulations!
