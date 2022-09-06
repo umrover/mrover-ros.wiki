@@ -25,7 +25,7 @@ This file defines the packages that yarn installs when running the "yarnpkg inst
 <br/><br/>
 Next let's look at the src/components directory as well as router/index.js. Menu.vue defines the main menu that can be found at the default route of our program. <br/><br/> DriveControls.vue has some basic code to get values from the Joystick that is normally used to operate the rover.
 ``` javascript
-interval = window.setInterval(() => {
+ interval = window.setInterval(() => {
       const gamepads = navigator.getGamepads()
       for (let i = 0; i < 4; i++) {
         const gamepad = gamepads[i]
@@ -44,11 +44,11 @@ interval = window.setInterval(() => {
             // forward on joystick is -1, so invert
             this.linear = -1 * gamepad.axes[JOYSTICK_CONFIG['forward_back']]
             
+            const joystickData = {
+              'forward_back': this.linear,
+              'left_right': this.rotational,
+            }
           }
-        }
-        const joystickData = {
-          'forward_back': this.linear,
-          'left_right': this.rotational,
         }
         
       }
@@ -213,6 +213,27 @@ Vue.config.productionTip = false
 });*
 ```
 $ros is a prototype variable, this is essentially the Vue.js version of a global variable. In Any component we can access prototype variables by using "this.". Typically prototype variables are prefixed with a dollar sign to differentiate them from the component member variables.
+
+Now you need to actually use the publisher to send joystick values:
+```javascript
+...
+            const joystickData = {
+              'forward_back': this.linear,
+              'left_right': this.rotational,
+            }
+    
+            *var joystick_message = new ROSLIB.Message(
+              joystickData
+            );
+            
+            this.joystick_pub.publish(joystick_message)*
+          }
+        }
+        
+      }
+  }, updateRate*1000)
+...
+```
 # Creating a node to transform joystick values to motor outputs
 Now we need to make a new node that will translate our joystick inputs to the actual values that will be sent to the left and right drivetrain of the rover. Create a python file in the starter_project/teleop directory called teleop_starter.py. Here is some boilerplate code to get started:
 ```python
