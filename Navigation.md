@@ -1,4 +1,5 @@
 ## State machine diagram 
+<img width="213" alt="187809405-8f155a00-e52a-47b6-a0f0-45d453ad9207" src="https://user-images.githubusercontent.com/10037572/188725584-cbda1d91-6225-4d0b-8f9a-a87d86af5dec.png">
 
 
 ## State descriptions 
