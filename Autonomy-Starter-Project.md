@@ -41,13 +41,28 @@ We've created the base structure of the project for you in order to mimic the st
 #### Context class (no todo', fully provided)
 
 in `context.py`
+
 The goal of this class is to provide access to an interface for reading and writing information regarding the rover's environment and the rover itself. It contains objects of `Rover` and `Environment` both of which you will need to implement various functions in. It also contains the ROS publisher and subscriber objects that you will need to use to listen to and send the messages for this node.
 
  
 #### Rover class
 
 in `context.py`
-Lets start by implementing the Rover class. The rover object (accessed through the context object)
+
+Lets start by implementing the Rover class. The rover object (accessed through the context object) is responsible for the interface for all things related to the rover. In our case this will mean we need to implement three functions. 
+
+1. `get_pose(self) -> SE3`
+
+Here we will need to fill in the code so that the function returns an SE3 object that represents where the rover is in the world. For more information about SE3s and what they are checkout [this wikipage](https://github.com/umrover/mrover-ros/wiki/Intro-to-3D-Poses,-Transforms,-and-Rotations). Additionally, read over the docstrings within utils/SE3.py to see the full SE3 interface and understand what the interface is. Once you do that you're going to want to use the `from_tf_tree` function in order to get the SE3 that represents the rover's pose. Also note that the tf_buffer has already been created for you and is owned by the Context object which is called ctx in the rover class.
+
+
+2. `send_drive_command(self, twist: Twist)` 
+
+Here we will need to fill in the code so that the function publishes a twist message using the velocity command publisher object that is also already a member of the context.
+
+3. `send_drive_stop(self)`
+
+Here we will need to fill in the function so that it stops the rover when run (hint: use send_drive_command)
 
 #### Enviornment class
 
