@@ -23,10 +23,9 @@ For perception, you will write a ROS node that uses camera data to detect ArUco 
 Now proceed to [perception-specific page](./Autonomy-Starter-Project---Perception) for the implementation! You will notice a common theme on MRover is breaking down problems into inputs and outputs then providing more details on specifics in separate locations.
 
 # Navigation
+Turn towards a given point (5 meters, 5 meters) and then drive towards it until you are within a set threshold. Once you are there the rover should be able to see an AR tag. Turn towards the AR tag so you are directly aligned. Then drive forward until you are within a set threshold.
 
-Turn towards the AR tag so you are directly aligned. Then drive forward until you are within a set threshold.
-
-For navigation, you will write a ROS node that uses the outputs of the localization and perception nodes in order to command the rover towards the AR tag. It is often easiest to think in terms of inputs and outputs so here are the inputs and outputs for this node:
+For navigation, you will write a ROS node that uses the outputs of the localization and perception nodes in order to command the rover towards the point and then the AR tag. It is often easiest to think in terms of inputs and outputs so here are the inputs and outputs for this node:
 
 ### Inputs
 - Rover pose: transform from TF tree
@@ -37,13 +36,20 @@ For navigation, you will write a ROS node that uses the outputs of the localizat
 
 ### General Project Structure
 
-We've created the base structure of the project for you in order to mimic the structure of our current code. We recognize that there are other ways to do this and probably ways to do the same thing in less code however we want you to gain an understanding of [smach](http://wiki.ros.org/smach) and the general way we structure code in the navigation subsystem. With that said here is an outline of each subcomponent of the navigation system and what it is responsible for as well as what you will need to do in each one in order to complete the project.
+We've created the base structure of the project for you in order to mimic the structure of our current code. We recognize that there are other ways to do this and probably ways to do the same thing in less code however we want you to gain an understanding of [smach](http://wiki.ros.org/smach) and the general way we structure code in the navigation subsystem. With that said here is an outline of each subcomponent of the navigation system and what it is responsible for as well as what you will need to do in each one in order to complete the project. Start by implementing the underlying infrastructure required for the navigation node to be able to properly read its inputs and send its outputs then write the logic for each of the two states that you will need for the project.
 
-#### Context class
+#### Context class (no todo', fully provided)
 
-##### Rover class
+in `context.py`
+The goal of this class is to provide access to an interface for reading and writing information regarding the rover's environment and the rover itself. It contains objects of `Rover` and `Environment` both of which you will need to implement various functions in. It also contains the ROS publisher and subscriber objects that you will need to use to listen to and send the messages for this node.
 
-##### Enviornment class
+ 
+#### Rover class
+
+in `context.py`
+Lets start by implementing the Rover class. The rover object (accessed through the context object)
+
+#### Enviornment class
 
 #### Navigation class
 
@@ -51,7 +57,15 @@ We've created the base structure of the project for you in order to mimic the st
 
 #### Done state (no todo's, fully provided)
 
+
+
+#### Drive State
+
+The goal of this state is to drive towards the set point (5, 5)
+
 #### Tag Seek State
+
+The goal of this state is to drive towards the AR tag
 
 #### main function
 
