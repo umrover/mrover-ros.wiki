@@ -30,6 +30,8 @@
 
 [GUI Setup](GUI-Setup)
 
+[Teleop Starter Project](Teleop Starter Project)
+
 #### Auton All 
 [Autonomy Overview](4.-Autonomy-Overview)
 
