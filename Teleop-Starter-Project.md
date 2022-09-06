@@ -168,7 +168,7 @@ let interval;
 ...
 ```
 
-Then we will declare a publisher object with type to publish to the topic "/joystick" with a type of "mrover/Joystick.msg"
+Then we will declare a publisher object with type to publish to the topic "/joystick" with a type of "mrover/Joystick"
 <br/>
 The object will be declared in the data section and then assigned in the created() function so that only one publisher is created for each topic.
 ```javascript
@@ -193,7 +193,7 @@ data () {
   *this.joystick_pub = new ROSLIB.Topic({ <-- creating the publisher
     ros : this.$ros,
     name : '/joystick',
-    messageType : 'mrover/Joystick.msg'
+    messageType : 'mrover/Joystick'
   });*
 
   const updateRate = 0.05;
@@ -381,13 +381,13 @@ Now we need to subscribe to the /wheel_cmd topic and assing it's values to left 
   this.joystick_pub = new ROSLIB.Topic({
     ros : this.$ros,
     name : '/joystick',
-    messageType : 'mrover/Joystick.msg'
+    messageType : 'mrover/Joystick'
   });
 
   *this.wheel_cmd_sub = new ROSLIB.Topic({
     ros : this.$ros,
     name : '/wheel_cmd',
-    messageType : 'mrover/WheelCmd.msg'
+    messageType : 'mrover/WheelCmd'
   });
 
   this.wheel_cmd_sub.subscribe((msg) => {
@@ -407,3 +407,16 @@ You can send a Joystick messages by entering:
 ```bash
 rostopic pub /joystick mrover/Joystick '{forward_back : 1.0, left_right: 0.0}'
 ```
+rostopic is a super helpful tool for debugging, the other most important command to know about is rostopic echo. After sending your joystick message run the following command in another terminal:
+```bash
+rostopic echo /wheel_cmd
+```
+This should display the same values that are displayed on the GUI end of things. You can learn more about rostopic [here](http://wiki.ros.org/rostopic).
+# Final Outputs
+Your final Motor sim screen should look something like this:
+<br/>
+(IMAGE OF MOTOR_SIM)
+<br/>
+I reccomend that you use rostopic and send several /joystick messages and think about whether the outputs make sense for our rover. Remember that the rover turns by having opposite values sent to each side of the drivetrain and not by steering like a car.
+
+With this, you have finished the teleop starter project and hopefully should feel comfortable writing code that can be used to control the rover. Congratulations!
