@@ -2,9 +2,7 @@
 <img width="213" alt="187809405-8f155a00-e52a-47b6-a0f0-45d453ad9207" src="https://user-images.githubusercontent.com/10037572/188725584-cbda1d91-6225-4d0b-8f9a-a87d86af5dec.png">
 
 
-## State descriptions 
-
-### What is a State Machine and why do we use Smach?:
+## What is a State Machine and why do we use Smach?
 
 A state is an object that defines a certain mode of behavior for a system. We can define a state through its behavior and also its transitions. For our purposes, the Navigation system can be "in" exactly **one** state at any given time. Every time one cycle of the system occurs, we execute the logic of the current state, and then at the end of that execution, we transition into a new state. This new state does not need to be a different state (in fact, most of the time the "new" state is just the same state). In this system, we can create complex behavior in an organized and relatively easy-to-think-about manner. Many times, state machines are created "manually" through code that looks something like this:
 
@@ -32,6 +30,10 @@ switch (state) {
 
 This is probably fine in simple cases such as the one above but when state machines get big and complicated the logic can very quickly get hairy and hard to debug. The solution to this is to rethink what a state really is on a more fundamental level: an object. Every state in a given state machine shares many properties. Every state has some action that gets run and every state can transition into other states. If we implemented each state as an object that inherits from some base class with a function that runs the action and returns some transition, we can then map those transitions to output states and implement that actual logic for putting together the state machine itself just once. In other words, we create the abstraction of states just once for any general state machine, and then we can put together an arbitrarily large state machine just by thinking of it one state at a time. [Smach](http://wiki.ros.org/smach) is a library that already does this. It makes defining states easy and handles the creation and execution of the actual state machine all under the hood. We would highly recommend reading the smach documentation or looking through some smach example code in the link above to understand the smach state interface.
 
+
+
+
+## State descriptions 
 
 ### Base State:
 
