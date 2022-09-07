@@ -82,7 +82,7 @@ This function is the callback function that we have set up for you such that it 
 
 Now we have finished creating the base-level interfaces that we will use to actually write the logic on top! Basically, all of the interaction with the outside world is complete, we now will use the abstractions we've created to code the logic of our state machine. Let's take a look at how we structure single states and build the states that we will need. After that, we will hook our states into the greater state machine and we will have completed the project!
 
-First of all, what is a state? Please read [this page] to learn what a state is and checkout [this page](http://wiki.ros.org/smach/Documentation) for full smach documentation.
+First of all, what is a state? Please read [this page](https://github.com/umrover/mrover-ros/wiki/Navigation#what-is-a-state-machine-and-why-do-we-use-smach) to learn what a state is and checkout [this page](http://wiki.ros.org/smach/Documentation) for full smach documentation.
 
 
 #### Base state (no todo's, fully provided)
