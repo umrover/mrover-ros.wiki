@@ -14,7 +14,7 @@ This starts the simulation environment and starts all necessary nodes for the au
 
 Next from another terminal window/tab (in catkin_ws) run:
 
-`python3 src/mrover/src/state-visualizer/visualizer.py`
+`rosrun mrover visualizer.py`
 
 This will launch a state machine visualizer that should show you the structure of the state machine as well as highlight the current active state.
 
