@@ -66,6 +66,12 @@ Here we will need to fill in the function so that it stops the rover when run (h
 
 #### Enviornment class
 
+The environment class is similar to the rover class except instead of providing an interface to things going on on the rover, it provides an interface to things going on in the environment around the rover. For us this just means implementing one function:
+
+1. `get_fid_data(self) -> Optional[Your Fid Message]`
+
+This function should return either None or your AR tag position message. It should return None if you don't know where the tag is or the most recent ROS message regarding the AR tags position if you do know where the tag is. HINT: you will probably need to create some instance variables in the Enviornment that are updated by your subscriber callback function in order for this to work as intended.
+
 #### Navigation class
 
 #### Base state (no todo's, fully provided)
