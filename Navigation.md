@@ -4,9 +4,35 @@
 
 ## State descriptions 
 
+### What is a State:
+
+A state is an object that defines a certain mode of behavior for a system. We can define a state through its behavior and also its transitions. For our purposes, the Navigation system can be "in" exactly **one** state at any given time. Every time one cycle of the system occurs, we execute the logic of the current state, and then at the end of that execution, we transition into a new state. This new state does not need to be a different state (in fact, most of the time the "new" state is just the same state). In this system, we can create complex behavior in an organized and relatively easy to think about manner. Many times, state machines are created "manually" through code that looks something like this:
+
+`switch (state) {
+    case StateOne:
+       action()
+       if action_complete:
+           state = StateTwo
+       else if action_failed:
+           state = StateThree
+       else:
+           state = StateOne
+       break
+    case StateTwo:
+       print("complete")
+       state = StateTwo
+       break
+    case StateThree:
+      print("failed :(")
+      state = StateThree
+      break
+}`
+
+
+
 ### Base State:
 
-The Base State is a custom parent class created to more cleanly handle termination of states. When developing states be sure to inherit from Base State and override evaluate() instead of execute(). Execute() has been defined within BaseState to call evaluate() and has logic to stop state machine execution if the software is terminated early.
+The Base State is a custom parent class created to more cleanly handle the termination of states. When developing states be sure to inherit from Base State and override evaluate() instead of execute(). Execute() has been defined within BaseState to call evaluate() and has logic to stop state machine execution if the software is terminated early.
 
 
 ### Waypoint State:
@@ -71,5 +97,3 @@ Context is a class that holds many common functions and variables between the st
 * drive_stop(): Publishes a zeroed Twist message to ROS
 * get_transform(str, str) -> SE3: returns an SE3 Pose object of a given frame in the given parent frame (for example we may ask for the pose of a given fid tag in the Odom frame
 * get_rover_pose() -> SE3: returns an SE3 Pose object of the rover in the odom frame
-
-## Starter project: add a new state 
