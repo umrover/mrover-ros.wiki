@@ -8,7 +8,7 @@
 
 A state is an object that defines a certain mode of behavior for a system. We can define a state through its behavior and also its transitions. For our purposes, the Navigation system can be "in" exactly **one** state at any given time. Every time one cycle of the system occurs, we execute the logic of the current state, and then at the end of that execution, we transition into a new state. This new state does not need to be a different state (in fact, most of the time the "new" state is just the same state). In this system, we can create complex behavior in an organized and relatively easy to think about manner. Many times, state machines are created "manually" through code that looks something like this:
 
-`switch (state) {
+`switch (state) { <Br>
     case StateOne:
        action()
        if action_complete:
