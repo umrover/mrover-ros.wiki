@@ -66,6 +66,9 @@ Here we will need to fill in the function so that it stops the rover when run (h
 
 #### Enviornment class
 
+in `context.py`
+
+
 The environment class is similar to the rover class except instead of providing an interface to things going on on the rover, it provides an interface to things going on in the environment around the rover. For us this means implementing two functions:
 
 
@@ -77,12 +80,23 @@ This function should return either None or your AR tag position message. It shou
 
 This function is the callback function that we have set up for you such that it will be invoked every time we receive an AR tag message. Fill it in however you see fit so that the get_fid_data function will work as intended.
 
-#### Navigation class
+Now we have finished creating the base-level interfaces that we will use to actually write the logic on top! Basically, all of the interaction with the outside world is complete, we now will use the abstractions we've created to code the logic of our state machine. Let's take a look at how we structure single states and build the states that we will need. After that, we will hook our states into the greater state machine and we will have completed the project!
+
+First of all, what is a state? Please read [this page] to learn what a state is and checkout [this page](http://wiki.ros.org/smach/Documentation) for full smach documentation.
+
 
 #### Base state (no todo's, fully provided)
 
-#### Done state (no todo's, fully provided)
+See `state.py`
 
+We have provided a Base State (the same one that is used in our current competition code) to provide some useful functionality on top of the basic  `smach.State` class. The basic idea is just to make sure that the state machine will terminate properly no matter what if a user presses ctrl-c. The main thing to takeaway from this is just that when you are creating a state in the mrover navigation node, always extend `BaseState` not `smach.State` and always override `evaluate()` rather than `execute()`. 
+
+
+#### Done state
+
+See `state.py`
+
+We have also provided a Done State that represents the rover in its "Done State" because we don't want our program to just end when the rover completes, we have a state that essentially just loops and does nothing.
 
 
 #### Drive State
@@ -92,6 +106,12 @@ The goal of this state is to drive towards the set point (5, 5)
 #### Tag Seek State
 
 The goal of this state is to drive towards the AR tag
+
+#### Navigation class
+
+
+
+
 
 #### main function
 
