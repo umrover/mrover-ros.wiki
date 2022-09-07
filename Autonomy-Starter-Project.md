@@ -66,11 +66,16 @@ Here we will need to fill in the function so that it stops the rover when run (h
 
 #### Enviornment class
 
-The environment class is similar to the rover class except instead of providing an interface to things going on on the rover, it provides an interface to things going on in the environment around the rover. For us this just means implementing one function:
+The environment class is similar to the rover class except instead of providing an interface to things going on on the rover, it provides an interface to things going on in the environment around the rover. For us this means implementing two functions:
 
-1. `get_fid_data(self) -> Optional[Your Fid Message]`
 
-This function should return either None or your AR tag position message. It should return None if you don't know where the tag is or the most recent ROS message regarding the AR tags position if you do know where the tag is. HINT: you will probably need to create some instance variables in the Enviornment that are updated by your subscriber callback function in order for this to work as intended.
+1. `get_fid_data(self) -> Optional[StarterProjectTag]`
+
+This function should return either None or your AR tag position message. It should return None if you don't know where the tag is or the most recent ROS message regarding the AR tag's position if you do know where the tag is. HINT: you will probably need to create some instance variables in the Environment that are updated by your subscriber callback function in order for this to work as intended.
+
+2. `receive_fid_data(self, message : StarterProjectTag)`
+
+This function is the callback function that we have set up for you such that it will be invoked every time we receive an AR tag message. Fill it in however you see fit so that the get_fid_data function will work as intended.
 
 #### Navigation class
 
