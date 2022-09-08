@@ -22,6 +22,37 @@ For perception, you will write a ROS node that uses camera data to detect ArUco 
 
 Now proceed to [perception-specific page](./Autonomy-Starter-Project---Perception) for the implementation! You will notice a common theme on MRover is breaking down problems into inputs and outputs then providing more details on specifics in separate locations.
 
+
+# Localization
+Make sure you read the beginning of the [Localization page](./Localization) before working on this part of the project.
+
+For localization, you will write a ROS node that uses GPS and IMU data to figure out where the rover is, and then publish this information as a transform in the TF tree. Here is the interface your node should follow:
+
+### Inputs
+- GPS data: [NavSatFix messages](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/NavSatFix.html) published to the `/gps/fix` topic
+- IMU data: [Imu messages](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/Imu.html) published to the `/imu` topic
+
+### Outputs
+- Rover pose: transform published to TF tree
+
+### Subscribing to Sensor Data
+
+You should start by subscribing to the GPS and IMU sensor data provided as inputs. To do this, you will have to create two `rospy.Subscriber` objects, as well as a callback function for each. In your callback function, all you should do for now is print out the data you're receiving, that way you can make sure you're successfully getting the data. For more help on writing a subscriber, read [this ROS tutorial](http://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber%28python%29) on writing a Publisher/Subscriber Node.
+
+
+### Linearize GPS coordinates into euclidean coordinates
+Now that we have our data, we need to use it to figure out where the rover is; Let's start with GPS. The GPS latitude and longitude coordinates tell us where we are in spherical earth coordinates, but what we really want are cartesian (x, y, z) coordinates. Because our rover is driving in an area that is tiny relative to the size of the earth, we can approximate the area the rover drives in as a flat plane tangent to the surface of the earth:
+
+![image](https://user-images.githubusercontent.com/32557768/187351874-6eb6fe51-17bd-49cd-bf08-f6d99abbad5e.png)
+
+For this to work, we will need to define a point on the earth in (latitude, longitude) coordinates where the center of our tangent plane will be; this point will be called the reference point. As long as this reference point is close to where the rover is going to be (close on the scale of the earth), this tangent plane will be a provide a pretty good approximation, so for this project we will simulate the rover as driving near ann arbor, so we will use reference coordinates of `latitude = 42.2, longitude = -83.7`.
+
+
+
+
+### Publish pose to TF tree
+
+
 # Navigation
 Turn towards a given point (5 meters, 5 meters) and then drive towards it until you are within a set threshold. Once you are there the rover should be able to see an AR tag. Turn towards the AR tag so you are directly aligned. Then drive forward until you are within a set threshold.
 
@@ -101,47 +132,31 @@ We have also provided a Done State that represents the rover in its "Done State"
 
 #### Drive State
 
-The goal of this state is to drive towards the set point (5, 5)
+The goal of this state is to drive towards the set point (5, 5). We've created the class for you but you will need to implement the `evaluate()` function. We've provided a general outline in the comments of how this function might be structured but are leaving the implementation mostly up to you. Think about how you will figure out how much driving and turning power needs to be applied in order to move the rover towards a destination. It will be helpful to start with a fairly simple algorithm: turn towards the point and then drive towards it. Remember that the evaluate function will be run every cycle so it may run several hundreds of times before the rover reaches its destination. The function should return a string "outcome" depending on what state it needs to transition to next.
+
+You will also need to add those outcomes to the `add_outcomes` parameter that is passed to the parent constructor.
+
+Hint: Use the functions from context.rover we've already written
 
 #### Tag Seek State
 
-The goal of this state is to drive towards the AR tag
+The goal of this state is to drive towards the AR tag. We've created the class for you but just like the Drive State you will need to implement the `evaluate()` function.
+
+Hint: Use the functions from context.rover and context.env we've already written
 
 #### Navigation class
 
+The navigation class is where the whole state machine comes together. We've already done the hard work of creating the whole state machine now we just need to put it all together. We've already added the DoneState to the state machine, and use a similar pattern for adding the TagSeek and DriveState states to the state machine. 
 
-
-
+Hint: transitions is a dictionary that maps state outcomes to the actual string of the state that the transition goes to.
 
 #### main function
 
-# Localization
-Make sure you read the beginning of the [Localization page](./Localization) before working on this part of the project.
-
-For localization, you will write a ROS node that uses GPS and IMU data to figure out where the rover is, and then publish this information as a transform in the TF tree. Here is the interface your node should follow:
-
-### Inputs
-- GPS data: [NavSatFix messages](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/NavSatFix.html) published to the `/gps/fix` topic
-- IMU data: [Imu messages](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/Imu.html) published to the `/imu` topic
-
-### Outputs
-- Rover pose: transform published to TF tree
-
-### Subscribing to Sensor Data
-
-You should start by subscribing to the GPS and IMU sensor data provided as inputs. To do this, you will have to create two `rospy.Subscriber` objects, as well as a callback function for each. In your callback function, all you should do for now is print out the data you're receiving, that way you can make sure you're successfully getting the data. For more help on writing a subscriber, read [this ROS tutorial](http://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber%28python%29) on writing a Publisher/Subscriber Node.
+To wrap up the navigation project, init a ROS node called "navigation" in the main function.
 
 
-### Linearize GPS coordinates into euclidean coordinates
-Now that we have our data, we need to use it to figure out where the rover is; Let's start with GPS. The GPS latitude and longitude coordinates tell us where we are in spherical earth coordinates, but what we really want are cartesian (x, y, z) coordinates. Because our rover is driving in an area that is tiny relative to the size of the earth, we can approximate the area the rover drives in as a flat plane tangent to the surface of the earth:
+## Completion
 
-![image](https://user-images.githubusercontent.com/32557768/187351874-6eb6fe51-17bd-49cd-bf08-f6d99abbad5e.png)
-
-For this to work, we will need to define a point on the earth in (latitude, longitude) coordinates where the center of our tangent plane will be; this point will be called the reference point. As long as this reference point is close to where the rover is going to be (close on the scale of the earth), this tangent plane will be a provide a pretty good approximation, so for this project we will simulate the rover as driving near ann arbor, so we will use reference coordinates of `latitude = 42.2, longitude = -83.7`.
-
-
-
-
-### Publish pose to TF tree
+Congrats! You've finished the navigation starter project. Once you've done all of these things you should be able to run the rover in the simulator and see it move to (3,3) and then drive to the tag!
 
 
