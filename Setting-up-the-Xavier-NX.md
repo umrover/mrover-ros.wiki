@@ -4,7 +4,7 @@ Download the proper version for your system here: https://developer.nvidia.com/n
 
 You may have to make a NVIDIA developer account prior to this
 
-I used Ubuntu 20.04.5 LTS so I installed the .dev version, for that run `sudo apt install ./sdkmanager_*.deb`
+I used Ubuntu 20.04.5 LTS so I installed the `.deb` version, for that run `sudo apt install ./sdkmanager_*.deb`
 
 ### Boot the Jetson in recovery mode
 
@@ -16,5 +16,5 @@ Run `sdkmanager` in terminal to open the flasher.
 
 ### Install Jetpack
 
-Install the latest version of Jetpack
+Install the latest version of Jetpack. As of writing this it was 5.0.2
 
