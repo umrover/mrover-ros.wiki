@@ -37,20 +37,34 @@ For localization, you will write a ROS node that uses GPS and IMU data to figure
 
 ### Subscribing to Sensor Data
 
-You should start by subscribing to the GPS and IMU sensor data provided as inputs. To do this, you will have to create two `rospy.Subscriber` objects, as well as a callback function for each. In your callback function, all you should do for now is print out the data you're receiving, that way you can make sure you're successfully getting the data. For more help on writing a subscriber, read [this ROS tutorial](http://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber%28python%29) on writing a Publisher/Subscriber Node.
+You should start by subscribing to the GPS and IMU sensor data provided as inputs. To do this, you will have to create two `rospy.Subscriber` objects, and attach the corresponding callback functions to them. In your callback functions, all you should do for now is print out the data you're receiving, that way you can make sure you're successfully getting the data. For more help on writing a subscriber, read [this ROS tutorial](http://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber%28python%29) on writing a Publisher/Subscriber Node.
 
 
 ### Linearize GPS coordinates into euclidean coordinates
-Now that we have our data, we need to use it to figure out where the rover is; Let's start with GPS. The GPS latitude and longitude coordinates tell us where we are in spherical earth coordinates, but what we really want are cartesian (x, y, z) coordinates. Because our rover is driving in an area that is tiny relative to the size of the earth, we can approximate the area the rover drives in as a flat plane tangent to the surface of the earth:
+Now that you have your data, you need to use it to figure out where the rover is; Let's start with GPS. The GPS latitude and longitude coordinates tell us where we are in spherical earth coordinates, but what we really want are cartesian (x, y, z) coordinates. Because our rover is driving in an area that is tiny relative to the size of the earth, we can approximate the area the rover drives in as a flat plane tangent to the surface of the earth:
 
 ![image](https://user-images.githubusercontent.com/32557768/187351874-6eb6fe51-17bd-49cd-bf08-f6d99abbad5e.png)
 
-For this to work, we will need to define a point on the earth in (latitude, longitude) coordinates where the center of our tangent plane will be; this point will be called the reference point. As long as this reference point is close to where the rover is going to be (close on the scale of the earth), this tangent plane will be a provide a pretty good approximation, so for this project we will simulate the rover as driving near ann arbor, so we will use reference coordinates of `latitude = 42.2, longitude = -83.7`.
+For this to work, we will need to define a point on the earth in (latitude, longitude) coordinates where the center of our tangent plane will be; this point will be called the reference point. As long as this reference point is 
+close (within a few hundred miles probably) to where the rover is going to be, this tangent plane will be a pretty good approximation. For this project we will simulate the rover as driving near ann arbor, so you will use reference coordinates of `latitude = 42.2, longitude = -83.7`. 
+
+![image](https://user-images.githubusercontent.com/32557768/189253869-78c9585a-86ec-479f-8043-85bd5a9590ef.png)
 
 
+Now, to actually convert your spherical coordinates to cartesian coordinates, you need a couple conversion formulas. Unfortunately these can't be as simple as a constant conversion factor, since the distance between degrees of longitude changes with latitude, and since the earth isn't actually a perfect sphere 😱. Fortunately, a bunch of smart scientists have already done the math and measurement for you, so you can just use the equations from [this wikipedia article](https://en.wikipedia.org/wiki/Geographic_coordinate_system). Specifically, we're looking at these: 
 
+![image](https://user-images.githubusercontent.com/32557768/189256825-ea4e5156-f206-4cce-9a1d-a878d3aad984.png)
 
-### Publish pose to TF tree
+All you have to do now is implement these equations in code. Make sure to use numpy for the trig functions (`np.sin()`, `np.cos()`, etc) and make sure to convert between radians and degrees when necessary (check the ROS message definitions and function docstrings when in doubt). Once you are done, make sure to test your code by printing out your cartesian coordinates.
+
+Fortunately, you don't have to do any conversions for the IMU data, since it will give you an orientation quaternion, which is exactly what you need in order to make an SE3.
+
+### Update and publish pose to TF tree
+At the end of each callback function, you will now have either [x,y,z] coordinates or an orientation quaternion. How do we give this data to the rest of the autonomy system? It's pretty simple, there are just a couple steps.
+
+First, we have to update our classes global state. Inside of our Localization class, we can keep track of our rover's pose using the SE3 `self.pose`. For this beginner project, we will go with a simple update policy, where we want to update our global state every time we get any new sensor data. This means we want to update `self.pose` in both callback functions, and in each one we only want to change the data that we know. So in the GPS callback, you will need to set `self.pose` equal to a new SE3 using your new [x, y, z] position and the existing orientation data in `self.pose`. Conversely, in the IMU callback, you need to set `self.pose` equal to a new SE3 with the same position data and your new orientation data.
+
+Once you've done that, you can simply call the `publish_to_tf_tree()` method on your SE3. As the name implies, this will publish your pose to the TF tree. Since this is the pose of the base of the rover relative to the map, you should specify your parent frame as "map" and your child frame as "base_link" (this is the name used for the base of the rover).
 
 
 # Navigation
