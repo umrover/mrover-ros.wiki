@@ -1,10 +1,12 @@
-### Download NVIDIA SDKManager
+### Download NVIDIA SDKManager on Host Computer
 
 Download the proper version for your system here: https://developer.nvidia.com/nvidia-sdk-manager
 
 You may have to make a NVIDIA developer account prior to this
 
 I used Ubuntu 20.04.5 LTS so I installed the `.deb` version, for that run `sudo apt install ./sdkmanager_*.deb`
+
+Make sure `tlp` is not installed on your system!!! For some reason it breaks the flashing.
 
 ### Boot the Jetson in recovery mode
 
