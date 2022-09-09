@@ -1,0 +1,20 @@
+### Download NVIDIA SDKManager
+
+Download the proper version for your system here: https://developer.nvidia.com/nvidia-sdk-manager
+
+You may have to make a NVIDIA developer account prior to this
+
+I used Ubuntu 20.04.5 LTS so I installed the .dev version, for that run `sudo apt install ./sdkmanager_*.deb`
+
+### Boot the Jetson in recovery mode
+
+First power off the Jetson completely. Use a jumper cable to connect pins 9 and 10 (see this video for help: https://youtu.be/s1QDsa6SzuQ). There should be two free pins on the right after hooking it up.
+
+Connect to the Micro USB port on the Jetson with the other side of the cable going into your host computer.
+
+Run `sdkmanager` in terminal to open the flasher.
+
+### Install Jetpack
+
+Install the latest version of Jetpack
+
