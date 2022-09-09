@@ -7,7 +7,9 @@
 
 [2. Install ROS](2.-Install-ROS)
 
-[3. Fundamentals of ROS](3.-Fundamentals-of-ROS)
+[3. Configure IDE](3.-IDE-Configuration)
+
+[4. Fundamentals of ROS](4.-Fundamentals-of-ROS)
 
 ### General Tutorials and Resources
 [Command Line & Git](Intro-to-the-Command-Line-and-Git)
