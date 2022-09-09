@@ -28,7 +28,7 @@
 #### Teleop
 [Teleop Overview](Teleop-Overview)
 
-[GUI Setup](GUI-Setup)
+[GUI Style Checking](GUI-Style-Checking)
 
 [Teleop Starter Project](Teleop-Starter-Project)
 
