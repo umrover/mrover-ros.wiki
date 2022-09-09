@@ -10,6 +10,8 @@ I used Ubuntu 20.04.5 LTS so I installed the `.deb` version, for that run `sudo 
 
 First power off the Jetson completely. Use a jumper cable to connect pins 9 and 10 (see this video for help: https://youtu.be/s1QDsa6SzuQ). There should be two free pins on the right after hooking it up.
 
+Plug in power to boot up.
+
 Connect to the Micro USB port on the Jetson with the other side of the cable going into your host computer.
 
 Run `sdkmanager` in terminal to open the flasher.
