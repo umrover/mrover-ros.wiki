@@ -33,7 +33,7 @@ For localization, you will write a ROS node that uses GPS and IMU data to figure
 - IMU data: [Imu messages](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/Imu.html) published to the `/imu` topic
 
 ### Outputs
-- Rover pose: transform published to TF tree
+- Rover pose: transform in meters published to TF tree
 
 ### Subscribing to Sensor Data
 
@@ -59,7 +59,7 @@ roslaunch mrover starter_project.launch
 
 
 ### Linearize GPS coordinates into euclidean coordinates
-Now that you have your data, you need to use it to figure out where the rover is; Let's start with GPS. The GPS latitude and longitude coordinates tell us where we are in spherical earth coordinates, but what we really want are cartesian (x, y, z) coordinates. Because our rover is driving in an area that is tiny relative to the size of the earth, we can approximate the area the rover drives in as a flat plane tangent to the surface of the earth:
+Now that you have your data, you need to use it to figure out where the rover is; Let's start with GPS. The GPS latitude and longitude coordinates tell us where we are in spherical earth coordinates, but what we really want are cartesian (x, y, z) coordinates in meters. Because our rover is driving in an area that is tiny relative to the size of the earth, we can approximate the area the rover drives in as a flat plane tangent to the surface of the earth:
 
 ![image](https://user-images.githubusercontent.com/32557768/187351874-6eb6fe51-17bd-49cd-bf08-f6d99abbad5e.png)
 
@@ -69,11 +69,13 @@ close (within a few hundred miles probably) to where the rover is going to be, t
 ![image](https://user-images.githubusercontent.com/32557768/189253869-78c9585a-86ec-479f-8043-85bd5a9590ef.png)
 
 
-Now, to actually convert your spherical coordinates to cartesian coordinates, you need a couple conversion formulas. Unfortunately these can't be as simple as a constant conversion factor, since the distance between degrees of longitude changes with latitude, and since the earth isn't actually a perfect sphere 😱. Fortunately, a bunch of smart scientists have already done the math and measurement for you, so you can just use the equations from [this wikipedia article](https://en.wikipedia.org/wiki/Geographic_coordinate_system). Specifically, we're looking at these: 
+Now, to actually convert your spherical coordinates to cartesian coordinates, we have to do a couple things. First, since we will define the reference coordinate as our origin, we need to find our latitude, longitude coordinates relative to the reference coordinate. This means we simply subtract our reference coordinate from our actual coordinate.
+
+Next, you need a couple conversion formulas to convert latitude and longitude to meters. Unfortunately these can't be as simple as a constant conversion factor, since the distance between degrees of longitude changes with latitude, and since the earth isn't actually a perfect sphere. Fortunately, a bunch of smart scientists have already done the math and measurement for you, so you can just use the equations from [this wikipedia article](https://en.wikipedia.org/wiki/Geographic_coordinate_system). Specifically, we're looking at these: 
 
 ![image](https://user-images.githubusercontent.com/32557768/189256825-ea4e5156-f206-4cce-9a1d-a878d3aad984.png)
 
-All you have to do now is implement these equations in code. Make sure to use numpy for the trig functions (`np.sin()`, `np.cos()`, etc) and make sure to convert between radians and degrees when necessary (check the ROS message definitions and function docstrings when in doubt). Once you are done, make sure to test your code by printing out your cartesian coordinates.
+All you have to do now is implement these equations in code. The equations are for meters per degree __at a latitute phi__; we will use our reference latitude for phi, as to approximate ourselves on a tangent plane. Make sure to use numpy for the trig functions (`np.sin()`, `np.cos()`, etc) and make sure to convert between radians and degrees when necessary (check the ROS message definitions and function docstrings when in doubt). Once you are done, make sure to test your code by printing out your cartesian coordinates.
 
 Fortunately, you don't have to do any conversions for the IMU data, since it will give you an orientation quaternion, which is exactly what you need in order to make an SE3.
 
