@@ -35,7 +35,7 @@
 [Teleop Starter Project](Teleop-Starter-Project)
 
 #### Auton All 
-[Autonomy Overview](4.-Autonomy-Overview)
+[Autonomy Overview](5.-Autonomy-Overview)
 
 [Autonomy Quickstart](Autonomy-Quick-Start)
 
