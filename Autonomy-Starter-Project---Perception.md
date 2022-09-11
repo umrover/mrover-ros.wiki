@@ -9,14 +9,14 @@ float32 yTagCenterPixel
 float32 distance
 ```
 
-Make this a new file called `StarterProjectTag.msg` under the `msg` folder in the top-level `mrover` directory. You know you are in the right place if you see the `Course` and `Waypoint` messages already.
+Make this a new file called `StarterProjectTag.msg` under the `msg` folder in the `starter_project` directory. There should be no other messages in there yet.
 
 You may be asking now, how do I use this in C++? I just made some text file? The answer is that you have to now add your file to the top of the `CMakeList.txt` file present in the `starter_project` directory. CMake will *automatically* generate the C++ code for this message!
 
 ```cmake
 add_message_files(
         FILES
-        StarterProjectTag.msg
+        StarterProjectTag.msg    <---- add your message here
 )
 ```
 
