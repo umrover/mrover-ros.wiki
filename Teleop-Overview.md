@@ -5,7 +5,7 @@ The Base Station GUI is the heads-up display used while the rover is being opera
 
 The GUI is responsible for fetching controller inputs, displaying sensor, GPS, and camera data, sending waypoints for the auton code to navigate to, controlling the various devices for science sample collection, and much more!
 
-## Jetson/Teleop (Working name, not yet in ROS codebase)
+## Jetson/Teleop
 Jetson/Teleop can be thought of as the "backend" of teleop. Here we write many callback functions in Python to respond and adjust drive/motor controls, camera views, and various aspects relating to the rover's robotic arm. This is also where our open loop code for controlling the drivetrain and robotic arm using open loop controls can be found.
 
 ## Robotic Arm Control/Inverse Kinematics
