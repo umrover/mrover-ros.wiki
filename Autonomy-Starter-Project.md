@@ -37,7 +37,25 @@ For localization, you will write a ROS node that uses GPS and IMU data to figure
 
 ### Subscribing to Sensor Data
 
-You should start by subscribing to the GPS and IMU sensor data provided as inputs. To do this, you will have to create two `rospy.Subscriber` objects, and attach the corresponding callback functions to them. In your callback functions, all you should do for now is print out the data you're receiving, that way you can make sure you're successfully getting the data. For more help on writing a subscriber, read [this ROS tutorial](http://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber%28python%29) on writing a Publisher/Subscriber Node.
+You should start by subscribing to the GPS and IMU sensor data provided as inputs. To do this, you will have to create two `rospy.Subscriber` objects. The python syntax for creating a subscriber looks like this:
+```py
+rospy.Subscriber(topic_name, msg_type, callback_function)
+```
+What this effectively does is tell ROS that your node should listen to, or "subscribe" to a ros topic `topic_name` that carries `msg_type` messages, and whenever you receive one, `callback_function` should be called. The callback function headers for `gps_callback` and `imu_callback` have already been provided for you, so make sure to use them when creating the subscribers.
+
+In your callback functions, all you should do for now is print out the data you're receiving (which comes in the form of the `msg` argument to the function), that way you can make sure you're successfully getting the data. For more help on writing a subscriber, read [this ROS tutorial](http://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber%28python%29) on writing a Publisher/Subscriber Node.
+
+### Adding your node to the launch file
+In order to run your node along with the rest of the starter project, you will need to add it to the starter project launch file. Open `starter_project.launch` in the launch folder and uncomment the line declaring a node in the localization section. Notice the syntax for launching a node:
+```xml
+<node name="localization" pkg="mrover" type="localization.py" />
+```
+As you can see, we are launching a node that we have named "localization", is from the mrover package, and has an executable `localization.py` which is what will actually get run.
+
+Once this line is uncommented, you should be able to launch the file with
+```bash
+roslaunch mrover starter_project.launch
+```
 
 
 ### Linearize GPS coordinates into euclidean coordinates
