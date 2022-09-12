@@ -1,7 +1,7 @@
 # The Starter Code
-Now that you have cloned the starter code and have set up your workstation you are ready to begin the actual project. There are a few things to take note of in the starter code to take a look at.
+Now that you have cloned the starter code and have set up your workstation, you are ready to begin the actual project. There are a few things in the starter code to take a look at.
 <br/>
-First let's take a look at launch/teleop.launch
+First let's take a look at launch/teleop.launch:
 <br/>
 ``` xml
 <launch>
@@ -9,9 +9,9 @@ First let's take a look at launch/teleop.launch
     <node name="gui" pkg="mrover" type="gui_starter.sh" cwd="node"/>
 </launch>
 ```
-This launch file can be launched using roslaunch and will run the rosbridge_server which works in very much the same way the old lcm bridge server worked. The bridge server allows the vue code to interface with the ROS master server allowing us to send messages from the GUI. This also runs gui_starter.sh, a bash script which wraps the yarn functions neccesary to run the GUI.
+This launch file can be launched using roslaunch and will run the rosbridge_server which works in very much the same way the old lcm bridge server worked. The bridge server allows the vue code to interface with the ROS master server and send messages from the GUI. This also runs gui_starter.sh, a bash script which wraps the yarn functions necessary to run the GUI.
 <br/><br/>
-Next let's take a look at package.json
+Next let's take a look at package.json:
 ``` json
   "devDependencies": {
     "@webpack-cli/serve": "^1.7.0",
@@ -23,7 +23,7 @@ Next let's take a look at package.json
 ```
 This file defines the packages that yarn installs when running the "yarnpkg install" command. Webpack is what is being used in the background to pack our code and make it accessible in the browser.
 <br/><br/>
-Next let's look at the src/components directory as well as router/index.js. Menu.vue defines the main menu that can be found at the default route of our program. <br/><br/> DriveControls.vue has some basic code to get values from the Joystick that is normally used to operate the rover.
+Next let's look at the src/components directory, as well as router/index.js. Menu.vue defines the main menu that can be found at the default route of our program. <br/><br/> DriveControls.vue has some basic code to get values from the Joystick that is normally used to operate the rover.
 ``` javascript
  interval = window.setInterval(() => {
       const gamepads = navigator.getGamepads()
@@ -128,7 +128,7 @@ export default new Router({
 
 ```
 
-"Drive Controls" should now be displayed on the /motor_sim route
+"Drive Controls" should now be displayed on the /motor_sim route.
 
 # Adding a custom ROS Topic Message
 
@@ -200,7 +200,7 @@ data () {
   ...
 ```
 
-There are a few things to note about this code block. For one, all values declared in the data() section need to be prefixed with "this." when accessing them at any time. This is because they are member variables of the Vue component and thus can be accessed in any context and are not just local to a certain functon or context. Another thing to notice is the "this.$ros" in the creation of the publisher. This ROS object is the GUIs connection to the ROS master server, it is declared in app.js
+There are a few things to note about this code block. For one, all values declared in the data() section need to be prefixed with "this." when accessing them at any time. This is because they are member variables of the Vue component and thus can be accessed in any context and are not just local to a certain functon or context. Another thing to notice is the "this.$ros" in the creation of the publisher. This ROS object is the GUIs connection to the ROS master server, it is declared in app.js:
 
 ```javascript
 import ROSLIB from "roslib"
@@ -212,7 +212,7 @@ Vue.config.productionTip = false
   url : 'ws://localhost:9090'
 });*
 ```
-$ros is a prototype variable, this is essentially the Vue.js version of a global variable. In Any component we can access prototype variables by using "this.". Typically prototype variables are prefixed with a dollar sign to differentiate them from the component member variables.
+$ros is a prototype variable: this is essentially the Vue.js version of a global variable. From within any component, we can access prototype variables by using "this.". Typically, prototype variables are prefixed with a dollar sign to differentiate them from the component member variables.
 
 Now you need to actually use the publisher to send joystick values:
 ```javascript
@@ -235,7 +235,7 @@ Now you need to actually use the publisher to send joystick values:
 ...
 ```
 # Creating a node to transform joystick values to motor outputs
-Now we need to make a new node that will translate our joystick inputs to the actual values that will be sent to the left and right drivetrain of the rover. Create a python file in the starter_project/teleop directory called teleop_starter.py. Here is some boilerplate code to get started:
+Now we need to make a new node that will translate our joystick inputs to actual commands. These commands will be sent to the left and right drivetrain of the rover (The ESW team takes over from there). Create a python file in the starter_project/teleop directory called teleop_starter.py. Here is some boilerplate code to get started:
 ```python
 import rospy
 
@@ -250,7 +250,7 @@ if __name__ == "__main__":
     main()
 ```
 
-Note that "pass" in Python is just a placeholder for a functon that has not yet been written and needs to be deleted when we write these functions. Also note that we created a class for drive control functions. While we will only have one funcion presents here, this is a practice that we do in our code to organize our callback functions by purpose. To start, first we need to declare this script as a ros node and set up our subscript to receive our messages from the "/joystick" topic.
+Note that "pass" in Python is just a placeholder for a functon that has not yet been written and needs to be deleted when we write these functions. Also note that we created a class for drive control functions. While we will only have one funcion present here, this is a practice that we do in our code to organize our callback functions by purpose, as well as store any necessary state. To start, first we need to create a DriveControl object, declare this script as a ros node, and set up our subscript to receive our messages from the "/joystick" topic.
 
 ```python
 def main():
@@ -261,7 +261,7 @@ def main():
     rospy.spin()
 ```
 
-Note the rospy.spin() function at the end, this just tells ROS to continue running this node and checking the subscriptions until the node is shut down manually (using ctrl+C in the terminal)
+Note the rospy.spin() function at the end, this just tells ROS to continue running this node and checking the subscriptions until the node is shut down manually (using ctrl+C in the terminal).
 
 This will subscribe to the /joystick topic and run the joystick_callback function that we are about to define each time a message is received. Now we need to actually translate the joystick values to motor values. Create a new message called WheelCmd.msg to send values to the wheels.
 
@@ -370,7 +370,7 @@ cd starter_project/teleop
 chmod +X teleop_starter.py
 ```
 
-# Adding motor Outputs to the GUI
+# Adding Motor Outputs to the GUI
 The final step will be to subscribe to the /wheel_cmd topic on the GUI end of things and display the output values that are given for the motors in order to observe the outputs of whatever algorithm you chose.
 
 The first step to doing this will be adding variables to hold the most recent wheel_cmd values.
@@ -400,7 +400,7 @@ Now we will display these values on the GUI.
 ```
 Putting things in double curly braces will output the member value of the Vue component with the same name. Note that since this only works for member components, you do not need to use "this."
 
-Now we need to subscribe to the /wheel_cmd topic and assing it's values to left and right as they come in.
+Now we need to subscribe to the /wheel_cmd topic and assign it's values to left and right as each message is received.
 ```javascript
 ...
   this.joystick_pub = new ROSLIB.Topic({
@@ -442,6 +442,6 @@ Your final Motor sim screen should look something like this:
 <br/>
 ![image](https://user-images.githubusercontent.com/71604997/188685081-a38dc3c0-9d51-4933-9ad6-ce20ed944bbc.png)
 <br/>
-It is highly reccomended that you use rostopic and send several /joystick messages and think about whether the outputs make sense for our rover. Remember that the rover turns by having opposite values sent to each side of the drivetrain and not by steering like a car.
+It is highly reccomended that you use rostopic and send several /joystick messages and think about whether the outputs make sense for our rover. Remember that the rover turns by having different values sent to each side of the drivetrain and not by steering like a car.
 
 With this, you have finished the teleop starter project and hopefully should feel comfortable writing code that can be used to control the rover. Congratulations!
