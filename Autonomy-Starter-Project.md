@@ -68,16 +68,18 @@ close (within a few hundred miles probably) to where the rover is going to be, t
 
 ![image](https://user-images.githubusercontent.com/32557768/189253869-78c9585a-86ec-479f-8043-85bd5a9590ef.png)
 
+To convert our spherical coordinates to cartesian coordinates, you can imagine zooming in on the tangent plane. We can find our latitude and longitude "distances" by subtracting our reference coordinates from our spherical coordinates, and then we just need to convert the units of those distances from degrees to meters. We are going to pretend the earth is a perfect sphere to make things simple. 
 
-Now, to actually convert your spherical coordinates to cartesian coordinates, we have to do a couple things. First, since we will define the reference coordinate as our origin, we need to find our latitude, longitude coordinates relative to the reference coordinate. This means we simply subtract our reference coordinate from our actual coordinate.
+For north/south latitude distance, which will become our x coordinate, this is pretty simple. If the earth is a perfect sphere, then each meridian (vertical band) around the earth has the same circumference as the equator. Since we know the circumference of the earth at the equator (6371000 meters), we know that 1 degree of latitude is equal to the circumference divided by 360.
 
-Next, you need a couple conversion formulas to convert latitude and longitude to meters. Unfortunately these can't be as simple as a constant conversion factor, since the distance between degrees of longitude changes with latitude, and since the earth isn't actually a perfect sphere. Fortunately, a bunch of smart scientists have already done the math and measurement for you, so you can just use the equations from [this wikipedia article](https://en.wikipedia.org/wiki/Geographic_coordinate_system). Specifically, we're looking at these: 
+For east/west longitude distance, which will become our y coordinate, things get a little trickier because each horizontal band around the earth does not have the same circumference. To account for this, we have to scale the circumference with the cosine of latitude (think about why this makes sense). Then we can use the same equation as we used for latitude. Here are the equations you need to implement in code:
 
-![image](https://user-images.githubusercontent.com/32557768/189256825-ea4e5156-f206-4cce-9a1d-a878d3aad984.png)
+![image](https://user-images.githubusercontent.com/32557768/189777103-9f289c94-d0f9-4fa7-9432-8c47bb3a33c8.png)
 
-All you have to do now is implement these equations in code. The equations are for meters per degree __at a latitute phi__; we will use our reference latitude for phi, as to approximate ourselves on a tangent plane. Make sure to use numpy for the trig functions (`np.sin()`, `np.cos()`, etc) and make sure to convert between radians and degrees when necessary (check the ROS message definitions and function docstrings when in doubt). Once you are done, make sure to test your code by printing out your cartesian coordinates.
 
-Fortunately, you don't have to do any conversions for the IMU data, since it will give you an orientation quaternion, which is exactly what you need in order to make an SE3.
+Make sure to use numpy for the trig functions (`np.sin()`, `np.cos()`, etc) and make sure to convert between radians and degrees when necessary (check the ROS message definitions and function docstrings when in doubt). For this simple starter project, we don't care about the Z coordinate, so just set it to zero. Once you are done, make sure to test your code by printing out your cartesian coordinates.
+
+You don't have to do any conversions for the IMU data, since it will give you an orientation quaternion, which is exactly what you need in order to make an SE3.
 
 ### Update and publish pose to TF tree
 At the end of each callback function, you will now have either [x,y,z] coordinates or an orientation quaternion. How do we give this data to the rest of the autonomy system? It's pretty simple, there are just a couple steps.
