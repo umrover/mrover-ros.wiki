@@ -22,6 +22,6 @@ This will launch a state machine visualizer that should show you the structure o
 
 Now, from another terminal window/tab (in catkin_ws) run:
 
-`python3 src/mrover/scripts/debug_course_publisher.py`
+`rosrun mrover debug_course_publisher.py`
 
 This will publish a test course to the navigation system and you should start to see the rover moving towards the waypoint and completing the autonomy mission as well as updates on the state machine visualizer regarding what state the rover is in.
