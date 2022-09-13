@@ -4,11 +4,11 @@ In simple terms, localization is just figuring out where the robot is. In the ca
 ### GPS
 GPS (Global Positioning System) is a system that uses signals from an array of satellites orbiting earth to figure out where you are on the planet (read more about how this works [here](https://en.wikipedia.org/wiki/Global_Positioning_System)). We use a GPS unit mounted to the rover, which outputs our position on the earth in degrees latitude and degrees longitude.
 
-__TODO__: add image of lat lon coords on globe
+![image](https://user-images.githubusercontent.com/32557768/189783892-0ada5db3-5be6-4ce7-8665-06aa7e897b7e.png)
 
 __TODO__: add an image of a GPS unit
 
-TODO: copy/adapt [David's RTK wiki page](https://github.com/umrover/mrover-workspace/wiki/Introduction-to-RTK) (and any other useful pages) from the old mrover workspace into here 
+TODO: copy/adapt [David's RTK wiki page](https://github.com/umrover/mrover-workspace/wiki/Introduction-to-RTK) (and any other useful pages) from the old mrover workspace into here
 
 ### IMU
 An IMU (Inertial Measurement Unit) is a device that contains several sensors that are used in combination to measure orientation and movement. A 9DoF (Degree of Freedom) IMU like the one we use consists of:
@@ -17,7 +17,7 @@ An IMU (Inertial Measurement Unit) is a device that contains several sensors tha
 - A 3 axis magnetometer, which essentially acts as a compass and can measure the direction of magnetic north in each axis
 All of this data is then combined using sensor fusion algorithms (more on this later) in order to produce a bearing measurement, AKA the angle of rotation around the Z axis.
 
-__TODO__: add an image of an IMU
+![image](https://user-images.githubusercontent.com/32557768/189784067-5d05a869-f428-4b57-983a-918a250cebc9.png)
 
 __TODO__: add section about cameras and visual odometry
 
