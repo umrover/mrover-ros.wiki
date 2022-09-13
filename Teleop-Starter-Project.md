@@ -21,7 +21,7 @@ Next let's take a look at package.json:
     "copy-webpack-plugin": "^4.5.2",
     ...
 ```
-This file defines the packages that yarn installs when running the "yarnpkg install" command. Webpack is what is being used in the background to pack our code and make it accessible in the browser.
+This file defines the packages that yarn installs when running the "yarnpkg install" command. Webpack is what is being used in the background to build our code and make it accessible in the browser.
 <br/><br/>
 Next let's look at the src/components directory, as well as router/index.js. Menu.vue defines the main menu that can be found at the default route of our program. <br/><br/> DriveControls.vue has some basic code to get values from the Joystick that is normally used to operate the rover.
 ``` javascript
@@ -57,7 +57,9 @@ Next let's look at the src/components directory, as well as router/index.js. Men
 It's encouraged that you explore other files but these are the essential spots that are important to the starter code.
 Let's begin working on the motor sim!
 # Adding a route for the drive controls 
-First we are going to add a separate route, /motor_sim for the drive controls vue module. To do this we are going to add a MenuButton to the Menu component.
+First we are going to add a separate route, /motor_sim for the drive controls vue module. A route is simply a separate page under the same website. For example, for project management we use https://github.com, but our repo is located at https://github.com/umrover/mrover-ros, "umrover/mrover-ros" is the route to our repo.
+
+To add our route we are going to add a MenuButton to the Menu component.
 
 ``` html
 <div class="box row">
@@ -132,7 +134,7 @@ export default new Router({
 
 # Adding a custom ROS Topic Message
 
-Next we are going to send the values from the joysticks that are currently being gotten in the interval to a ros joystick topic. To do this, first we are going to create a message file. Create a new directory in the top-level of your teleop_training workspace called "msg" and inside this folder create a new file called Joystick.msg. 
+Next we are going to send the values from the joysticks that are currently being read in in DriveControls.vue to a ros joystick topic. To do this, first we are going to create a message file. Create a new directory in the top-level of your teleop_training workspace called "msg" and inside this folder create a new file called Joystick.msg. 
 <br/>
 Your workspace should now look like this:
 <br/>
@@ -140,7 +142,7 @@ Your workspace should now look like this:
 ![image](https://user-images.githubusercontent.com/71604997/188680669-3c3122ef-8c10-43d7-9aff-6d3d348133ac.png)
 <br/>
 <br/>
-For any returning members, this is the replacement for the old rover_msgs folder that held all of the .lcm files. Inside the Joystick.msg file we will define the members of the message we are going to be sending:
+For returning members, this is the replacement for the old rover_msgs folder that held all of the .lcm files. Inside the Joystick.msg file we will define the members of the message we are going to be sending:
 ```
 float64 forward_back
 float64 left_right
@@ -168,7 +170,7 @@ let interval;
 ...
 ```
 
-Then we will declare a publisher object with type to publish to the topic "/joystick" with a type of "mrover/Joystick"
+Then we will declare a publisher object with type to publish to the topic "/joystick" with a message type of "mrover/Joystick"
 <br/>
 The object will be declared in the data section and then assigned in the created() function so that only one publisher is created for each topic.
 ```javascript
@@ -373,6 +375,8 @@ chmod +X teleop_starter.py
 # Adding Motor Outputs to the GUI
 The final step will be to subscribe to the /wheel_cmd topic on the GUI end of things and display the output values that are given for the motors in order to observe the outputs of whatever algorithm you chose.
 
+Head back to DriveControls.vue to begin on this.
+
 The first step to doing this will be adding variables to hold the most recent wheel_cmd values.
 
 ```javascript
@@ -443,5 +447,7 @@ Your final Motor sim screen should look something like this:
 ![image](https://user-images.githubusercontent.com/71604997/188685081-a38dc3c0-9d51-4933-9ad6-ce20ed944bbc.png)
 <br/>
 It is highly reccomended that you use rostopic and send several /joystick messages and think about whether the outputs make sense for our rover. Remember that the rover turns by having different values sent to each side of the drivetrain and not by steering like a car.
+
+If possible, you can go try this out with the same Logitech joystick we use to control the drivetrain on the rover! 
 
 With this, you have finished the teleop starter project and hopefully should feel comfortable writing code that can be used to control the rover. Congratulations!
