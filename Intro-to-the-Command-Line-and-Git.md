@@ -6,10 +6,6 @@ The command line is often the programmer's preferred way of interacting with the
 
 There are many types of command line interfaces or shells. One of the most common types is called bash. With bash, and with other types of shells, you can write scripts that automate running many commands. You can read more about all of these things [here](https://linuxconfig.org/bash-scripting-tutorial-for-beginners).
 
-## Installing Bash
-
-TODO: Possibly delete this section and just mention that bash should be easily accessed after ubuntu is setup from the ROS tutorial, or provide resources.
-
 ## More Resources
 
 * [List of basic commands](https://www.educative.io/blog/bash-shell-command-cheat-sheet)
@@ -29,4 +25,4 @@ Whether or not you're familiar with git, and whether or not you're returning to 
 If you get stuck along the way to creating your own pull request, or if you just want to read more, see [this page](https://www.howtogeek.com/devops/what-are-git-pull-requests-and-how-do-you-use-them/). If you still have questions, please ask!
 
 ## Collaborating with others on a branch
-TODO: Add in [Zack's tutorial](https://github.com/umrover/workflow-intros/blob/main/Version_Control_Exercise.md)
+Check out [the workflow intros tutorial](https://github.com/umrover/workflow-intros/blob/main/Version_Control_Exercise.md) for more info on this.
