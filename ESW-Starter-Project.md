@@ -20,4 +20,6 @@ Part 1 of the project will make it so that clicking a button on the Nucleo makes
 
 # Part 2 - Nucleo Accelerometer Starter Project
 
-Part 2 of the project will make you read from an accelerometer. You will also use learn how to use the debugger. Follow [this](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Accel-Starter-Project) guide for the project.
+None of the members have got it working yet so it is not worthwhile doing this starter project. You can skip this step.
+
+~~Part 2 of the project will make you read from an accelerometer. You will also use learn how to use the debugger. Follow [this](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Accel-Starter-Project) guide for the project.~~
