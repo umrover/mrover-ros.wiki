@@ -8,6 +8,8 @@ Welcome to the autonomy starter project tutorial! In this tutorial, you will wri
 
 Follow the setup instructions [here](./2.-Install-ROS) to setup up the codebase. Note the following folder `src/starter_project`, this is where the majority of the work will be done.
 
+Also run `git checkout starter-project` to receive all the autonomy starter project code.
+
 # Perception
 
 Make sure you read the "Overview" of the [Perception page](./Perception) before working on this part of the project.
