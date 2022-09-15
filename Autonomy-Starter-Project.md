@@ -6,6 +6,8 @@ Welcome to the autonomy starter project tutorial! In this tutorial, you will wri
 
 # Getting Started
 
+From `~/catkin_ws/mrover`:
+
 Run `git checkout starter-project` to receive all the autonomy starter project code.
 
 Follow the setup instructions [here](./2.-Install-ROS) to setup up the codebase. Note the following folder `./starter_project`, this is where the majority of the work will be done.
