@@ -171,7 +171,7 @@ We have also provided a Done State that represents the rover in its "Done State"
 
 #### Drive State
 
-The goal of this state is to drive towards the set point (5, 5). We've created the class for you but you will need to implement the `evaluate()` function. We've provided a general outline in the comments of how this function might be structured but are leaving the implementation mostly up to you. Think about how you will figure out how much driving and turning power needs to be applied in order to move the rover towards a destination. It will be helpful to start with a fairly simple algorithm: turn towards the point and then drive towards it. Remember that the evaluate function will be run every cycle so it may run several hundreds of times before the rover reaches its destination. The function should return a string "outcome" depending on what state it needs to transition to next.
+The goal of this state is to drive towards the set point (5, 5). We've created the class for you but you will need to implement the `evaluate()` function. We've provided a general outline in the comments of how this function might be structured and have also providing a function `get_drive_command()` that you can use to do some of the math in this step for you. The function should return a string "outcome" depending on what state it needs to transition to next.
 
 You will also need to add those outcomes to the `add_outcomes` parameter that is passed to the parent constructor.
 
@@ -179,7 +179,7 @@ Hint: Use the functions from context.rover we've already written
 
 #### Tag Seek State
 
-The goal of this state is to drive towards the AR tag. We've created the class for you but just like the Drive State you will need to implement the `evaluate()` function.
+The goal of this state is to drive towards the AR tag. We've created the class for you but just like the Drive State you will need to implement the `evaluate()` function. This will be a bit trickier as you don't actually have a pose to drive to you just have the same general measurements regarding angular and distance offsets that you calculated earlier.
 
 Hint: Use the functions from context.rover and context.env we've already written
 
