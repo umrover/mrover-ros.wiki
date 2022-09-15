@@ -1,3 +1,5 @@
+## Implementation
+
 ### Creating a Custom Tag Message
 
 One can think of an entire ROS project as a collection of nodes that talk to each other via named [topics](http://wiki.ros.org/Topics). Without any extra info, the data flowing between the nodes are just bytes. [Messages](http://wiki.ros.org/msg) identify how this data is structured (go ahead and read the linked Wiki page). We want to make a message that tells Navigation where the tag is. Here is one possible solution:
@@ -44,12 +46,7 @@ Now that we have our desired tag, it is time to publish it to the proper topic. 
 
 Now run `roslaunch mrover starter_project.launch` to open the simulator.
 
-### Extra Work
-
-If you are done early, try to subscribe to the point cloud topic and generate a 3D location for the tag.
-
-
-### Extra
+## Extra
 
 #### What is Camera Space?
 
