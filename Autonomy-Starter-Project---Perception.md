@@ -28,11 +28,13 @@ Now run `catkin build` in terminal or hit Ctrl-Shift-P in VSCode and run `CMake:
 
 Direct your attention to the `Perception::findTagsInImage` function. Our first task will be to extract the ArUco tags from the `image` parameter and place them into the `tags` output vector.
 
-You will want to use the [`cv::aruco::detectMarkers`](https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html) function for this. Read the hint to understand what parameters you need to pass.
+You will want to use the [`cv::aruco::detectMarkers`](https://docs.opencv.org/4.2.0/d5/dae/tutorial_aruco_detection.html) function for this. Read the hint to understand what parameters you need to pass.
 
 Make sure to also fill in `Perception::getClosenessMetricFromTagCorners` and `Perception::getCenterFromTagCorners`. You should use these in the `Perception::findTagsInImage`.
 
-Implementing these two functions will require from thought and we will not provide a way to do it. Discuss with your partners or others about how to solve both. `xTagCenterPixel` and `yTagCenterPixel` can be thought of as the center of the four corners of the tags, which you have access to via `std::vector<cv::Point2f>`. Note the types carefull! It is worth reading them in `perception.hpp`. For distance, you only need an approximation. It will be used to drive towards the tag and stop within a distance. Be creative!
+Implementing these two functions will require from thought and we will not provide a way to do it. Discuss with your partners or others about how to solve both. `xTagCenterPixel` and `yTagCenterPixel` can be thought of as the center of the four corners of the tags, which you have access to via `std::vector<cv::Point2f>`. Note the types carefull! It is worth reading them in `perception.hpp`. For closeness metric, you only need an approximation. It will be used to drive towards the tag and stop within a distance. Be creative!
+
+Consider reading the [contour features page](https://docs.opencv.org/4.2.0/dd/d49/tutorial_py_contour_features.html) in OpenCV to gather some ideas.
 
 ### Selecting the Center-most Tag
 
