@@ -20,6 +20,7 @@ add_message_files(
 )
 ```
 
+Now run `catkin build` in terminal or hit Ctrl-Shift-P in VSCode and run `CMake: Build` to generate the C++ code.
 
 ### Detecting ArUco tags
 
@@ -38,6 +39,10 @@ Next you will want to select the tag from this vector that is closest to the cen
 ### Publishing the Tag
 
 Now that we have our desired tag, it is time to publish it to the proper topic. Implement `Perception::publishTag`.
+
+### Testing your Work
+
+Now run `roslaunch mrover starter_project.launch` to open the simulator.
 
 ### Extra Work
 
