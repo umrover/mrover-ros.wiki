@@ -6,11 +6,14 @@ This page will list all the systems that the ESW sub-team must write code for. I
 
 If you want to jump straight into the starter project, click [here](https://github.com/umrover/mrover-ros/wiki/ESW-Starter-Project).
 
-Wiki has been updated as of August 27, 2022.
+A lot of the driver code can be found in the [embedded-testbench](https://github.com/umrover/embedded-testbench) repository.
+
+Wiki has been updated as of September 18, 2022.
 
 ## IMPORTANT NOTE
 
 Until this section is deleted, all of the following sections are subject to change! This is currently all accurate for the 2022 rover Rosie.
+For example, a new system called the brushless motors system will be introduced, consuming many parts of the motors system and consuming all of the drive system.
 TODO - Update the wiki once the 2023 design has been made.
 
 ## Motors
