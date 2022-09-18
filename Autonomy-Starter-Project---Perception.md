@@ -48,6 +48,8 @@ Now that we have our desired tag, it is time to publish it to the proper topic. 
 
 Now run `roslaunch mrover starter_project.launch` to open the simulator.
 
+You can also run `rostopic echo /tag` to monitor the output of perception.
+
 ## Extra
 
 #### What is Camera Space?
