@@ -6,7 +6,7 @@ Welcome to the autonomy starter project tutorial! In this tutorial, you will wri
 
 # Getting Started
 
-From `~/catkin_ws/mrover`:
+From `~/catkin_ws/src/mrover`:
 
 Run `git checkout starter-project` to receive all the autonomy starter project code.
 
