@@ -23,3 +23,13 @@ Part 1 of the project will make it so that clicking a button on the Nucleo makes
 None of the members have got it working yet so it is not worthwhile doing this starter project. You can skip this step.
 
 ~~Part 2 of the project will make you read from an accelerometer. You will also use learn how to use the debugger. Follow [this](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Accel-Starter-Project) guide for the project.~~
+
+# Part 3 - Nucleo Spectral Starter Project
+
+This has not been tested and there is no dedicated wiki yet.
+
+Part 3 of the project will make you get the spectral sensor working.
+
+Here are the instructions: Get data from the spectral sensor by wiring the spectral to the Nucleo as outlined in the .ioc file and by reading [this](https://cdn.sparkfun.com/assets/1/b/7/3/b/AS7263.pdf) data sheet.
+
+Check [this](https://github.com/umrover/embedded-testbench/tree/nucleo-tutorials) for the starter code. 
