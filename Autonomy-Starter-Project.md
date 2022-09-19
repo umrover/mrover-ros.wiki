@@ -6,7 +6,7 @@ Welcome to the autonomy starter project tutorial! In this tutorial, you will wri
 
 When you complete the project you will have a rover that uses its localization system to navigate to a set waypoint and then uses its perception system to drive it to a tag, here is an example of a working solution (click the image below, it's a link):
 
-[![Solution Video](https://img.youtube.com/vi/auBC0PkoSXw/0.jpg)](https://www.youtube.com/watch?v=auBC0PkoSXw)
+[![Solution Video](https://img.youtube.com/vi/-41wB78TPgA/0.jpg)](https://www.youtube.com/watch?v=-41wB78TPgA)
 
 # Getting Started
 
