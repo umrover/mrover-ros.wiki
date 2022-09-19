@@ -32,7 +32,7 @@
 #### Teleop
 [Teleop Overview](Teleop-Overview)
 
-[GUI Setup/Troubleshooting](GUI-Troubleshooting)
+[GUI Setup/Troubleshooting](GUI-Setup-and-Troubleshooting)
 
 [GUI Style Checking](GUI-Style-Checking)
 
