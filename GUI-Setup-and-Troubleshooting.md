@@ -1,4 +1,4 @@
-# Installing the packages neccesary
+# Installing the GUI dependencies for the first time
 ```bash
 cd mrover/src/teleop/gui <-- Navigate to GUI directory
 ./gui_install.sh
