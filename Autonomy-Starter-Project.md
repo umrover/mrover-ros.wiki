@@ -4,6 +4,10 @@
 
 Welcome to the autonomy starter project tutorial! In this tutorial, you will write code for all three subsystems encompassed by autonomy: perception, navigation, and localization. You will then put them all together in order to complete a task with a simulated rover. The goal is to familiarize yourself with what type of problems we tackle and how to do that with our codebase.
 
+When you complete the project you will have a rover that uses its localization system to navigate to a set waypoint and then uses its perception system to drive it to a tag, here is an example of a working solution:
+
+[![Solution Video](https://img.youtube.com/vi/auBC0PkoSXw/0.jpg)](https://www.youtube.com/watch?v=auBC0PkoSXw)
+
 # Getting Started
 
 From `~/catkin_ws/src/mrover`:
