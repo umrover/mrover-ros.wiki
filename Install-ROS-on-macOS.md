@@ -12,10 +12,12 @@ Download Ubuntu server ISO here:
 
 1) Make sure you have [brew](https://brew.sh/) installed
 2) `brew install --cask utm`
-3) Install the downloaded OS from the iso file, make sure you enabled experimental GPU acceleration with OpenGL
-4) Run `sudo apt update && sudo apt install tasksel && sudo tasksel install ubuntu-desktop` to install GNOME (the display manager)
-5) Run `sudo reboot` after that finishes
-6) If you boot to a blinking cursor, shut down the VM, go to settings, find the USB disk drive, and delete it. Then start the VM again. Let us know if you need help with this step.
+3) Open the UTM application (through launchpad or `cmd-space` then search UTM)
+4) Select the plus button then click virtualize, then click other then click browse then choose the iso file you downloaded
+5) Enable GPU acceleration and then launch the VM and let ubuntu server install
+6) Run `sudo apt update && sudo apt install tasksel && sudo tasksel install ubuntu-desktop` to install GNOME (the display manager)
+7) Run `sudo reboot` after that finishes
+8) If you boot to a blinking cursor, shut down the VM, go to settings, find the USB disk drive, and delete it. Then start the VM again. Let us know if you need help with this step.
 
 ### VMWare (preferred for Intel)
 
