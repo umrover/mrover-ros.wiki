@@ -1,7 +1,12 @@
+# Getting Started
+To start the project, you will launch it with a launch file much like the main base station GUI:
+```bash
+roslaunch mrover teleop_start.launch
+```
 # The Starter Code
 Now that you have cloned the starter code and have set up your workstation, you are ready to begin the actual project. There are a few things in the starter code to take a look at.
 <br/>
-First let's take a look at launch/teleop.launch:
+First let's take a look at launch/teleop_starter.launch:
 <br/>
 ``` xml
 <launch>
