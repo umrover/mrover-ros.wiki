@@ -1,3 +1,8 @@
+# Introduction
+This project will involve the creation of a drive control test bench, in which you will create an override for the joystick that we use to control the rover, display the input joystick values on the GUI, send these joystick values to a backend node where they will be mathematically converted to drivetrain values, then display these drivetrain values back on the GUI.
+
+In this tutorial any code that is surrounded by \*asteriks\* is code that you are meant to add to the project in a certain spot. Please make sure you understand what you are adding when you add it and ask questions as you go. This project is solely for your learning so take as much time as you need to understand what is actually happening as you go through it.
+
 # Getting Started
 First, checkout a new branch to work on:
 ```bash
@@ -10,9 +15,6 @@ To start the project, you will launch it with a launch file much like the main b
 roslaunch mrover teleop_start.launch
 ```
 Then navigate to localhost:8080 in your web browser
-
-# Important Info about the project
-In this tutorial any code that is surrounded by *asteriks* is code that you are meant to add to the project. Please make sure you understand what you are adding when you add it and ask questions as you go. This project is solely for your learning so take as much time as you need to understand what is actually happening.
 
 # The Starter Code
 Now that you have cloned the starter code and have set up your workstation, you are ready to begin the actual project. There are a few things in the starter code to take a look at.
