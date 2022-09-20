@@ -3,6 +3,7 @@ To start the project, you will launch it with a launch file much like the main b
 ```bash
 roslaunch mrover teleop_start.launch
 ```
+Then navigate to localhost:8080 in your web browser
 # The Starter Code
 Now that you have cloned the starter code and have set up your workstation, you are ready to begin the actual project. There are a few things in the starter code to take a look at.
 <br/>
