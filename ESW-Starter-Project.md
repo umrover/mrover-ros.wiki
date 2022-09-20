@@ -33,3 +33,5 @@ Part 3 of the project will make you get the spectral sensor working.
 Here are the instructions: Get data from the spectral sensor by wiring the spectral to the Nucleo as outlined in the .ioc file and by reading [this](https://cdn.sparkfun.com/assets/1/b/7/3/b/AS7263.pdf) data sheet.
 
 Check [this](https://github.com/umrover/embedded-testbench/tree/nucleo-tutorials) for the starter code. 
+
+[Wiki](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Spectral-Starter-Project)
