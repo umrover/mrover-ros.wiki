@@ -1,9 +1,19 @@
 # Getting Started
+First, checkout a new branch to work on:
+```bash
+git checkout -b <your initials>/starter-project
+example: git checkout -b jnn/starter-project
+```
+This will create a new branch so that you will not be changing your master branch in your git repository. You will not be pushing this branch, it is just there to keep it separate from your master branch.
 To start the project, you will launch it with a launch file much like the main base station GUI:
 ```bash
 roslaunch mrover teleop_start.launch
 ```
 Then navigate to localhost:8080 in your web browser
+
+# Important Info about the project
+In this tutorial any code that is surrounded by *asteriks* is code that you are meant to add to the project. Please make sure you understand what you are adding when you add it and ask questions as you go. This project is solely for your learning so take as much time as you need to understand what is actually happening.
+
 # The Starter Code
 Now that you have cloned the starter code and have set up your workstation, you are ready to begin the actual project. There are a few things in the starter code to take a look at.
 <br/>
