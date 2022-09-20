@@ -26,3 +26,6 @@ If you get stuck along the way to creating your own pull request, or if you just
 
 ## Collaborating with others on a branch
 Check out [the workflow intros tutorial](https://github.com/umrover/workflow-intros/blob/main/Version_Control_Exercise.md) for more info on this.
+
+If you're interested in learning more about Git, in addition to the workflow tutorial above, feel free to utilize these resources:
+* [Learn Git Branching](https://learngitbranching.js.org/) - Interactive Tutorial
