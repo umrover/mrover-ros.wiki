@@ -387,7 +387,7 @@ Now we add this node to the teleop_starter launch file in order to run it alongs
 And make the node executable with chmod in the terminal
 ```bash
 cd starter_project/teleop
-chmod +X teleop_starter.py
+chmod +x teleop_starter.py
 ```
 
 # Adding Motor Outputs to the GUI
