@@ -26,12 +26,14 @@ None of the members have got it working yet so it is not worthwhile doing this s
 
 # Part 3 - Nucleo Spectral Starter Project
 
-This has not been tested and there is no dedicated wiki yet.
+None of the members have gotten this working yet so it is not worthwhile doing this starter project.
 
-Part 3 of the project will make you get the spectral sensor working.
+~~This has not been tested and there is no dedicated wiki yet.~~
 
-Here are the instructions: Get data from the spectral sensor by wiring the spectral to the Nucleo as outlined in the .ioc file and by reading [this](https://cdn.sparkfun.com/assets/1/b/7/3/b/AS7263.pdf) data sheet.
+~~Part 3 of the project will make you get the spectral sensor working.~~
 
-Check [this](https://github.com/umrover/embedded-testbench/tree/nucleo-tutorials) for the starter code. 
+~~Here are the instructions: Get data from the spectral sensor by wiring the spectral to the Nucleo as outlined in the .ioc file and by reading [this](https://cdn.sparkfun.com/assets/1/b/7/3/b/AS7263.pdf) data sheet.~~
 
-[Wiki](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Spectral-Starter-Project)
+~~Check [this](https://github.com/umrover/embedded-testbench/tree/nucleo-tutorials) for the starter code.~~
+
+~~[Wiki](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Spectral-Starter-Project)~~
