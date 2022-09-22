@@ -38,7 +38,7 @@ Consider reading the [contour features page](https://docs.opencv.org/4.2.0/dd/d4
 
 ### Selecting the Center-most Tag
 
-Next you will want to select the tag from this vector that is closest to the center of the camera. In other words the distance to (0,0) is smallest. Go ahead and fill in the `Perception::selectTag` function.
+Next you will want to select the tag from this vector that is closest to the center of the camera. In other words the distance to (image width / 2, image height / 2) is smallest. Go ahead and fill in the `Perception::selectTag` function.
 
 ### Publishing the Tag
 
