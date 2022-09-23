@@ -9,8 +9,8 @@ This will set up the environment variables needed for the ROS nodes to connect.
 The IP of the Jetson should be set to 10.0.0.2 by default.
 
 The IP of the base station should be manually set to include both 10.0.0.7/8 and 10.1.0.7/8.
-It needs 10.0.0.7/8 to be on the same network as the Jetson
-It needs 10.1.0.7/8 to be on the same network as the radios we use (which are 10.1.0.{3/4/5/6}).
+The base station needs 10.0.0.7/8 to be on the same network as the Jetson.
+The base station also needs 10.1.0.7/8 to be on the same network as the radios we use (which are 10.1.0.{3/4/5/6}).
 
 To add an IP, one can run `sudo ip address {add/del} {insert_ip} dev {insert_ethernet_interface}`.
 One can find the ethernet interface by running `ip addr`.
