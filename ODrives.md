@@ -145,13 +145,13 @@ Subscriber: odrive_control
 
 ## Topics - Publisher
 
-#### Drive Velocity Data
-Message: [`DriveVelData.msg`](https://github.com/umrover/mrover-ros/tree/master/msg/DriveVelData.msg) "/drive_data/joint/{left/right}/{front/middle/back}" \
+#### Wheel Data
+Message: [`WheelData.msg`](https://github.com/umrover/mrover-ros/tree/master/msg/WheelData.msg) "/drive_data/joint/{front/middle/back}/{left/right}" \
 Publisher: odrive_control \
 Subscriber: gui
 
-#### Drive State Data
-Message: [`DriveStateData.msg`](https://github.com/umrover/mrover-ros/tree/master/msg/DriveStateData.msg) "/drive_data/odrive/{front/middle/back}" \
+#### ODrive State
+Message: [`ODriveState.msg`](https://github.com/umrover/mrover-ros/tree/master/msg/ODriveState.msg) "/drive_data/odrive/{front/middle/back}" \
 Publisher: odrive_control \
 Subscriber: gui
 
