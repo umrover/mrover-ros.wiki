@@ -22,3 +22,7 @@ Run `sdkmanager` in terminal to open the flasher.
 
 Install the latest version of Jetpack. As of writing this it was 5.0.2
 
+### Building OpenCV for the Jetson
+
+The default OpenCV that ships with the Jetson does not have the libopencv-contrib-dev package installable for some reason. So I cloned https://salsa.debian.org/science-team/opencv and ran `debuild -uc -us -b` in the root directory to generate `.deb` pacakges. I then transfered them to the Jetson and installed them.
+
