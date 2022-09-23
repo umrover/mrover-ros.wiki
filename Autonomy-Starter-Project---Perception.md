@@ -55,13 +55,13 @@ First you will want to edit the world to place the tag right in front of the rov
 ...
 ```
 
-The pose encodes the position and rotation of the tag in 3D space (X position Y position Z position X rotation Y rotation Z rotation). Change the position to 1.0 0.0 0.5 so it is right in front of the rover.
+The pose encodes the position and rotation of the tag in 3D space (X position Y position Z position X rotation Y rotation Z rotation). Change the position to `1.0 0.0 0.5` so it is right in front of the rover.
 
 Now run `roslaunch mrover starter_project.launch` to open the simulator. Then run `rostopic echo /tag` to monitor the output of perception. Make sure your node (the code you wrote) is not crashing in the log output!
 
 ### Debugging
 
-First comment out launching our node in the `starter_project.launch` file. You will instead be launching it from VSCode. Copy the `launch.json` file from here: https://vector-of-bool.github.io/docs/vscode-cmake-tools/debugging.html. Launch the starter project (same command in previous section). Then launch from VSCode, it should start debugging.
+First comment out launching our node in the `starter_project.launch` file. You will instead be launching it from VSCode. Copy the `launch.json` file from here: https://vector-of-bool.github.io/docs/vscode-cmake-tools/debugging.html. Run `roslaunch mrover starter_project.launch` in one terminal. Then run the launch configuration we created from VSCode, it should start debugging. Make sure to set breakpoints, they are almost always better than print statements.
 
 ## Extra
 
@@ -69,5 +69,8 @@ First comment out launching our node in the `starter_project.launch` file. You w
 
 ![ArUco Tag Camera Space Example](https://user-images.githubusercontent.com/20666629/188225154-544900f7-f7c1-41b3-82fd-4d0ccfa1dcd9.png)
 
-Consider the following image. Let's say it is 400x400 pixels. We can define a coordinate system that starts at the top left corner, consider that `(0,0)` with positive values of x extending right and positive values of y extending downward. The center of the tag would be about `(300,100)` in this space.
+Consider the following image. Let's say it is 400x400 pixels. We can define a coordinate system that starts at the top left corner, consider that `(0,0)` with positive values of x extending right and positive values of y extending downward. The center of the tag would be about `(300,100)` in this space. Here is a diagram to aid understanding:
+
+![Image Coordinate System](https://user-images.githubusercontent.com/20666629/191894080-e574e180-15bd-474a-aded-052bf541cdea.png)
+
 
