@@ -8,6 +8,8 @@ When you complete the project you will have a rover that uses its localization s
 
 [![Solution Video](https://img.youtube.com/vi/-41wB78TPgA/0.jpg)](https://www.youtube.com/watch?v=-41wB78TPgA)
 
+FAQ: https://github.com/umrover/mrover-ros/discussions/165
+
 # Getting Started
 
 From `~/catkin_ws/src/mrover`:
