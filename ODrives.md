@@ -330,7 +330,3 @@ On the Jetson run `source ~/.mrover/build_env/bin/activate`.
 
 #### Other Errors
 Find someone on ESW. Or just go ahead and contact madcowswe himself.
-
----
-
-## TODO
