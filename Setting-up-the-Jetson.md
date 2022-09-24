@@ -30,6 +30,8 @@ SUBSYSTEM=="< your subsystem, normally tty for sub >", ATTRS{idVendor}=="< idVen
 ```
 The name can be anything. Save the file and reboot, you now should be able to access your serial device as `/dev/<name>`.
 
+This is useful since we use USB Dev Rules to set up /dev/gps and /dev/imu.
+
 Here are some useful links:
 - [First part was useful](https://community.openhab.org/t/how-to-make-symlinks-for-usb-ports-in-linux-extra-java-opts/89615)
 - [Further explanation](https://linuxconfig.org/tutorial-on-how-to-write-basic-udev-rules-in-linux)
