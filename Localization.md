@@ -39,6 +39,8 @@ To get this data from serial to the ROS network, we have an IMU driver node. thi
 - IMU Temperature: [`Temperature`](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/Temperature.html) messages on the `/imu/temp` topic
 - IMU Calibration: custom `CalibrationStatus` messages on the `/imu/calibration` topic
 
+For information on the design process and decisions behind the IMU driver, read [this discussion](https://github.com/umrover/mrover-ros/discussions/167).
+
 ## Guide to Localization Frames
 When determining and defining where the robot is, we have to deal with an inherent tradeoff in data quality. Usually data sources can be either locally accurate or globally accurate, but it is much more difficult to get a single source of data that is both globally and locally accurate.
 
