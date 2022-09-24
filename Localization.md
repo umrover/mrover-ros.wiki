@@ -4,9 +4,9 @@ In simple terms, localization is just figuring out where the robot is. In the ca
 ### GPS
 GPS (Global Positioning System) is a system that uses signals from an array of satellites orbiting earth to figure out where you are on the planet (read more about how this works [here](https://en.wikipedia.org/wiki/Global_Positioning_System)). We use a GPS unit mounted to the rover, which outputs our position on the earth in degrees latitude and degrees longitude.
 
-![image](https://user-images.githubusercontent.com/32557768/189783892-0ada5db3-5be6-4ce7-8665-06aa7e897b7e.png)
-
-__TODO__: add an image of a GPS unit
+<p align="center">
+   <img src="https://user-images.githubusercontent.com/32557768/189783892-0ada5db3-5be6-4ce7-8665-06aa7e897b7e.png" width="600" />
+</p>
 
 TODO: copy/adapt [David's RTK wiki page](https://github.com/umrover/mrover-workspace/wiki/Introduction-to-RTK) (and any other useful pages) from the old mrover workspace into here
 
@@ -17,21 +17,28 @@ An IMU (Inertial Measurement Unit) is a device that contains several sensors tha
 - A 3 axis magnetometer, which essentially acts as a compass and can measure the direction of magnetic north in each axis
 All of this data is then combined using sensor fusion algorithms (more on this later) in order to produce a bearing measurement, AKA the angle of rotation around the Z axis.
 
-![image](https://user-images.githubusercontent.com/32557768/189784067-5d05a869-f428-4b57-983a-918a250cebc9.png)
-
 __TODO__: add section about cameras and visual odometry
 
 __TODO__: section about GPS linearization and how accurate it is
 
 ## GPS Driver
+
+<img align="right" src="https://user-images.githubusercontent.com/32557768/192074714-abb42cc7-c791-4b06-892a-503c4229689d.png" width="400" />
+
 We use an [ArduSimple RTK2B Budget](https://www.ardusimple.com/product/simplertk2b/) GPS receiver. Once configured, this receiver outputs [NMEA messages](https://en.wikipedia.org/wiki/NMEA_0183) ([full reference here](https://gpsd.gitlab.io/gpsd/NMEA.html)) over USB, which contain all of the GPS data we need for our autonomy system. In order to get them from serial messages on a USB port to ROS messages sent to our autonomy nodes, we need a GPS driver.
 
 Fortunately, there is already a ROS package that handles this for us, called [nmea_navsat_driver](http://wiki.ros.org/nmea_navsat_driver). This package can be configured to read from a certain USB port at a certain baud rate, and to accept messages that produce either estimated position covariance or estimated velocity. These parameters are configured in `config/esw.yaml`. The driver will then publish [NavSatFix](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/NavSatFix.html) messages to the `\fix` topic, which contains the information we want.
 
 ## IMU Driver
+
+
 We use an [Adafruit BNO055](https://learn.adafruit.com/adafruit-bno055-absolute-orientation-sensor) IMU. It is centered around the [Bosch BNO055 chip](https://cdn-shop.adafruit.com/datasheets/BST_BNO055_DS000_12.pdf), which is what contains all of the sensors. This IMU has onboard sensor fusion capabilities, as it can (allegedly) produce a globally accurate 3D orientation measurement using its own onboard black box sensor fusion algorithms. It can provide a wide range of data over I2C and UART. 
 
+<img align="right" src="https://user-images.githubusercontent.com/32557768/189784067-5d05a869-f428-4b57-983a-918a250cebc9.png" width="300" />
+<img align="right" src="https://user-images.githubusercontent.com/32557768/192074465-e12b68c7-fe06-442f-b44b-e97e21c5b5af.png" width="300" />
+
 In order to access the data it measures, both the raw sensor readings and the filtered orientation estimate, we obviously need to read them from the sensor into our computer. Since the only good library for this sensor only supports I2C, and ordinary computers can't read I2C, we need an intermediary processor to read it for us and convert the data to serial data that the computer can actually read. For this we are using an [Arduino Nano Every](https://docs.arduino.cc/hardware/nano-every) microcontroller. We have an [Arduino sketch](https://github.com/umrover/embedded-testbench/blob/2023/imu/imu/bno055_serial/bno055_serial.ino) kept in the [embedded-testbench repository](https://github.com/umrover/embedded-testbench) which uses the [Adafruit BNO055 Unified Sensor Library](https://github.com/adafruit/Adafruit_BNO055) to read the IMU data over I2C and then publish it over a serial connection. The arduino is then plugged into our main Jetson computer over USB so the data is accessible on a serial port.
+
 
 To get this data from serial to the ROS network, we have an IMU driver node. this node reads the IMU data over serial and then publishes it to several standard ROS messages, which other nodes can then subscribe to. The IMU driver node is configured in `config/esw.yaml`. The specific data published includes:
 - IMU: [`Imu`](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/Imu.html) messages on the `/imu/data` topic
@@ -56,7 +63,9 @@ In the context of localization, we often talk about local and global accuracy, s
 ### abstraction of sensor data sources into transforms
 For the purposes of this explanation, we will abstract away any sensor processing/fusion algorithms and just imagine all localization data sources as providing a transform telling us where the robot is located. A global sensor transform will be relative to a fixed frame, in this case the `map` frame. A local sensor transform on the other hand may be relative to any arbitrary starting point, so long as the transform obeys the rules of local accuracy.
 
+<p align="center">
 <img src="https://user-images.githubusercontent.com/32557768/176823827-a4c61cc4-6ba2-439a-bf2e-8cc24bcfda09.png" width=1000>
+</p>
 
 ### `map`
 Since pose is relative (see SE3 wiki entry), we need to define where the robot is relative to some "fixed" frame. Fixed in this case means it does not move relative to the thing/place we are navigating in, which we will call the world. We will use the "map" frame as our fixed frame, and the pose of the robot will be defined relative to that frame, i.e. it will be defined as a transform from map to the robot.
@@ -75,8 +84,9 @@ The transform from the odom frame to the base_link frame, which we will call odo
 ### `map_to_odom`
 The transform from the map frame to the odom frame, which we will call map_to_odom in this case, will be defined using globally accurate sensor data. Our goal here is to use this data to make the transform from map to base_link (which is equal to map_to_odom * odom_to_base_link) globally accurate, i.e it will not drift over time, but it may change non-continuously with discrete jumps. We want to do this by only changing the map_to_odom frame, which means we have to first figure out what the odom_to_base_link transform is (by asking the TF tree) and then "subtract" that from our global sensor transform in order to determine the correct map_to_odom transform.
 
+<p align="center">
 <img src="https://user-images.githubusercontent.com/32557768/177239122-fb3d19a4-214c-44d9-af39-f42034a063ed.png" width="600">
-
+</p>
 
 
 ### Using these frames in practice
