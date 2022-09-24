@@ -24,7 +24,7 @@
 
 #### Dev-Ops
 
-[Networking Setup](Networking-Setup)
+[Setting up the Jetson](Setting-up-the-Jetson)
 
 #### ESW
 [ESW Overview](ESW-Overview)
