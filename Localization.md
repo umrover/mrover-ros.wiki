@@ -23,6 +23,22 @@ __TODO__: add section about cameras and visual odometry
 
 __TODO__: section about GPS linearization and how accurate it is
 
+## GPS Driver
+We use an [ArduSimple RTK2B Budget](https://www.ardusimple.com/product/simplertk2b/) GPS receiver. Once configured, this receiver outputs [NMEA messages](https://en.wikipedia.org/wiki/NMEA_0183) ([full reference here](https://gpsd.gitlab.io/gpsd/NMEA.html)) over USB, which contain all of the GPS data we need for our autonomy system. In order to get them from serial messages on a USB port to ROS messages sent to our autonomy nodes, we need a GPS driver.
+
+Fortunately, there is already a ROS package that handles this for us, called [nmea_navsat_driver](http://wiki.ros.org/nmea_navsat_driver). This package can be configured to read from a certain USB port at a certain baud rate, and to accept messages that produce either estimated position covariance or estimated velocity. These parameters are configured in `config/esw.yaml`. The driver will then publish [NavSatFix](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/NavSatFix.html) messages to the `\fix` topic, which contains the information we want.
+
+## IMU Driver
+We use an [Adafruit BNO055](https://learn.adafruit.com/adafruit-bno055-absolute-orientation-sensor) IMU. It is centered around the [Bosch BNO055 chip](https://cdn-shop.adafruit.com/datasheets/BST_BNO055_DS000_12.pdf), which is what contains all of the sensors. This IMU has onboard sensor fusion capabilities, as it can (allegedly) produce a globally accurate 3D orientation measurement using its own onboard black box sensor fusion algorithms. It can provide a wide range of data over I2C and UART. 
+
+In order to access the data it measures, both the raw sensor readings and the filtered orientation estimate, we obviously need to read them from the sensor into our computer. Since the only good library for this sensor only supports I2C, and ordinary computers can't read I2C, we need an intermediary processor to read it for us and convert the data to serial data that the computer can actually read. For this we are using an [Arduino Nano Every](https://docs.arduino.cc/hardware/nano-every) microcontroller. We have an [Arduino sketch](https://github.com/umrover/embedded-testbench/blob/2023/imu/imu/bno055_serial/bno055_serial.ino) kept in the [embedded-testbench repository](https://github.com/umrover/embedded-testbench) which uses the [Adafruit BNO055 Unified Sensor Library](https://github.com/adafruit/Adafruit_BNO055) to read the IMU data over I2C and then publish it over a serial connection. The arduino is then plugged into our main Jetson computer over USB so the data is accessible on a serial port.
+
+To get this data from serial to the ROS network, we have an IMU driver node. this node reads the IMU data over serial and then publishes it to several standard ROS messages, which other nodes can then subscribe to. The IMU driver node is configured in `config/esw.yaml`. The specific data published includes:
+- IMU: [`Imu`](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/Imu.html) messages on the `/imu/data` topic
+- Magnetometer: [`MagneticField`](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/MagneticField.html) messages on the `/imu/magnetometer` topic
+- IMU Temperature: [`Temperature`](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/Temperature.html) messages on the `/imu/temp` topic
+- IMU Calibration: custom `CalibrationStatus` messages on the `/imu/calibration` topic
+
 ## Guide to Localization Frames
 When determining and defining where the robot is, we have to deal with an inherent tradeoff in data quality. Usually data sources can be either locally accurate or globally accurate, but it is much more difficult to get a single source of data that is both globally and locally accurate.
 
