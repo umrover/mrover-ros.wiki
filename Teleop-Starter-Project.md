@@ -257,6 +257,7 @@ Now you need to actually use the publisher to send joystick values:
 # Creating a node to transform joystick values to motor outputs
 Now we need to make a new node that will translate our joystick inputs to actual commands. These commands will be sent to the left and right drivetrain of the rover (The ESW team takes over from there). Create a python file in the starter_project/teleop directory called teleop_starter.py. Here is some boilerplate code to get started:
 ```python
+#!/usr/bin/env python3
 import rospy
 
 class DriveControl():
@@ -269,8 +270,12 @@ def main():
 if __name__ == "__main__":
     main()
 ```
+Take note of a few things:
+- The "#!/usr/bin/env python3" line at the top. This is what is called a "shebang" this tells Linux the path to the program that we want to use to execute the current file.
+- "pass" in Python is just a placeholder for a functon that has not yet been written and needs to be deleted when we write these functions.
+- We created a class for drive control functions. While we will only have one funcion present here, this is a practice that we do in our code to organize our callback functions by purpose, as well as store any necessary state. 
 
-Note that "pass" in Python is just a placeholder for a functon that has not yet been written and needs to be deleted when we write these functions. Also note that we created a class for drive control functions. While we will only have one funcion present here, this is a practice that we do in our code to organize our callback functions by purpose, as well as store any necessary state. To start, first we need to create a DriveControl object, declare this script as a ros node, and set up our subscript to receive our messages from the "/joystick" topic.
+To start, first we need to create a DriveControl object, declare this script as a ros node, and set up our subscript to receive our messages from the "/joystick" topic.
 
 ```python
 def main():
