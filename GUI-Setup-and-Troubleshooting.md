@@ -17,5 +17,5 @@ cd mrover/src/teleop/gui <-- Navigate to GUI directory
 
 Then try launching teleop.launch once again
 ```bash
-roslaunch mrover teleop.launch
+roslaunch mrover gui.launch
 ```
