@@ -374,6 +374,9 @@ def main():
     drive = DriveControl()
     rospy.init_node("teleop_starter")
     rospy.Subscriber("/joystick", Joystick, drive.joystick_callback)
+    
+    rospy.spin()
+
 
 if __name__ == "__main__":
     main()
