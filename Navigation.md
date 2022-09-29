@@ -168,13 +168,34 @@ The Trajectory class is an abstract class that we use to represent a planned pat
 
 ## SearchTrajectory
 
+The SearchTrajectory is a trajectory that is created to represent a search pattern for the rover. It has an additional property added to the class representing the fid_id that we are looking for as well as a list of directions indicating the order of the spiral. It will generate a list of coordinates representing target positions along a 2D square spiral emanating outwards from the waypoint using the following function. (this is copy-pasted directly from the code)
+
+
+```
+# First we will attempt to create the "delta" vectors that get added at each point
+# in the spiral to get to the next.
+deltas = np.tile(cls.dirs, (num_turns, 1))
+# We will build the coefficients for the delta vecs now that we have the correct
+# layout of unit vectors Given the distance parameter 'd', the coef layout we
+# need is [d,d,2d,2d,3d,3d...]
+dist_coefs = distance * np.repeat(np.arange(1, num_turns * 2 + 1), 2).reshape(-1, 1)
+deltas *= dist_coefs
+# At this point we use cumsum to create a new array of vectors where each vector
+# is the sum of all the previous deltas up to that index in the old array. We
+# also make sure to add the center coordinate in here too so the spiral is in
+# the correct location
+coordinates = np.cumsum(np.vstack((center, deltas)), axis=0)
+return SearchTrajectory(
+        np.hstack((coordinates, np.zeros(coordinates.shape[0]).reshape(-1, 1))), fid_id,
+)
+```
 
 
 ## GateTrajectory
 
 A GateTrajectory is a trajectory that is created to go through a gate. It is constructed through a classmethod "spider_gate_trajectory" which specifically generates coordinates using the spider traversal strategy (documented below). Because of the modular design of the Trajectory and GateTrajectory classes, if one wanted to employ a different strategy for driving through a gate, they would simply need to create a new class method that returns a GateTrajectory with different coordinates
 
-##spider_gate_trajectory
+### spider_gate_trajectory
 
 The spider gate trajectory works using the following strategy. First, imagine the gate in 2D space.
 
