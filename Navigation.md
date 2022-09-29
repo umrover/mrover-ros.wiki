@@ -1,3 +1,25 @@
+##Contents
+
+1. [State Machine Diagram](#State-machine-diagram)
+2. What is a State Machine and why do we use Smach?
+3. State Descriptions
+    3.1 Base State
+    3.2 Waypoint State
+    3.3 Single Fiducial State
+    3.4 Search State
+    3.5 Gate State
+4. get_drive_command (current generalized driving algorithm)
+5. Context, Rover, Environment, Course
+    5.1 Context
+    5.2 Rover
+    5.3 Environment
+    5.4 Course
+6. Gate
+7. Trajectory
+8. Search Trajectory
+9. Gate Trajectory
+
+
 ## State machine diagram 
 <img width="454" alt="image" src="https://user-images.githubusercontent.com/20312121/192932878-57000f4a-eba0-44a3-aa04-6c38c944f15b.png">
 
