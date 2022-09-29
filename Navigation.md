@@ -1,7 +1,7 @@
-##Contents
+## Contents
 
 1. [State Machine Diagram](#State-machine-diagram)
-2. What is a State Machine and why do we use Smach?
+2. (What-is-a-State-Machine-and-why-do-we-use-Smach?)
 3. State Descriptions
     3.1 Base State
     3.2 Waypoint State
