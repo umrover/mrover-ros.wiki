@@ -204,7 +204,7 @@ Now let's find the center of the gate by simply averaging the post positions
 
 <img width="215" alt="image" src="https://user-images.githubusercontent.com/20312121/192927734-a0cdc37a-3a71-4ed1-b621-64439f3e564f.png">
 
-Now we will generate "approach" points the idea with a approach point is we want to go straight through the gate so we will generate points on the line that cut straight through the center of the gate a certain distance away from the gate (which we call the approach distance). The goal is to add points like this:
+Now we will generate "approach" points the idea with an approach point is we want to go straight through the gate so we will generate points on the line that cut straight through the center of the gate a certain distance away from the gate (which we call the approach distance). The goal is to add points like this:
 
 <img width="208" alt="image" src="https://user-images.githubusercontent.com/20312121/192928539-9beb76fd-583b-428e-9857-91d51754920a.png">
 
@@ -212,7 +212,7 @@ We calculate these points by first calculating the direction vector of the posts
 
 Now we might think that this is enough to traverse through the gate, we simply follow the approach points and we will go straight through! And this may be the case but in some cases, the path to the approach point will actually collide with the gate post itself and thus this doesn't always work. In order to create a path that does always work we need to add a few more points to our potential trajectory, preparation points.
 
-<img width="208" alt="image" src="https://user-images.githubusercontent.com/20312121/192930904-8bd890fe-7af7-490a-ae33-900b6f576349.png">
+<img width="511" alt="image" src="https://user-images.githubusercontent.com/20312121/193093128-ad5f936c-3fc7-47e7-aa8e-589f75309f4f.png">
 
 We can calculate the preparation points similar to how we calculated the approach points. We use the same normalized perpendicular vector but this time scale it by twice the approach distance (so its farther away) and add and subtract it with each of the posts (thus resulting in four points)
 
