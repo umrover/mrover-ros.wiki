@@ -154,9 +154,9 @@ The rover class keeps track of the interface regarding the rover itself
 
 #### Functions/Attributes
 
-*`get_pose()->SE3` returns the pose of the rover as an SE3
-*`send_drive_command(Twist)` sends a twist command to the rover
-*`send_drive_stop()` tells the rover to stop
+* `get_pose()->SE3` returns the pose of the rover as an SE3
+* `send_drive_command(Twist)` sends a twist command to the rover
+* `send_drive_stop()` tells the rover to stop
 
 
 
