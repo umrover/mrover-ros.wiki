@@ -28,8 +28,8 @@
 
 6. [Gate](#Gate)
 7. [Trajectory](#Trajectory)
-8. [Search Trajectory](#Seach-Trajectory)
-9. [Gate Trajectory](#Gate-Trajectory)
+8. [Search Trajectory](#SeachTrajectory)
+9. [Gate Trajectory](#GateTrajectory)
 
 
 ## State machine diagram 
