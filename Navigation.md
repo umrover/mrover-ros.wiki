@@ -67,7 +67,31 @@ Transitions:
 * Else stay in Single Fiducial State
 
 
-### Search State (In development):
+### Search State:
+
+Summary: The search state makes the rover follow a spiral search pattern around its starting point in search of either an AR tag or a gate. Once it sees what it's looking for, it switches into the Single Fiducial State. See the documentation below to see more info regarding the Trajectory class and SearchTrajectory class for more info regarding the exact mechanics of a trajectory and the specific search trajectory.
+
+Actions (Published messages): The Search state publishes drive commands (Twist messages) that are calculated via the get_drive_command function. It uses the position of the next point in the search pattern as the position input to the get_drive_command function and if the function returns true we have reached the next point in the search pattern so we increment our path index. Once the path index is equal to the length of the path, we have traversed the entire search pattern and just give up (maybe we don't have to do this)
+
+
+Transitions:
+
+* If we have seen an AR Tag or have the Gate: Return either gateTraverse or single_fiducial
+* If we have finished all the points in the trajectory: Return done
+* Else stay in Search
+
+### Gate State
+
+Summary: The Gate state allows the rover to traverse through the gate. It is active when the rover has an estimate regarding the gate's position (via the gate object in the context being not None). See the documentation below regarding the Gate class, Trajectory Class, and GateTrajectory class for more info regarding the exact mechanics of how these structures work. This section is just regarding the high-level logic of how the gate state works.
+
+Actions (Published messages): The Gate state publishes drive commands (Twist messages) that are calculated via the get_drive_command function. It uses the position of the next point in the gate trajectory as the position input to the get_drive_command function and if the function returns true we have reached the next point in the gate trajectory so we increment our path index. Once the path index is equal to the length of the path, we have traversed the entire gate path so we go into the Done state.
+
+
+Transitions:
+
+* If we have finished all the points in the Trajectory: return done
+* Else stay in Gate
+
 
 ## get_drive_command function
 
