@@ -1,6 +1,5 @@
 ## State machine diagram 
-<img width="213" alt="187809405-8f155a00-e52a-47b6-a0f0-45d453ad9207" src="https://user-images.githubusercontent.com/10037572/188725584-cbda1d91-6225-4d0b-8f9a-a87d86af5dec.png">
-
+<img width="454" alt="image" src="https://user-images.githubusercontent.com/20312121/192932878-57000f4a-eba0-44a3-aa04-6c38c944f15b.png">
 
 ## What is a State Machine and why do we use Smach?
 
