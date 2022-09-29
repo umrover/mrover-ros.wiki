@@ -117,12 +117,46 @@ Summary of drive algorithm:
 
 The current drive algorithm is quite simple. At a high level, we start by turning to face the target point and then drive straight towards it. This is implemented via calculating first whether we are within the tolerance of facing towards the target (and if we are we add an x component to the output vector) and then calculating a corrective turning factor based on our angular offset from our current direction vector and the vector facing towards the target. This will result in us either driving towards the target while trying to correct for any angular errors if we are within the dot product tolerance or just simply turning in place until we are within the dotproduct tolerance.
 
-## Context
+## Context, Rover, Environment, Course
 
-Context is a class that holds many common functions and variables between the states. It serves as the bridge between the Navigation node and the other ROS nodes. The current functions of the Context class are as follows:
+Context is a class that holds many common functions and variables between the states. It serves as the bridge between the Navigation node and the other ROS nodes. The context class also holds references to an object of the Rover class as well as an object of the Environment class and Course class. The Rover class deals with all data related to the rover, the environment class deals with all data related to the environment surrounding the rover. See below for a list of important functions in the Context, Rover, Enviornment, and Course
 
-* course_callback(Course): A callback function that is called every time we receive a course update message. Simply updates the course object in memory with whatever has been sent over the message
-* drive_command(Twist): Publishes a given Twist message to ROS
-* drive_stop(): Publishes a zeroed Twist message to ROS
-* get_transform(str, str) -> SE3: returns an SE3 Pose object of a given frame in the given parent frame (for example we may ask for the pose of a given fid tag in the Odom frame
-* get_rover_pose() -> SE3: returns an SE3 Pose object of the rover in the odom frame
+### Context Functions/Attributes
+
+* `course`: Course object (see Course description)
+* `env`: Environment object (see Environment description)
+* `rover`: Rover object (see Rover description)
+
+### Course Class
+
+The course class keeps track of the rover's course. A course is essentially just a managed queue of waypoints that represent where the rover needs to drive. Each waypoint also maintains information regarding what Fiducial ID it is associated with as well as what the rover should do after reaching said waypoint (nothing, gate, post)
+
+#### Functions/Attributes
+
+* `increment_waypoint()` increments the saved waypoint index in the course that the rover is currently trying to follow
+* `waypoint_pose(wp_idx) -> SE3` returns an SE3 pose object representing the pose of the waypoint at the specified index in the active course
+* `current_waypoint() -> Optional[Waypoint]` returns the object (or none) of the  current waypoint
+* `is_complete() -> Bool` returns True if the rovers waypoint index is past the number of waypoints in the course
+
+### Enviornment
+
+The environment class keeps track of data regarding the environment around the rover.
+
+#### Functions/Attributes
+
+* `get_fid_pos(fid_id, frame="odom") -> Optional[np.ndarray]` returns the position (as a numpy array) of the tag with the given ID from the tf tree in the given frame (default to odom frame) or none if there is no tag with that id in the tf tree
+* `current_fid_pos() -> Optional[np.ndarray]` returns the position of the fid associated with the current waypoint (or none) if we don't have one
+* `current_gate() -> Optional[Gate]` returns a Gate object representing the current gate or none if we don't have one (see Gate class documentation for more info regarding Gate class)
+
+### Rover
+
+The rover class keeps track of the interface regarding the rover itself
+
+#### Functions/Attributes
+
+*`get_pose()->SE3` returns the pose of the rover as an SE3
+*`send_drive_command(Twist)` sends a twist command to the rover
+*`send_drive_stop()` tells the rover to stop
+
+
+
