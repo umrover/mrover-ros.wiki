@@ -190,3 +190,18 @@ Now we will generate "approach" points the idea with a approach point is we want
 
 We calculate these points by first calculating the direction vector of the posts (post2 - post1). Then normalizing it and getting a vector perpendicular to it. Then the approach points are just going to be the center plus or minus that perpendicular direction vector scaled by the approach distance. 
 
+Now we might think that this is enough to traverse through the gate, we simply follow the approach points and we will go straight through! And this may be the case but in some cases, the path to the approach point will actually collide with the gate post itself and thus this doesn't always work. In order to create a path that does always work we need to add a few more points to our potential trajectory, preparation points.
+
+<img width="208" alt="image" src="https://user-images.githubusercontent.com/20312121/192930904-8bd890fe-7af7-490a-ae33-900b6f576349.png">
+
+We can calculate the preparation points similar to how we calculated the approach points. We use the same normalized perpendicular vector but this time scale it by twice the approach distance (so its farther away) and add and subtract it with each of the posts (thus resulting in four points)
+
+Now we have a bunch of points that are plotted but clearly, we cannot put all of them in our path. We must select one preparation point, one approach point ane one victory point (the victory point is what will actually drive the rover through the gate).
+
+The key observation here is that if we choose the preparation point closest to the rover, we will never collide with a post. Then we simply choose the approach point closest to the selected prep point and then finally choose the other approach point as our victory point. And we're left with a three-point trajectory that will always take us through the gate with no possibility of colliding with the posts. Here is what one such trajectory may look like (in blue), we can figure out what the closest points are by finding the minimum norm of either the vector of the point minus the rover (distance to rover) or the point minus the selected prep point (distance to prep point): 
+
+<img width="363" alt="image" src="https://user-images.githubusercontent.com/20312121/192931372-c4d151e0-a4a0-413d-b58f-6989468f7ece.png">
+
+
+ 
+
