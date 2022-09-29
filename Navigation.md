@@ -127,7 +127,7 @@ Context is a class that holds many common functions and variables between the st
 * `env`: Environment object (see Environment description)
 * `rover`: Rover object (see Rover description)
 
-### Course Class
+### Course
 
 The course class keeps track of the rover's course. A course is essentially just a managed queue of waypoints that represent where the rover needs to drive. Each waypoint also maintains information regarding what Fiducial ID it is associated with as well as what the rover should do after reaching said waypoint (nothing, gate, post)
 
@@ -158,5 +158,35 @@ The rover class keeps track of the interface regarding the rover itself
 * `send_drive_command(Twist)` sends a twist command to the rover
 * `send_drive_stop()` tells the rover to stop
 
+## Gate
 
+The Gate class represents the position of a gate. It just has two np arrays representing the position of post1 (the post which has the same ID as the waypoint) and post2 (the post with waypoint id + 1)
+
+## Trajectory
+
+The Trajectory class is an abstract class that we use to represent a planned path that the rover takes. It is made up of a list of coordinates (still an np array) and maintains an internal pointer to the current point that the rover is on in the list. The base functions of getting the current point (`get_cur_pt`) and incrementing the point (`increment_pt`) are implemented in the base class itself. Below is the documentation regarding the two children of the Trajectory class, SearchTrajectory and GateTrajectory
+
+## SearchTrajectory
+
+
+
+## GateTrajectory
+
+A GateTrajectory is a trajectory that is created to go through a gate. It is constructed through a classmethod "spider_gate_trajectory" which specifically generates coordinates using the spider traversal strategy (documented below). Because of the modular design of the Trajectory and GateTrajectory classes, if one wanted to employ a different strategy for driving through a gate, they would simply need to create a new class method that returns a GateTrajectory with different coordinates
+
+##spider_gate_trajectory
+
+The spider gate trajectory works using the following strategy. First, imagine the gate in 2D space.
+
+<img width="267" alt="image" src="https://user-images.githubusercontent.com/20312121/192927643-bd76ab11-52ce-4135-9ac4-99ddd32a568b.png">
+
+Now let's find the center of the gate by simply averaging the post positions
+
+<img width="215" alt="image" src="https://user-images.githubusercontent.com/20312121/192927734-a0cdc37a-3a71-4ed1-b621-64439f3e564f.png">
+
+Now we will generate "approach" points the idea with a approach point is we want to go straight through the gate so we will generate points on the line that cut straight through the center of the gate a certain distance away from the gate (which we call the approach distance). The goal is to add points like this:
+
+<img width="208" alt="image" src="https://user-images.githubusercontent.com/20312121/192928539-9beb76fd-583b-428e-9857-91d51754920a.png">
+
+We calculate these points by first calculating the direction vector of the posts (post2 - post1). Then normalizing it and getting a vector perpendicular to it. Then the approach points are just going to be the center plus or minus that perpendicular direction vector scaled by the approach distance. 
 
