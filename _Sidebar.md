@@ -14,6 +14,8 @@
 ### General Tutorials and Resources
 [Command Line & Git](Intro-to-the-Command-Line-and-Git)
 
+[General Programming](General-Programming-Skills)
+
 [Best Practices](Best-Practices)
 
 [Code Style](Code-Style)
