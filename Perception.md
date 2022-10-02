@@ -20,9 +20,10 @@ Update Loop:
 1) Detect the vertices in pixel space of ArUco fiducials currently on screen.
 2) Remove any fiducials that we no longer see from the "immediate" buffer. The immediate buffer is what is currently visible to the rover on the camera feed.
 3) Add any new fiducials detected or update existing ones. We calculate the center here by finding the average of the four vertices.
-4) Iterate each immediate fiducials and check if we have fused data from the point cloud readings. This will be the fiducials position in space relative to the rover. If we do, add to the ROS transform tree. Importantly it is now under the rover frame, we can then use ROS to calculate what it is in the global (AKA `odom`) frame. Add this global positioning to a filter that smooths out values the more readings we get.
-5) Publish the most recent smoothed position from the filter to the transform tree under new transforms that are relative to the global frame instead of the rover frame.
-6) Draw on the detected ArUco fiducials and publish them to an image stream. Useful for debugging.
+4) Iterate each immediate fiducials and check if we have fused data from the point cloud readings. This will be the fiducials position in space relative to the rover. If we do, add to the ROS transform tree. Importantly it is now under the rover frame, we can then use ROS to calculate what it is in the global (AKA `odom`) frame. Add this global positioning to a filter that smooths out values the more readings we get. 
+5) Convert any immediate fiducials to a temporary intermediate buffer - these will not continue to the following steps until they have been seen for a specified length of time, but do collect XYZ filter values for accurate positioning once pushed.
+6) Iterate over the intermediate fiducials, and if they have been seen long enough, publish the most recent smoothed position from the filter to the transform tree under new transforms that are relative to the global frame instead of the rover frame.
+6) If debugging, draw on the detected ArUco fiducials and publish them to an image stream.
 
 ## Glossary
 
