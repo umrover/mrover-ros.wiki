@@ -46,6 +46,8 @@
 
 [Teleop Starter Project](Teleop-Starter-Project)
 
+[Sample Vue Component](Sample-Vue-Component)
+
 #### Auton All 
 [Autonomy Overview](5.-Autonomy-Overview)
 
