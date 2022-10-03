@@ -58,6 +58,11 @@ One thread to process incoming commands,
 three threads to publish ODrive data for the three ODrives,
 and three thread to manage the watchdog for the three ODrives.
 
+The code contains a basic differential drive controller. All wheels on the left have the same speed
+and all wheels on the right have the same speed. It expects Twist commands to have its linear velocity
+be in m/s and the rotational velocity to be in rad/s.
+If the rover receives too high commands, then it will adjust the ratios of the wheels and adjust the max.
+
 #### ODriveBridge
 
 One ODriveBridge object is created in main to store all the configuration data and
@@ -122,16 +127,20 @@ This must be consistent with which ODrive is connected to which wheel pairs elec
 
 #### Ratio - odrive/ratio/
 
-You may choose to configure the ratios of the wheels for the ODrives.
-By changing the ratios, this will affect the magnitude of what the raw speed [0, 1] means
-from incoming VelCmdData messages and also affect the data received. This is desired because the ODrives
-keep track of everything in terms of turns.
-The way to change the ratio config is the following: If one turn is equal to 40 meters for the right wheel, then the meters_to_turns_ratio_right variable should be set to 40.
-The ratios must be consistent with the actual conversions between incoming commands, turns, and meters.
+You may choose to configure the direction of the ODrive for the wheel. It must be either -1.0 or 1.0.
+1.0 means that the positive direction of the motor corresponds to the wheel moving forward.
 
 #### ROS - odrive/ros/
 
 You may choose to configure the ros specific stuff such as the rate at which we publish encoder data in Hz.
+
+#### Wheel Specs - wheels
+
+You must configure the wheel stuff to the actual specs of the rover. This should only be changed based on the hardware
+and mechanical properties of the rover. The base represents the width of the rover in meters. 
+The radius represents the radius of each wheel.
+The ratio represents the gear ratio of the motor to the wheel.
+The max speed represents the max allowed speed of the rover.
 
 ---
 
