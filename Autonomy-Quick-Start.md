@@ -8,7 +8,7 @@ From catkin_ws first run the navigation launch file:
 
 This starts the simulation environment and starts all necessary nodes for the autonomy mission.
 
-<img width="400" alt="image" src="https://user-images.githubusercontent.com/20312121/187812234-844573b7-7668-4a1f-bd37-5b6bb39a66f0.png">
+<img width="400" alt="image" src="https://user-images.githubusercontent.com/32557768/197610979-0484457d-3960-48a9-bbef-ee58f0138892.png">
 <img width="400" alt="image" src="https://user-images.githubusercontent.com/20312121/187812246-5f82cebf-616c-498d-a314-daacc54ccf1e.png">
 
 
