@@ -48,6 +48,8 @@
 
 [Sample Vue Component](Sample-Vue-Component)
 
+[Downloading Offline Map](Downloading-offline-map)
+
 #### Auton All 
 [Autonomy Overview](5.-Autonomy-Overview)
 
