@@ -2,7 +2,8 @@
 
 Please refer to the following: https://github.com/umrover/mrover-ros/wiki/Setting-up-static-IPs
 
-~~~To set up networking on the Jetson, run `source scripts/networking_setup_jetson` on the Jetson.
+**Deprecated: **
+To set up networking on the Jetson, run `source scripts/networking_setup_jetson` on the Jetson.
 
 To set up networking on the base station, run `source scripts/networking_setup_basestation` on the base station.
 
@@ -18,7 +19,7 @@ To add an IP, one can run `sudo ip address {add/del} {insert_ip} dev {insert_eth
 One can find the ethernet interface by running `ip addr`.
 It is recommended to add 10.0.0.7/8 before adding 10.1.0.7/8.
 
-For example, one might run `sudo ip address add 10.0.0.7/8 dev enp44s0`.~~~
+For example, one might run `sudo ip address add 10.0.0.7/8 dev enp44s0`.
 
 ## USB Dev Rules
 
