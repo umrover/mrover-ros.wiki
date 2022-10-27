@@ -11,3 +11,6 @@ sudo systemctl enable rover-base-station-gstreamer-1.service
 sudo systemctl enable rover-base-station-gstreamer-2.service
 sudo systemctl enable rover-base-station-gstreamer-3.service
 ```
+
+# Network 
+See https://github.com/umrover/mrover-ros/wiki/Setting-up-static-IPs
