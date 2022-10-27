@@ -11,4 +11,4 @@ Docker containers on Dockerhub are built from a Dockerfile, which is contained i
 
 **One critical note: It is absolutely imperative that the Dockerfile in the repo remains synchronized with the Docker container on Dockerhub. As soon as you push an update to the container do one of the following:**
 1. If you have permissions, push your change to the Dockerfile directly to master, bypassing the PR review processes
-2. Otherwise, open a PR and ping Ashwin in #dev-ops so he can merge in the PR
+2. Otherwise, open a PR and ping Ashwin in #dev-ops so he can merge it for you
