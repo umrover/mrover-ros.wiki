@@ -30,6 +30,8 @@
 
 [Setting up the Base Station](Setting-up-the-base-station)
 
+[Setting up static IPs](Setting up static IPs)
+
 #### ESW
 [ESW Overview](ESW-Overview)
 
