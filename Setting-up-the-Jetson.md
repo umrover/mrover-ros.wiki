@@ -36,3 +36,7 @@ Here are some useful links:
 - [First part was useful](https://community.openhab.org/t/how-to-make-symlinks-for-usb-ports-in-linux-extra-java-opts/89615)
 - [Further explanation](https://linuxconfig.org/tutorial-on-how-to-write-basic-udev-rules-in-linux)
 - [Also helpful](https://inegm.medium.com/persistent-names-for-usb-serial-devices-in-linux-dev-ttyusbx-dev-custom-name-fd49b5db9af1)
+
+### Camera Setup
+
+See the following [link](https://github.com/umrover/mrover-ros/wiki/Cameras#setup) to see how to setup jetson-utils on the Jetson and the systemd services on the base station laptops.
