@@ -32,6 +32,8 @@
 
 [Setting up static IPs](Setting-up-static-IPs)
 
+[Updating CI](Updating-CI)
+
 #### ESW
 [ESW Overview](ESW-Overview)
 
