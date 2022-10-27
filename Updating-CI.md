@@ -6,7 +6,7 @@ Docker containers on Dockerhub are built from a Dockerfile, which is contained i
 2. Make your desired changes to the Dockerfile (the syntax is fairly intuitive) 
 3. `docker build . -t umrover1/ros:latest`. This may take a while.
 4. You should see your build container with with `docker image list`
-5. Now do `docker run -it umrover1/ros:latest to get an interactive terminal in a new session of your container
+5. Now do `docker run -it umrover1/ros:latest` to get an interactive terminal in a new session of your container
 6. Create a new catkin workspace and git clone the repository `source /opt/ros/noetic/setup.zsh` and run `catkin init`
 7. Run `catkin build` and confirm that your change allows things to build as expected
 8. Note that if the build fails, you can use the interactive session to prototype changes such as with `apt install`. However, any changes made here will not be reflected in the Dockerfile, so you MUST make those changes in the Dockerfile and restart the processes from step 3 once you've done so. 
