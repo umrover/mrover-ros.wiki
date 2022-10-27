@@ -59,6 +59,8 @@ mkdir build
 cd build
 cmake ..
 make
+sudo make install
+sudo ldconfig
 ```
 
 ## Download NVIDIA SDKManager on Host Computer
