@@ -2,7 +2,8 @@
 
 Please refer to the following: https://github.com/umrover/mrover-ros/wiki/Setting-up-static-IPs
 
-**Deprecated: **
+**Deprecated:**
+
 To set up networking on the Jetson, run `source scripts/networking_setup_jetson` on the Jetson.
 
 To set up networking on the base station, run `source scripts/networking_setup_basestation` on the base station.
