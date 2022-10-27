@@ -3,7 +3,7 @@ When a PR introduces a new dependency it is sometimes necessary to update the CI
 Docker containers on Dockerhub are built from a Dockerfile, which is contained in the root of this repository. This process of building and pushing changes is not automatic. The Dockerfile must be built into a container on your system locally, then you can push the updated binary container to Dockerhub. 
 
 1. Install Docker Engine on your system: https://docs.docker.com/engine/install/ubuntu/
-2. Make your desired changes to the Dockerfile 
+2. Make your desired changes to the Dockerfile (the syntax is fairly intuitive) 
 3. `docker build . -t umrover1/ros:latest`. This may take a while.
 4. You should see your build container with with `docker image list`
 
