@@ -38,37 +38,11 @@ The service is "change_cameras" and its service file is ChangeCameras.srv. The s
 
 ### Installing jetson-utils
 
-Do the following: 
-Clone [jetson-utils](https://github.com/dusty-nv/jetson-utils) on the Jetson in home directory.
-
-We use Python 3.8, so one should change the CMakeLists.txt insdie the jetson-utils/python/ folder and delete the if statement to force 3.8 to be used.
-
-Then cd into the jetson-utils folder, then make a build folder, cd into that and run cmake .. then make.
-
-```
-git clone https://github.com/dusty-nv/jetson-utils
-cd jetson-utils
-mkdir build
-cd build
-cmake ..
-make
-sudo make install
-sudo ldconfig
-```
+See the following [link](https://github.com/umrover/mrover-ros/wiki/Setting-up-the-Jetson#camera-setup).
 
 ### Copying systemd services
 
-The systemd services are saved in system_services folder.
-To copy the systemd services from the basestation, one should run the following:
-
-```
-cp system_services/rover-base-station-gstreamer* /etc/systemd/system
-sudo systemctl daemon-reload
-sudo systemctl enable rover-base-station-gstreamer-0.service
-sudo systemctl enable rover-base-station-gstreamer-1.service
-sudo systemctl enable rover-base-station-gstreamer-2.service
-sudo systemctl enable rover-base-station-gstreamer-3.service
-```
+See the following [link](https://github.com/umrover/mrover-ros/wiki/Setting-up-the-base-station#cameras).
 
 ---
 
