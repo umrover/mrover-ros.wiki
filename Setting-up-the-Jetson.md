@@ -39,7 +39,23 @@ Here are some useful links:
 
 ## Camera Setup
 
-See the following [link](https://github.com/umrover/mrover-ros/wiki/Cameras#setup) to see how to setup jetson-utils on the Jetson.
+
+
+Do the following: 
+Clone [jetson-utils](https://github.com/dusty-nv/jetson-utils) on the Jetson in home directory.
+
+We use Python 3.8, so one should change the CMakeLists.txt insdie the jetson-utils/python/ folder and delete the if statement to force 3.8 to be used.
+
+Then cd into the jetson-utils folder, then make a build folder, cd into that and run cmake .. then make.
+
+```
+git clone https://github.com/dusty-nv/jetson-utils
+cd jetson-utils
+mkdir build
+cd build
+cmake ..
+make
+```
 
 ## Download NVIDIA SDKManager on Host Computer
 
