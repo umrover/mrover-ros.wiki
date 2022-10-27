@@ -1,0 +1,5 @@
+When a PR introduces a new dependency it is sometimes necessary to update the CI job if that dependency cannot automatically be pulled in with rosdep. The CI job runs on a Docker container pulled from Dockerhub, the following explains how to bump the Docker container to make your PR build.
+
+One critical note: It is absolutely imperative that the Dockerfile in the repo remains synchronized with the Docker container on Dockerhub. As soon as you push an update to the container do one of the following:
+1. If you have permissions, push your change to the Dockerfile directly to master, bypassing the PR review processes
+2. Otherwise, open a PR and ping Ashwin in #dev-ops so he can merge in the PR
