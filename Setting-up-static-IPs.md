@@ -1,6 +1,6 @@
 The best way to set up a static interface for a device is to use `nmcli`. This is a command line utility that sets network settings through NetworkManager, which is a high level systemd unit that is responsible for controlling the networking stack on Ubuntu. Many of the other methods you will see on the internet for doing this are outdated or involve configuration below the level of NetworkManager, which has the ability to override those settings. The following allows you to add a static ipv4 "connection" in NetworkManager that persists across reboots: 
 
-```
+```bash
 # get the name of the interface you are interested in
 ip l
 # add a connection
