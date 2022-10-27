@@ -36,11 +36,11 @@ The service is "change_cameras" and its service file is ChangeCameras.srv. The s
 
 ## Setup
 
-### Installing jetson-utils
+### Jetson: Installing jetson-utils
 
 See the following [link](https://github.com/umrover/mrover-ros/wiki/Setting-up-the-Jetson#camera-setup).
 
-### Copying systemd services
+### Base station: Setting up systemd services
 
 See the following [link](https://github.com/umrover/mrover-ros/wiki/Setting-up-the-base-station#cameras).
 
