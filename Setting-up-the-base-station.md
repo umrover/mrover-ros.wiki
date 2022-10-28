@@ -4,6 +4,8 @@ The systemd services need to be setup properly so that camera feed will pop up o
 
 One should first run echo $DISPLAY and see if it is 0 or 1. Modify the system_services/rover-base-station-gstreamer.service file to be consistent with the number.
 
+Then run the following.
+
 ```
 roscd mrover
 cp system_services/rover-base-station-gstreamer* /etc/systemd/system
