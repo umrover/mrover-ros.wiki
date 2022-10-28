@@ -6,10 +6,10 @@ The systemd services need to be setup properly so that camera feed will pop up o
 roscd mrover
 cp system_services/rover-base-station-gstreamer* /etc/systemd/system
 sudo systemctl daemon-reload
-sudo systemctl enable rover-base-station-gstreamer-0.service
-sudo systemctl enable rover-base-station-gstreamer-1.service
-sudo systemctl enable rover-base-station-gstreamer-2.service
-sudo systemctl enable rover-base-station-gstreamer-3.service
+sudo cp system_services/rover-gstreamer.sh /usr/bin/
+sudo chmod +x /usr/bin/rover-gstreamer.sh
+sudo systemctl enable rover-base-station-gstreamer.service
+
 ```
 
 # Network 
