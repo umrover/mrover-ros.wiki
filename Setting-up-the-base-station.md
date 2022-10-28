@@ -2,6 +2,8 @@
 
 The systemd services need to be setup properly so that camera feed will pop up on the laptops.
 
+One should first run echo $DISPLAY and see if it is 0 or 1. Modify the system_services/rover-base-station-gstreamer.service file to be consistent with the number.
+
 ```
 roscd mrover
 cp system_services/rover-base-station-gstreamer* /etc/systemd/system
