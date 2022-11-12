@@ -22,6 +22,20 @@ It is recommended to add 10.0.0.7/8 before adding 10.1.0.7/8.
 
 For example, one might run `sudo ip address add 10.0.0.7/8 dev enp44s0`.
 
+## ODrives
+
+Someday, we won't be using ODrives. But until that day comes, you'll just need to toughen it out.
+
+A lot of information can be found on the Getting Started page [here](https://docs.odriverobotics.com/v/latest/getting-started.html).
+
+For the most part, what you'll want to do is just install odrivetool by running the following:
+
+```
+sudo apt install python3 python3-pip
+pip3 install --upgrade odrive
+sudo bash -c "curl https://cdn.odriverobotics.com/files/odrive-udev-rules.rules > /etc/udev/rules.d/91-odrive.rules && udevadm control --reload-rules && udevadm trigger"
+```
+
 ## USB Dev Rules
 
 Our system's custom usb dev rules are located in roles/jetson_service/files/99-usb-serial.rules. To add a new one plug in your usb device and type:
@@ -42,8 +56,6 @@ Here are some useful links:
 - [Also helpful](https://inegm.medium.com/persistent-names-for-usb-serial-devices-in-linux-dev-ttyusbx-dev-custom-name-fd49b5db9af1)
 
 ## Camera Setup
-
-
 
 Do the following: 
 Clone [jetson-utils](https://github.com/dusty-nv/jetson-utils) on the Jetson in home directory.
