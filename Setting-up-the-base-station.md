@@ -1,3 +1,7 @@
+## Gui
+
+See [this](https://github.com/umrover/mrover-ros/wiki/GUI-Setup-and-Troubleshooting) page for how to get the GUI working on your computer.
+
 ## Cameras
 
 The systemd services need to be setup properly so that camera feed will pop up on the laptops.
