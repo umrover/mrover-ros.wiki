@@ -13,3 +13,9 @@ nmcli con mod <con name> ipv4.address <static ip> ipv4.method manual
 nmcli con 
 
 ```
+
+To also forward internet from the base station enter the following on it:
+
+```bash
+iptables -t nat -A POSTROUTING -o <iface with internet> -j MASQUERADE
+```
