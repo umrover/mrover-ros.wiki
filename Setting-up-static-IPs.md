@@ -4,7 +4,7 @@ The best way to set up a static interface for a device is to use `nmcli`. This i
 # get the name of the interface you are interested in
 ip l
 # add a connection
-nmcli con add type ethernet iface <name of interface> con-name <choose a name> 
+nmcli con add type ethernet ifname <name of interface> con-name <choose a name> 
 # confirm your connection was added 
 nmcli con
 # set the static ip, tell NetworkManager not to use DHCP
