@@ -15,7 +15,7 @@ To calibrate using the hall sensors that we use, run the following, while changi
 moteus_tool -t 1 --calibrate --cal-hall --cal-motor-poles 14 --cal-ll-resistance-voltage 0.8 --cal-bw-hz 400 --encoder-bw-hz 30
 ```
 
-Values of PID that are somewhat reasonable: P=0.05, I=0.0, D=0.05. P=0.4, I=0.0, D=0.03. P=0.5, I=0.0, D=0.04.
+Values of PID that are somewhat reasonable: P=0.5, I=0.0, D=0.05. P=0.4, I=0.0, D=0.03. P=0.5, I=0.0, D=0.04.
 
 Changing the I limit does not do anything if the ilimit is 0 (which is fine for basic velocity control applications).
 
