@@ -3,6 +3,7 @@
 * Turn on power on rover, turn clockwise (should be between 35-41V)
 * Plug in radio to power and basestation (through ethernet). Turn on the radio's power by holding the button for 3 seconds.
 
+### To connect the rover to wifi (needed to pull code from github but not to run it)
 * Mwireless wifi and Apple hotspot don’t work
   * `nmcli connection down MWireless`
   * `nmcli connection up <hotspot>`
@@ -41,13 +42,8 @@ Firefox
 
 * `rosrun mrover debug_course_publisher` in tab that is on jetson 
 
-If oscillating
-* `rosnode kill /nav` to stop
-* Go to drive.py variable sign and take away negative 
-* `rosrun mrover navigation.py`
-
 ### Turn off
 * ^C everything, don’t close tabs
-* `sudo shutdown -r now` in jetson tab 
+* `sudo poweroff` in jetson tab 
 * Close tabs 
 * Push red button on rover
