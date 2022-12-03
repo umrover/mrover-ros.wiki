@@ -47,6 +47,8 @@
 
 [Moteus](Moteus)
 
+[Brushed Motors](Brushed-Motors)
+
 #### Teleop
 [Teleop Overview](Teleop-Overview)
 
