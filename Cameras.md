@@ -65,7 +65,7 @@ On the base station, you can just run ```/usr/bin/gst-launch-1.0 -v udpsrc port=
 
 ---
 
-## Testing Script
+## Testing Script (Not Working)
 
 ```python
 #!/usr/bin/env python3
