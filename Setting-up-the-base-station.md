@@ -14,9 +14,21 @@ Then run the following.
 roscd mrover
 cp system_services/rover-base-station-gstreamer* /etc/systemd/system
 sudo systemctl daemon-reload
-sudo cp system_services/rover-gstreamer.sh /usr/bin/
-sudo chmod +x /usr/bin/rover-gstreamer.sh
-sudo systemctl enable rover-base-station-gstreamer.service
+sudo systemctl enable rover-base-station-gstreamer-0.service
+sudo systemctl enable rover-base-station-gstreamer-1.service
+sudo systemctl enable rover-base-station-gstreamer-2.service
+sudo systemctl enable rover-base-station-gstreamer-3.service
+
+```
+
+This will start the service when you reboot the computer. If you want to let the actions take effect immediately, type the following as well:
+
+```
+sudo systemctl daemon-reload
+sudo systemctl start rover-base-station-gstreamer-0.service
+sudo systemctl start rover-base-station-gstreamer-1.service
+sudo systemctl start rover-base-station-gstreamer-2.service
+sudo systemctl start rover-base-station-gstreamer-3.service
 
 ```
 
