@@ -62,3 +62,27 @@ The basestation service should be running in the background via systemd. Check t
 Without the Jetson program, you can just run ```./jetson-utils/build/aarch64/bin/video-viewer /dev/video0 rtp://10.0.0.7:5000 --headless``` on the Jetson. 
 
 On the base station, you can just run ```/usr/bin/gst-launch-1.0 -v udpsrc port=5000 caps="application/x-rtp, media=(string)video, clock-rate=(int)90000, encoding-name=(string)H264, payload=(int)96" ! rtph264depay ! decodebin ! videoconvert ! autovideosink```
+
+---
+
+## Testing Script
+
+```python
+#!/usr/bin/env python3
+
+import jetson.utils
+
+
+def main():
+    args = ["--headless"]
+    source = jetson.utils.videoSource(f"/dev/video0", argv=args)
+    output = jetson.utils.videoOutput("rtp://10.0.0.7/5000", argv=args)
+    source.Open()
+    while True:
+        image = source.Capture(timeout=1000)
+        output.RenderOnce(image)
+
+
+if __name__ == "__main__":
+    main()
+```
