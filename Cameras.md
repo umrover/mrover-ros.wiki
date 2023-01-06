@@ -65,7 +65,7 @@ On the base station, you can just run ```/usr/bin/gst-launch-1.0 -v udpsrc port=
 
 ---
 
-## Testing Script (Not Working)
+## Testing Script
 
 ```python
 #!/usr/bin/env python3
@@ -76,12 +76,12 @@ import jetson.utils
 def main():
     args = ["--headless"]
     source = jetson.utils.videoSource(f"/dev/video0", argv=args)
-    output = jetson.utils.videoOutput("rtp://10.0.0.7/5000", argv=args)
+    output = jetson.utils.videoOutput("rtp://10.0.0.7:5000", argv=args)
     source.Open()
     while True:
-        image = source.Capture(timeout=1000)
-        output.RenderOnce(image)
-
+        image = source.Capture(timeout=5000)
+        output.Render(image)
+    source.Close()
 
 if __name__ == "__main__":
     main()
