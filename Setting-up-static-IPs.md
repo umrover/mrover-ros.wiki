@@ -19,3 +19,6 @@ To also forward internet from the base station enter the following on it:
 ```bash
 iptables -t nat -A POSTROUTING -o <iface with internet> -j MASQUERADE
 ```
+
+### Raspberry Pi Issues
+On the Pi we had an issue where `eth0` kept being unmanaged. To fix this add `except:type:ethernet` to `/usr/lib/NetworkManager/conf.d/10-globally-managed-devices.conf` to `unmanaged-devices` under `[keyfile]`. See: https://superuser.com/a/1632034
