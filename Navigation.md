@@ -35,6 +35,9 @@
 ## State machine diagram
 ![image](https://user-images.githubusercontent.com/20312121/212757778-99002f6a-2638-46a9-8f79-d717cb9c3c2e.png)
  
+Note: State machine diagrams are generated using the state machine visualizer tool
+
+run: `rosrun mrover visualizer.py` in order to have live visualization of what's going on in the state machine.
 
 ## What is a State Machine and why do we use Smach?
 
