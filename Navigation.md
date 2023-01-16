@@ -71,7 +71,18 @@ This is probably fine in simple cases such as the one above but when state machi
 
 ### Base State:
 
-The Base State is a custom parent class created to more cleanly handle the termination of states. When developing states be sure to inherit from Base State and override evaluate() instead of execute(). Execute() has been defined within BaseState to call evaluate() and has logic to stop state machine execution if the software is terminated early.
+The Base State is a custom parent class created to more cleanly handle the termination of states. When developing states be sure to inherit from Base State and override evaluate() instead of execute(). Execute() has been defined within BaseState to call evaluate() and has logic to stop state machine execution if the software is terminated early. 
+
+Base State also contains logic to return the transition "off" if a disable has been requested by the GUI. All states that inherit from base state will therefore not need to worry about implementing the switch to off state as all states by default have the logic and they also have the transition by default.
+
+
+### Off State
+
+Off State is the default state of the state machine and it indicates that the navigation system is currently off. It does nothing. Importantly, it does NOT send out zero velocity commands as those would overlap with valid velocity commands from teleop. We switch out of the Off State and into the Waypoint State if we receive a request to enable auton which can be inferred from the course object being not None.
+
+### Done State
+
+Done state may seem similar to the off state but it is not the same. We switch into the Done State when we have completed the objective provided by teleop GUI or after we have given up on that objective. We send out zero velocity commands in this state because the rover is still enabled and we don't want it to move even under teleop controls until it is disabled. However we will switch back into waypoint state if we receive a new course in this time. The meaning of this is that we technically do not have to turn auton off (from the gui) in order to start a new objective.
 
 
 ### Waypoint State:
@@ -160,6 +171,7 @@ Context is a class that holds many common functions and variables between the st
 * `course`: Course object (see Course description)
 * `env`: Environment object (see Environment description)
 * `rover`: Rover object (see Rover description)
+* `disable_requested`: boolean indicating that a disable has been requested and has not yet been processed
 
 ### Course
 
@@ -172,7 +184,7 @@ The course class keeps track of the rover's course. A course is essentially just
 * `current_waypoint() -> Optional[Waypoint]` returns the object (or none) of the  current waypoint
 * `is_complete() -> Bool` returns True if the rovers waypoint index is past the number of waypoints in the course
 
-### Enviornment
+### Environment
 
 The environment class keeps track of data regarding the environment around the rover.
 
