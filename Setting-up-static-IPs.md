@@ -29,3 +29,8 @@ nmcli con mod <con name> ipv4.gateway <ip of base station, usually 10.0.0.7>
 
 ### Raspberry Pi Issues
 On the Pi we had an issue where `eth0` kept being unmanaged. To fix this add `except:type:ethernet` to `/usr/lib/NetworkManager/conf.d/10-globally-managed-devices.conf` to `unmanaged-devices` under `[keyfile]`. See: https://superuser.com/a/1632034
+
+
+### Resources
+
+You should never make persistent changes with `ip` but if you need to: https://access.redhat.com/sites/default/files/attachments/rh_ip_command_cheatsheet_1214_jcs_print.pdf
