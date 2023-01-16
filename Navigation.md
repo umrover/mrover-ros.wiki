@@ -32,8 +32,9 @@
 9. [Gate Trajectory](#GateTrajectory)
 
 
-## State machine diagram 
-<img width="454" alt="image" src="https://user-images.githubusercontent.com/20312121/192932878-57000f4a-eba0-44a3-aa04-6c38c944f15b.png">
+## State machine diagram
+![image](https://user-images.githubusercontent.com/20312121/212757778-99002f6a-2638-46a9-8f79-d717cb9c3c2e.png)
+ 
 
 ## What is a State Machine and why do we use Smach?
 
