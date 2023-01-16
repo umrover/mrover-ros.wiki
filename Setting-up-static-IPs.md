@@ -24,7 +24,7 @@ sysctl -w net.ipv4.ip_forward=1
 And on the device that is connected to base station:
 
 ```bash
-nmcli con mod <connection name> ipv4.gateway <ip of base station, usually 10.0.0.7>
+nmcli con mod <con name> ipv4.gateway <ip of base station, usually 10.0.0.7>
 ```
 
 ### Raspberry Pi Issues
