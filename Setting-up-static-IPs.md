@@ -21,5 +21,11 @@ iptables -t nat -A POSTROUTING -o <iface with internet> -j MASQUERADE
 sysctl -w net.ipv4.ip_forward=1
 ```
 
+And on the device that is connected to base station:
+
+```bash
+nmcli con mod <connection name> ipv4.gateway <ip of base station, usually 10.0.0.7>
+```
+
 ### Raspberry Pi Issues
 On the Pi we had an issue where `eth0` kept being unmanaged. To fix this add `except:type:ethernet` to `/usr/lib/NetworkManager/conf.d/10-globally-managed-devices.conf` to `unmanaged-devices` under `[keyfile]`. See: https://superuser.com/a/1632034
