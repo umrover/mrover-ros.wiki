@@ -18,11 +18,11 @@ The Raspberry Pi ROS node should now be running.
 # How to configure bashrc
 In a root shell, edit the `~/.bashrc` file:
 
-The following should be added to the end of the bashrc ``:
+The following should be added to the end of the bashrc:
 * `source /home/pi/catkin_ws/src/mrover/scripts/networking_setup_pi`
 
 `networking_setup_pi` should contain the following:
-* `export ROS_MASTER_URI=http://10.0.0.2:11311
+* `export ROS_MASTER_URI=http://10.0.0.2:11311`
 * `ROS_IP=10.0.0.3`
 * `source /opt/ros/noetic/setup.bash`
 * `source /home/pi/catkin_ws/devel/setup.bash`
