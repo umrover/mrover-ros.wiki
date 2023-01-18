@@ -24,6 +24,8 @@ To test with the basestation:
 5. Once the ROS master node is running, launch the Jetson and Pi nodes. (See ROS Node Setup above for the Pi)
 6. Rover should now be drivable. Enjoy!
 
+The reason for the `using_pi3_hat` variable is to set the transport type (fdcanusb vs pi3hat) and also turn on or off the moteus pi3hat library import. This import **will not** work on a laptop.
+
 # Testing with FDCANUSB Setup
 In order to test with the fdcanusb, the esw.yaml file must be modified. A variable `using_pi3_hat` must be set to **false**. This tells the code to select the fdcanusb as the CAN transport instead of the pi3hat. An fdcanusb must be then plugged into the computer running the brushless drive code.
 
@@ -43,3 +45,4 @@ The following should be added to the end of the bashrc:
 # Notes
 The brushless program will log some errors at times warning about "Moteus Unpowered or Not Found". These are normal and caused by bad communication between the motei and controller. For other errors logged, see the fault descriptions in [Moteus Reference](https://github.com/mjbots/moteus/blob/main/docs/reference.md)
 
+For future code developed (specifically for the arm) that is based on this, the drive code is set to run off of bus 1 on the pi3hat. Arm code will run on bus 2. Modularity should be added through the esw.yaml file to allow easy moteus bus configuration.
