@@ -44,7 +44,7 @@ The following should be added to the end of the bashrc:
 The brushless program will log some errors at times warning about "Moteus Unpowered or Not Found". These are normal and caused by bad communication between the motei and controller. For other errors logged, consult the error dictionary below.
 
 # Error code dictionary as seen in `brushless.py`
-`ERROR_CODE_DICTIONARY = {/
+ERROR_CODE_DICTIONARY = {/
         1: "DmaStreamTransferError",/
         2: "DmaStreamFifiError",/
         3: "UartOverrunError",\
@@ -65,4 +65,4 @@ The brushless program will log some errors at times warning about "Moteus Unpowe
         42: "ThetaInvalid",\
         43: "PositionInvalid",\
         MOTEUS_UNPOWERED_OR_NOT_FOUND_ERROR: "Moteus Unpowered or Not Found",\
-    }`\
+    }\
