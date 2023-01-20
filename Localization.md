@@ -85,8 +85,9 @@ The transform from the odom frame to the base_link frame, which we will call odo
 The transform from the map frame to the odom frame, which we will call map_to_odom in this case, will be defined using globally accurate sensor data. Our goal here is to use this data to make the transform from map to base_link (which is equal to map_to_odom * odom_to_base_link) globally accurate, i.e it will not drift over time, but it may change non-continuously with discrete jumps. We want to do this by only changing the map_to_odom frame, which means we have to first figure out what the odom_to_base_link transform is (by asking the TF tree) and then "subtract" that from our global sensor transform in order to determine the correct map_to_odom transform.
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/32557768/177239122-fb3d19a4-214c-44d9-af39-f42034a063ed.png" width="600">
+<img src="https://user-images.githubusercontent.com/32557768/213590093-a23a69be-c96f-4663-a0fc-272a5dcbd48f.png" width="600">
 </p>
+
 
 
 ### Using these frames in practice
