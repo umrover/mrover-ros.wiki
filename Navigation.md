@@ -8,11 +8,13 @@
 
     3.2 [Waypoint State](#Waypoint-State)
 
-    3.3 [Single Fiducial State](#Single-Fiducial-State)
+    3.3 [Approach Post State](#Approach-Post-State)
 
     3.4 [Search State](#Search-State)
 
-    3.5 [Gate State](#Gate-State)
+    3.5 [Partial Gate State](#Partial-Gate-State)
+
+    3.6 [Gate State](#Gate-State)
 
 4. [get_drive_command (current generalized driving algorithm)](#get_drive_command)
 
@@ -98,36 +100,51 @@ Actions (Published messages): The Waypoint state publishes drive commands (Twist
 Transitions: 
 
 * If the waypoint at `waypoint_index` is None: transition into the done state
-* If we see an AR tag (via a message from perception): Transition into the Single Fiducial state
-* If we complete a waypoint with an attached AR Tag ID: Transition into Single Fiducial state (IN DEVELOPMENT: transition into search state)
+* If we see an AR tag (via a message from perception): Transition into the Approach Post state
+* If we complete a waypoint with an attached AR Tag ID: Transition into Approach Post state (IN DEVELOPMENT: transition into search state)
 * Else: Stay in Waypoint State
 
-### Single Fiducial State:
+### Approach Post State:
 
-Summary: The Single Fiducial State (inherited from Base State) was created to command the rover towards a spotted fiducial target (AR tag).
+Summary: The Approach Post State (inherited from Base State) was created to command the rover towards a spotted fiducial target (AR tag).
 
-Actions (Published messages): The Single Fiducial state publishes drive commands (Twist messages) that are calculated via the get_drive_command function. It uses the position of the spotted AR tag as the position input to the get_drive_command function and if the function returns true, we have reached the AR tag so we exit the state.
+Actions (Published messages): The Approach Post state publishes drive commands (Twist messages) that are calculated via the get_drive_command function. It uses the position of the spotted AR tag as the position input to the get_drive_command function and if the function returns true, we have reached the AR tag so we exit the state.
 
 
 Transitions:
 
-* If fiducial tag position is None: Stay in Single Fiducial State (TODO: fix)
+* If fiducial tag position is None: Return to Search State
 * If we have arrived at the AR Tag: Return WaypointTraverse
-* Else stay in Single Fiducial State
+* Else stay in Approach Post State
 
 
 ### Search State:
 
-Summary: The search state makes the rover follow a spiral search pattern around its starting point in search of either an AR tag or a gate. Once it sees what it's looking for, it switches into the Single Fiducial State. See the documentation below to see more info regarding the Trajectory class and SearchTrajectory class for more info regarding the exact mechanics of a trajectory and the specific search trajectory.
+Summary: The search state makes the rover follow a spiral search pattern around its starting point in search of either an AR tag or a gate. Once it sees what it's looking for, it switches into the Approach Post State. See the documentation below to see more info regarding the Trajectory class and SearchTrajectory class for more info regarding the exact mechanics of a trajectory and the specific search trajectory.
 
 Actions (Published messages): The Search state publishes drive commands (Twist messages) that are calculated via the get_drive_command function. It uses the position of the next point in the search pattern as the position input to the get_drive_command function and if the function returns true we have reached the next point in the search pattern so we increment our path index. Once the path index is equal to the length of the path, we have traversed the entire search pattern and just give up (maybe we don't have to do this)
 
 
 Transitions:
 
-* If we have seen an AR Tag or have the Gate: Return either gateTraverse or single_fiducial
-* If we have finished all the points in the trajectory: Return done
+* If we have seen the gate: return Gate Traverse state
+* If we have seen a post during post search: return Approach Post state
+* If we have seen a post during gate search: return Partial Gate state
+* If we have finished all the points in the trajectory: return Done state
 * Else stay in Search
+
+### Partial Gate State
+
+Summary: The Partial Gate State allows the rover to search for the second post of a gate when it has already found one of the associated posts.
+
+Actions (Published messages): TODO
+
+Transitions:
+
+* If fiducial position is None: return to Search state
+* If a gate is found: return Gate Traverse state
+* If second post is not yet found along path: return Partial Gate state
+*
 
 ### Gate State
 
