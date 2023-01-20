@@ -137,14 +137,16 @@ Transitions:
 
 Summary: The Partial Gate State allows the rover to search for the second post of a gate when it has already found one of the associated posts.
 
-Actions (Published messages): TODO
+Actions (Published messages): Publishes drive commands (Twist messages) that are calculated via the get_drive_command function. It uses the position of the next point in the search pattern as the position input to the get_drive_command function and if the function returns true we have reached the next point in the search pattern so we increment our path index. Once the path index is equal to the length of the path, we have traversed the entire search pattern and just give up (maybe we don't have to do this).
+
+INCLUDE DIAGRAM OF PATH HERE
 
 Transitions:
 
 * If fiducial position is None: return to Search state
 * If a gate is found: return Gate Traverse state
 * If second post is not yet found along path: return Partial Gate state
-*
+* If path is completed, but second post is not found: return Done state (maybe change)
 
 ### Gate State
 
