@@ -8,6 +8,7 @@ From catkin_ws first run the navigation launch file:
 
 This starts the simulation environment and starts all necessary nodes for the autonomy mission.
 
+
 <img width="400" alt="image" src="https://user-images.githubusercontent.com/32557768/197610979-0484457d-3960-48a9-bbef-ee58f0138892.png">
 <img width="400" alt="image" src="https://user-images.githubusercontent.com/20312121/187812246-5f82cebf-616c-498d-a314-daacc54ccf1e.png">
 
@@ -18,7 +19,7 @@ Next from another terminal window/tab (in catkin_ws) run:
 
 This will launch a state machine visualizer that should show you the structure of the state machine as well as highlight the current active state.
 
-<img width="400" alt="image" src="https://user-images.githubusercontent.com/20312121/187812114-73dfb5c7-68e0-4f31-9798-1008e26c0794.png">
+<img width="500" alt="visualizer" src="https://user-images.githubusercontent.com/50927446/213591107-dacbad52-1541-443f-a386-fae8091bc05c.png">
 
 Now, from another terminal window/tab (in catkin_ws) run:
 
