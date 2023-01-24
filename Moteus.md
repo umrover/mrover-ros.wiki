@@ -34,6 +34,9 @@ Each moteus uses a hall sensor to control the commutation for the motor.
 
 The moteus operates in velocity control.
 
+### Configuring Moteus for Drive  
+#### TODO
+
 ## Watchdog
 
 A watchdog timeout of 1.0 seconds is used.
