@@ -12,7 +12,7 @@ To open tview, run ```python3 -m moteus_gui.tview```. If you would like to run v
 
 To calibrate using the hall sensors that we use, run the following, while changing the pole pairs and bandwidth as needed:
 ```bash
-moteus_tool -t 1 --calibrate --cal-hall --cal-motor-poles 14 --cal-ll-resistance-voltage 0.8 --cal-bw-hz 400 --encoder-bw-hz 30
+moteus_tool -t 1 --calibrate --cal-hall --cal-motor-poles 14 --cal-ll-resistance-voltage 0.8 --cal-bw-hz 220 --encoder-bw-hz 220
 ```
 
 Values of PID that are somewhat reasonable: P=0.5, I=0.0, D=0.05. P=0.4, I=0.0, D=0.03. P=0.5, I=0.0, D=0.04.
