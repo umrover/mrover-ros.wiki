@@ -42,6 +42,15 @@ The following should be added to the end of the bashrc:
 * `source /home/pi/catkin_ws/devel/setup.bash`
 * `export PYTHONPATH=/home/pi/catkin_ws/devel/lib/python3/dist-packages:/opt/ros/noetic/lib/python3/dist-packages`
 
+# Setting up X11 forwarding  
+X11 forwarding is an SSH protocol that allows a user to run graphical programs on a device through an SSH connection. This is particularly useful on the pi to help us run tview(the Moteus configuration tool).  
+
+1. Open your sshd_config file on the Raspberry pi using `sudo nano /etc/ssh/sshd_config`  
+2. Find the line that says `X11 forwarding` and uncomment it  
+3. Close out of the file and restart the ssh service with `sudo systemctl restart ssh`  
+
+You can now run any graphical user interface on the pi through an SSH connection.  
+
 # Notes
 The brushless program will log some errors at times warning about "Moteus Unpowered or Not Found". These are normal and caused by bad communication between the motei and controller. For other errors logged, see the fault descriptions in [Moteus Reference](https://github.com/mjbots/moteus/blob/main/docs/reference.md)
 
