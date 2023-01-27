@@ -294,6 +294,6 @@ The key observation here is that if we choose the preparation point closest to t
 
 ## PartialGate State Trajectory
 
-Once exactly one (but not both) of the AR tags that comprise a gate have been identified, the rover enters the PartialGate State. Posts are exactly two meters apart; the rover conducts a search around the identified post, traversing a square-shape that approximates a circle with a radius of two meters. In the diagram below, the Rover would go to Points 1, 2, and 3 in order. The second post must be somewhere on the dotted black circle; furthermore, we would have already seen the second post if it was close to the rover's current position. So, by traversing the other half of the circle, we will necessarily find the second gate. [TODO: Make this more robust by adding more points.]
+Once exactly one (but not both) of the AR tags that comprise a gate have been identified, the rover enters the PartialGate State. Posts are exactly two meters apart; the rover conducts a search around the identified post, traversing a square-shape that approximates a circle with a radius of two meters. In the diagram below, the Rover would go to Points 1, 2, 3, 4 in order. The second post must be somewhere on the dotted black circle; so, by traversing in a square shape (approximating a circle), we are bound to run into and detect the second post. 
 
 <img width="534" alt="PartialGate Diagram" src="https://user-images.githubusercontent.com/50927446/214980166-95085a2e-3f39-4dec-9f79-669b81aaa4ed.png">
