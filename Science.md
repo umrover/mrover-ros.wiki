@@ -61,7 +61,11 @@ Locks exist to prevent two functions from trying to access the UART line at the 
 
 ## Configuration
 
-#### [`science.yaml`](../../../config/science.yaml)
+The default servo position, the mapping of the heater to mosfets, and the mapping of auton led to mosfet devices must
+be changed directly in the code that must be flashed on the STM32. Other than that,
+you can change most things using the config file.
+
+#### esw.yaml
 
 This configuration file allows you to configure various things.
 
