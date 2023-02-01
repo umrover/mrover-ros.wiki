@@ -4,10 +4,7 @@
 [System Overview](#system-overview) \
 [Top-Level Code](#top-level-code) \
 [Configuration](#configuration) \
-[Services - Server](#services---server) \
-[Topics - Publisher](#topics---publisher) \
-[UART Messages](#uart-messages) \
-[TODO](#todo) \
+[UART Messages](#uart-messages)
 
 ---
 
