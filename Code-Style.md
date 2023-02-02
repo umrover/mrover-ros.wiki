@@ -31,8 +31,8 @@ def pos_distance_to(self, p: SE3) -> float:
 ```
 
 ### Vue.js
-- The tool that we use for style checking and formatting with VueJS are `eslint` and `prettier`.
-    - `eslint` is a style checking tool that enforces 
+- The tools that we use for style checking and formatting with VueJS are `eslint` and `prettier`.
+    - `eslint` is a style checking tool that enforces good style for the actual text of the code in order to make it as maintainable as possible
     - `prettier` is a tool to format our code to be more readable
     - Both tools should be installed automatically with yarn when you run the GUI, but if they do not work, you can run the `mrover/src/teleop/gui/gui_install.sh` bash script to ensure that they will be installed
     - To run them, inside of the `mrover/src/teleop/gui/` directory you can run the following
@@ -43,7 +43,7 @@ def pos_distance_to(self, p: SE3) -> float:
     yarn run format       # To check and autoformat with prettier
     yarn run format-check # To check if files are prettier formatted
     ```
-- It is highly reccomended that you install the [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) and [Prettier-ESLint](https://marketplace.visualstudio.com/items?itemName=rvest.vs-code-prettier-eslint) VSCode exetensions if VSCode is your editor of choice
+- It is highly reccomended that you install the [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) and [Prettier-ESLint](https://marketplace.visualstudio.com/items?itemName=rvest.vs-code-prettier-eslint) VSCode extensions if VSCode is your editor of choice
     - The ESLint plugin will automatically display ESLint style errors in your code and link you to the rules it is trying to enforce: 
 ![image](https://user-images.githubusercontent.com/71604997/216422873-cd14f01d-fd16-4530-a1fd-2a6ebee8e82e.png)
     - The Prettier ESLint plugin will automatically format the code with the Prettier formatting style as well as autofix all of the ESLint issue that it can fix.
