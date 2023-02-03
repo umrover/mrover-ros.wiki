@@ -40,13 +40,25 @@ Install Moteus Pi3Hat with `python3 -m pip install moteus-pi3hat`
 Follow the tutorial for installing ros-noetic and setting up the mrover-ros repo on Ubuntu 20.04 located [here](https://github.com/umrover/mrover-ros/wiki/2.-Install-ROS). Since Ubuntu and Buster are both debian based - this is ok.
 NOTE: You can skip the NodeJS and Yarn steps.
 ## Important
+#### Update: The packages being built on the RPi should not be too intense anymore. Building with `catkin build` works. However, the preferred method is to build with the following command `catkin build --cmake-args -D DEVICE=raspi4`. This should only build what is necessary for the Pi.
 (For Raspberry Pi's with 2G or less of RAM) Do not run just `catkin build`. The default build command will attempt to use all processor cores on the Raspberry Pi to speed up building. At least for the mrover package this could cause the Pi to run out of memory. Instead run `catkin build -j 1`. The `-j` options specifies the maximum amount of jobs to start - essentially it limits the amount of cores the build process can use. Keep in mind when building on Pi's with more memory. You can also keep track of memory usage on the Pi by opening another terminal and using the command `top`.
-#### Update: The packages being built on the RPi should not be too intense anymore. Building with more than one core could be an option if build time is too long.
+
+# Sourcing setup
+The ROS node launched on the Pi typically gets launched through root SSH during rover operation. Therefore, it is most convenient to source upon root shell startup. 
+1. Open root shell with `sudo su`.
+2. Open bashrc with `nano ~/.bashrc`.
+3. Add these lines to the bottom.
+`source /opt/ros/noetic/setup.bash`
+`source /home/pi/catkin_ws/devel/setup.bash`
+`source /home/pi/catkin_ws/src/mrover/scripts/networking_setup_pi`
+4. Press Ctrl + X and then press enter to save
 
 ## Building
 Flags can be added to the build process by invoking the `--cmake-args` argument. \
 Build on the Pi with this command: 'catkin build -j1 --cmake-args -D DEVICE=raspi4'\
 The command `catkin build -j1 --cmake-args -D DEVICE=raspi4` will create the variable `DEVICE` with value "raspi4" as part of the build context. It can be accessed in the CMakeLists.txt file and printed out to console like so: `message("test message: ${DEVICE}")`\
 Flags like these will stay until overwritten. This means if the following command is run `catkin build -j1` without the DEVICE variable set, the last set value of TEST_FLAG will be used.\
-You can run the current drive code placeholder with 'roslaunch mrover brushless_control.launch'
+
+## Launching
+The Pi ROS node can be launched with `roslaunch mrover pi.launch`
  
