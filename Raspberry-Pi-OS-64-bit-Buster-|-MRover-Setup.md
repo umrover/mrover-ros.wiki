@@ -32,9 +32,10 @@ If you are on a private LAN or hotspot, you should be able to SSH into the Pi gi
 The OS image should come with python3. Make sure it is python >= 3.7 with `python3 --version`. If not, install with `sudo apt install python3.7`.
 Make sure you have the latest pip version too, pip >= 22. Check with `python3 -m pip --version`. If not, upgrade with `python3 -m pip install --upgrade pip`.
 
-# Moteus and Pi3Hat
+# Moteus, Pi3Hat, and Tview
 Install Moteus with `python3 -m pip install moteus`\
-Install Moteus Pi3Hat with `python3 -m pip install moteus-pi3hat`
+Install Moteus Pi3Hat with `python3 -m pip install moteus-pi3hat`\
+Install Moteus Tview with `python3 -m pip install moteus_gui`
 
 # Ros-noetic and catkin
 Follow the tutorial for installing ros-noetic and setting up the mrover-ros repo on Ubuntu 20.04 located [here](https://github.com/umrover/mrover-ros/wiki/2.-Install-ROS). Since Ubuntu and Buster are both debian based - this is ok.
