@@ -48,9 +48,9 @@ The ROS node launched on the Pi typically gets launched through root SSH during 
 1. Open root shell with `sudo su`.
 2. Open bashrc with `nano ~/.bashrc`.
 3. Add these lines to the bottom.
-`source /opt/ros/noetic/setup.bash`
-`source /home/pi/catkin_ws/devel/setup.bash`
-`source /home/pi/catkin_ws/src/mrover/scripts/networking_setup_pi`
+`source /opt/ros/noetic/setup.bash`\
+`source /home/pi/catkin_ws/devel/setup.bash`\
+`source /home/pi/catkin_ws/src/mrover/scripts/networking_setup_pi`\
 4. Press Ctrl + X and then press enter to save
 
 ## Building
