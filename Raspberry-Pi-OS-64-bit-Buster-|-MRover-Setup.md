@@ -40,6 +40,8 @@ Install Moteus Tview with:\
 `sudo pip3 install asyncqt importlib_metadata pyelftools`\
 `sudo pip3 install --no-deps moteus moteus_gui`
 
+Run tview with `python3 -m moteus_gui.tview --devices=1`
+
 # Ros-noetic and catkin
 Follow the tutorial for installing ros-noetic and setting up the mrover-ros repo on Ubuntu 20.04 located [here](https://github.com/umrover/mrover-ros/wiki/2.-Install-ROS). Since Ubuntu and Buster are both debian based - this is ok.
 NOTE: You can skip the NodeJS and Yarn steps.
