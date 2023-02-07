@@ -1,6 +1,6 @@
 ### Overview
 
-Although not officially supported, running a virtual machine with UTM or VMWare Fusion works decently well.
+Although not officially supported, running a virtual machine with VMWare Fusion or UTM works decently well.
 
 Download Ubuntu server ISO here:
 
@@ -8,7 +8,14 @@ Download Ubuntu server ISO here:
 
 (Intel) https://releases.ubuntu.com/20.04/ubuntu-20.04.5-desktop-amd64.iso
 
-### UTM (preferred for M1)
+### VMWare (recommended)
+
+1) Request a license to the VMWare Education Portal following this guide: https://its.umich.edu/computing/computers-software/software-services/software-information/vmware
+2) Visit this link and request a license for VMWare Fusion (version 13 as of writing): https://itacademy.vmware.com/catalog?pagename=Software-Licenses-Repository
+3) Download VMWare Fusion and install it
+4) Install the downloaded OS from the .iso file, make sure you enable 3D acceleration
+
+### UTM (second open source option)
 
 1) Make sure you have [brew](https://brew.sh/) installed
 2) `brew install --cask utm`
@@ -18,9 +25,3 @@ Download Ubuntu server ISO here:
 6) Run `sudo apt update && sudo apt install tasksel && sudo tasksel install ubuntu-desktop` to install GNOME (the display manager)
 7) Run `sudo reboot` after that finishes
 8) If you boot to a blinking cursor, shut down the VM, go to settings, find the USB disk drive, and delete it. Then start the VM again. Let us know if you need help with this step.
-
-### VMWare (preferred for Intel)
-
-1) Request a license to VMWare Fusion following this guide: https://its.umich.edu/computing/computers-software/software-services/software-information/vmware
-2) M1: Download the preview here: https://customerconnect.vmware.com/downloads/get-download?downloadGroup=FUS-PUBTP-22H2, Intel: Download the regular version
-3) Install the downloaded OS from the iso file, make sure you enable 3D acceleration
