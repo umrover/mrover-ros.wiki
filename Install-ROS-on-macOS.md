@@ -10,7 +10,7 @@ Download Ubuntu server ISO here:
 
 ### VMWare (recommended)
 
-1) Request a license to the VMWare Education Portal following this guide: https://its.umich.edu/computing/computers-software/software-services/software-information/vmware
+1) Request an account for the VMWare IT Academy following this guide: https://its.umich.edu/computing/computers-software/software-services/software-information/vmware
 2) Visit this link and request a license for VMWare Fusion (version 13 as of writing): https://itacademy.vmware.com/catalog?pagename=Software-Licenses-Repository
 3) Download VMWare Fusion and install it
 4) Install the downloaded OS from the .iso file, make sure you enable 3D acceleration
