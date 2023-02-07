@@ -8,10 +8,10 @@ Download Ubuntu server ISO here:
 
 (Intel) https://releases.ubuntu.com/20.04/ubuntu-20.04.5-desktop-amd64.iso
 
-### VMWare Fusion (recommended)
+### VMWare Fusion Pro (recommended)
 
 1) Request an account for the VMWare IT Academy following this guide: https://its.umich.edu/computing/computers-software/software-services/software-information/vmware
-2) Visit this link and request a license for VMWare Fusion (version 13 as of writing): https://itacademy.vmware.com/catalog?pagename=Software-Licenses-Repository
+2) Visit this link and request a license for VMWare Fusion Pro (version 13.x as of writing): https://itacademy.vmware.com/catalog?pagename=Software-Licenses-Repository
 3) Download VMWare Fusion **Pro** from https://www.vmware.com/products/fusion/fusion-evaluation.html and install it
 4) Install the downloaded OS from the .iso file, make sure you enable 3D acceleration
 
