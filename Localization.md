@@ -1,7 +1,8 @@
-## What is Localization?
-In simple terms, localization is just figuring out where the robot is. In the case of our rover, we need to know what point it is located at in 3D space, as well as what angle it is rotated to in each axis. This information is also known as a pose (see [this](https://github.com/umrover/mrover-ros/wiki/Intro-to-3D-Poses,-Transforms,-and-Rotations) page). We need to have this data at all times, and it needs to be updated frequently enough to keep up with the rover's motion. To get this information, we employ a variety of sensors:
+# What is Localization?
+In simple terms, localization is just figuring out where the robot is. In the case of our rover, we need to know what point it is located at in 3D space, as well as what angle it is rotated to in each axis. This information is also known as a pose (see [this](https://github.com/umrover/mrover-ros/wiki/Intro-to-3D-Poses,-Transforms,-and-Rotations) page). We need to have this data at all times, and it needs to be updated frequently enough to keep up with the rover's motion. We typically estimate this data by measuring it with a variety of sensors and then processing that sensor data with a variety of fusion and filtering algorithms to make it more accurate.
 
-### GPS
+# Sensors
+## GPS
 GPS (Global Positioning System) is a system that uses signals from an array of satellites orbiting earth to figure out where you are on the planet (read more about how this works [here](https://en.wikipedia.org/wiki/Global_Positioning_System)). We use a GPS unit mounted to the rover, which outputs our position on the earth in degrees latitude and degrees longitude.
 
 <p align="center">
@@ -10,18 +11,7 @@ GPS (Global Positioning System) is a system that uses signals from an array of s
 
 TODO: copy/adapt [David's RTK wiki page](https://github.com/umrover/mrover-workspace/wiki/Introduction-to-RTK) (and any other useful pages) from the old mrover workspace into here
 
-### IMU
-An IMU (Inertial Measurement Unit) is a device that contains several sensors that are used in combination to measure orientation and movement. A 9DoF (Degree of Freedom) IMU like the one we use consists of:
-- A 3 axis gyroscope, which can measure angular velocity in each axis
-- A 3 axis accelerometer, which can measure linear acceleration in each axis
-- A 3 axis magnetometer, which essentially acts as a compass and can measure the direction of magnetic north in each axis
-All of this data is then combined using sensor fusion algorithms (more on this later) in order to produce a bearing measurement, AKA the angle of rotation around the Z axis.
-
-__TODO__: add section about cameras and visual odometry
-
-__TODO__: section about GPS linearization and how accurate it is
-
-## GPS Driver
+### GPS Driver
 
 <img align="right" src="https://user-images.githubusercontent.com/32557768/192074714-abb42cc7-c791-4b06-892a-503c4229689d.png" width="400" />
 
@@ -29,8 +19,15 @@ We use an [ArduSimple RTK2B Budget](https://www.ardusimple.com/product/simplertk
 
 Fortunately, there is already a ROS package that handles this for us, called [nmea_navsat_driver](http://wiki.ros.org/nmea_navsat_driver). This package can be configured to read from a certain USB port at a certain baud rate, and to accept messages that produce either estimated position covariance or estimated velocity. These parameters are configured in `config/esw.yaml`. The driver will then publish [NavSatFix](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/NavSatFix.html) messages to the `\fix` topic, which contains the information we want.
 
-## IMU Driver
 
+## IMU
+An IMU (Inertial Measurement Unit) is a device that contains several sensors that are used in combination to measure orientation and movement. A 9DoF (Degree of Freedom) IMU like the one we use consists of:
+- A 3 axis gyroscope, which can measure angular velocity in each axis
+- A 3 axis accelerometer, which can measure linear acceleration in each axis
+- A 3 axis magnetometer, which essentially acts as a compass and can measure the direction of magnetic north in each axis
+All of this data is then combined using sensor fusion algorithms (more on this later) in order to produce a bearing measurement, AKA the angle of rotation around the Z axis.
+
+### IMU Driver
 
 We use an [Adafruit BNO055](https://learn.adafruit.com/adafruit-bno055-absolute-orientation-sensor) IMU. It is centered around the [Bosch BNO055 chip](https://cdn-shop.adafruit.com/datasheets/BST_BNO055_DS000_12.pdf), which is what contains all of the sensors. This IMU has onboard sensor fusion capabilities, as it can (allegedly) produce a globally accurate 3D orientation measurement using its own onboard black box sensor fusion algorithms. It can provide a wide range of data over I2C and UART. 
 
@@ -39,7 +36,6 @@ We use an [Adafruit BNO055](https://learn.adafruit.com/adafruit-bno055-absolute-
 
 In order to access the data it measures, both the raw sensor readings and the filtered orientation estimate, we obviously need to read them from the sensor into our computer. Since the only good library for this sensor only supports I2C, and ordinary computers can't read I2C, we need an intermediary processor to read it for us and convert the data to serial data that the computer can actually read. For this we are using an [Arduino Nano Every](https://docs.arduino.cc/hardware/nano-every) microcontroller. We have an [Arduino sketch](https://github.com/umrover/embedded-testbench/blob/2023/imu/imu/bno055_serial/bno055_serial.ino) kept in the [embedded-testbench repository](https://github.com/umrover/embedded-testbench) which uses the [Adafruit BNO055 Unified Sensor Library](https://github.com/adafruit/Adafruit_BNO055) to read the IMU data over I2C and then publish it over a serial connection. The arduino is then plugged into our main Jetson computer over USB so the data is accessible on a serial port.
 
-
 To get this data from serial to the ROS network, we have an IMU driver node. this node reads the IMU data over serial and then publishes it to several standard ROS messages, which other nodes can then subscribe to. The IMU driver node is configured in `config/esw.yaml`. The specific data published includes:
 - IMU: [`Imu`](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/Imu.html) messages on the `/imu/data` topic
 - Magnetometer: [`MagneticField`](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/MagneticField.html) messages on the `/imu/magnetometer` topic
@@ -47,6 +43,11 @@ To get this data from serial to the ROS network, we have an IMU driver node. thi
 - IMU Calibration: custom `CalibrationStatus` messages on the `/imu/calibration` topic
 
 For information on the design process and decisions behind the IMU driver, read [this discussion](https://github.com/umrover/mrover-ros/discussions/167).
+
+
+__TODO__: add section about cameras and visual odometry
+
+
 
 ## GPS Linearization
 The geodetic coordinates (latitude, longitude, altitude) that the GPS gives us are very hard to work with, since they can be very inconvenient and unintuitive over small distances. To solve this problem, we can linearize them into cartesian coordinates (x, y, z) using an ENU local tangent plane approximation.
@@ -61,6 +62,11 @@ This approximation essentially assumes the earth is flat in the area where the r
 The linearization is computed by first converting the geodetic coordinates from the GPS to ECEF (earth centered, earth fixed) coordinates using the [WGS 84](https://en.wikipedia.org/wiki/World_Geodetic_System) ellipsoid model of the earth. These ECEF coordinates are cartesian coordinates, but their origin (0,0,0) is at the center of the earth. These coordinates are then transformed to be centered at the tangent plane around the rover. The equations for this transform can be found [here](https://en.wikipedia.org/wiki/Geographic_coordinate_conversion#From_ECEF_to_ENU). 
 
 The local tangent plane is centered at a reference geodetic coordinate, which is a (latitude, longitude, altitude) coordinate that we choose which is close enough to the area of operation that the linearization approximation is accurate. This means __the reference coordinate needs to be changed__ when the rover is being operated in very different geographical location, such as when we move from Michigan to Utah for our competition.
+
+### Accuracy
+It's difficult to measure the accuracy of the tangent plane linearization, since we don't have any pairs of ground truth geodetic coordinates that are a known distance apart (maybe you could find some of these online). What we've done to measure accuracy is use [this calculator](https://www.gpsvisualizer.com/calculators) to calculate distance between geodetic coordinates (that were around 30 km apart) and compare that calculated distance to the distance calculated through linearization. The calculator uses [Vincenty's Formulae](https://en.wikipedia.org/wiki/Vincenty%27s_formulae) to calculate distance, which is accurate within a millimeter. Unfortunately the calculator is only precise to 1 meter, so the only hard accuracy bound we can give is __within 1 meter across 30km__. If we want a tighter bound, we could find a higher precision calculator that uses the same formula and compare to that.
+
+Having a tight accuracy bound probably isn't all that important, because small inaccuracies probably won't be reflected in our system's actual performance. This is because our target geodetic waypoints are linearized using the same algorithm, so effectively both our measured position and our target position are being mapped through the same function. The properties of this linearization function mean that even if it maps our current GPS geodetic coordinate to an incorrect cartesian coordinate, it will map our target coordinate to an incorrect cartesian coordinate in the same way. This means our distance to the target will still approach zero as we get closer to the target, and the distance between position and target will have all of the properties required for our navigation to work, even if the actual distances are inaccurate.
 
 ## Guide to Localization Frames
 When determining and defining where the robot is, we have to deal with an inherent tradeoff in data quality. Usually data sources can be either locally accurate or globally accurate, but it is much more difficult to get a single source of data that is both globally and locally accurate.
