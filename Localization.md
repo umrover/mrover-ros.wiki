@@ -48,6 +48,16 @@ To get this data from serial to the ROS network, we have an IMU driver node. thi
 
 For information on the design process and decisions behind the IMU driver, read [this discussion](https://github.com/umrover/mrover-ros/discussions/167).
 
+## GPS Linearization
+The geodetic coordinates (latitude, longitude, altitude) that the GPS gives us are very hard to work with, since they can be very inconvenient and unintuitive over small distances. To solve this problem, we can linearize them into cartesian coordinates (x, y, z) using an ENU local tangent plane approximation.
+![image](https://user-images.githubusercontent.com/32557768/217397706-244cc557-8a07-45a0-9fc1-de33fd9e5c87.png)
+
+This approximation essentially assumes the earth is flat in the area where the rover is driving. In our case this is actually a pretty good approximation, since the rover only ever drives a few kilometers during the auton mission, and this distance is very small relative to the size of the earth.
+
+The linearization is computed by first converting the geodetic coordinates from the GPS to ECEF (earth centered, earth fixed) coordinates using the [WGS 84](https://en.wikipedia.org/wiki/World_Geodetic_System) ellipsoid model of the earth. These ECEF coordinates are cartesian coordinates, but their origin (0,0,0) is at the center of the earth. These coordinates are then transformed to be centered at the tangent plane around the rover. The equations for this transform can be found [here](https://en.wikipedia.org/wiki/Geographic_coordinate_conversion#From_ECEF_to_ENU). 
+
+The local tangent plane is centered at a reference geodetic coordinate, which is a (latitude, longitude, altitude) coordinate that we choose which is close enough to the area of operation that the linearization approximation is accurate. This means __the reference coordinate needs to be changed__ when the rover is being operated in very different geographical location, such as when we move from Michigan to Utah for our competition.
+
 ## Guide to Localization Frames
 When determining and defining where the robot is, we have to deal with an inherent tradeoff in data quality. Usually data sources can be either locally accurate or globally accurate, but it is much more difficult to get a single source of data that is both globally and locally accurate.
 
