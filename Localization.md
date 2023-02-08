@@ -50,7 +50,11 @@ For information on the design process and decisions behind the IMU driver, read 
 
 ## GPS Linearization
 The geodetic coordinates (latitude, longitude, altitude) that the GPS gives us are very hard to work with, since they can be very inconvenient and unintuitive over small distances. To solve this problem, we can linearize them into cartesian coordinates (x, y, z) using an ENU local tangent plane approximation.
-![image](https://user-images.githubusercontent.com/32557768/217397706-244cc557-8a07-45a0-9fc1-de33fd9e5c87.png)
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/32557768/217405374-16591569-3816-49f1-be41-2e0c1d056bdb.png" width="450" />
+</p>
+
 
 This approximation essentially assumes the earth is flat in the area where the rover is driving. In our case this is actually a pretty good approximation, since the rover only ever drives a few kilometers during the auton mission, and this distance is very small relative to the size of the earth.
 
