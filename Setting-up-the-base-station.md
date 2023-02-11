@@ -12,7 +12,7 @@ Then run the following.
 
 ```
 roscd mrover
-cp system_services/rover-base-station-gstreamer* /etc/systemd/system
+sudo cp system_services/rover-base-station-gstreamer* /etc/systemd/system
 sudo systemctl daemon-reload
 sudo systemctl enable rover-base-station-gstreamer-0.service
 sudo systemctl enable rover-base-station-gstreamer-1.service
