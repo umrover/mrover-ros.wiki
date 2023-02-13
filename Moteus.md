@@ -19,6 +19,8 @@ The current limit should be changed in the config file to 4.8 A (max rated curre
 
 The PID values are P=0.5, I=0.0, D=0.05.
 
+The max torque is 0.3 Nm
+
 We use this motor for all 6 motors: https://www.maxongroup.com/maxon/view/product/614949
 
 ## FOR ARM JOINT D AND E
@@ -31,6 +33,8 @@ Where 7 can be swapped between 7 and 8.
 The current limit should be changed in the config file to 2.5 (rated current of nanotec motors is 3.26 A).
 
 The PID values are P=0.5, I=0.0, D=0.05.
+
+The max torque is 0.13 Nm.
 
 We use this motor for all 6 motors: https://us.nanotec.com/products/1787-df45l024048-a2
 
