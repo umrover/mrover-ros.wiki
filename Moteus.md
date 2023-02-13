@@ -11,7 +11,7 @@ The Moteus controllers are used to control the brushless motors on the rover.
 ## FOR DRIVE and ARM JOINT C:
 To calibrate
 ```bash
-moteus_tool -t 1 --calibrate --cal-hall --cal-motor-poles 14 --cal-ll-resistance-voltage 0.8 --cal-bw-hz 220 --encoder-bw-hz 220
+moteus_tool -t 1 --calibrate --cal-hall --cal-motor-poles 14 --cal-ll-resistance-voltage 0.8 --cal-bw-hz 160 --encoder-bw-hz 30
 ```
 Where 1 can be swapped between 0,1,2,3,4,5 for the drive system and 6 for joint c. 
 
@@ -24,7 +24,7 @@ We use this motor for all 6 motors: https://www.maxongroup.com/maxon/view/produc
 ## FOR ARM JOINT D AND E
 
 ```bash
-moteus_tool -t 7 --calibrate --cal-hall --cal-motor-poles 16 --cal-bw-hz 220 --encoder-bw-hz 220
+moteus_tool -t 7 --calibrate --cal-hall --cal-motor-poles 16 --cal-bw-hz 160 --encoder-bw-hz 30
 ```
 Where 7 can be swapped between 7 and 8. 
 
