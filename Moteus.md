@@ -15,7 +15,7 @@ moteus_tool -t 1 --calibrate --cal-hall --cal-motor-poles 14 --cal-ll-resistance
 ```
 Where 1 can be swapped between 0,1,2,3,4,5 for the drive system and 6 for joint c. 
 
-The current limit should be changed in the config file to 4 A (max rated current is 9.28 of the motor).
+The current limit should be changed in the config file to 4.8 A (max rated current is 9.28 of the motor).
 
 The PID values are P=0.5, I=0.0, D=0.05.
 
@@ -28,7 +28,7 @@ moteus_tool -t 7 --calibrate --cal-hall --cal-motor-poles 16 --cal-bw-hz 160 --e
 ```
 Where 7 can be swapped between 7 and 8. 
 
-The current limit should be changed in the config file to 3 (rated current of nanotec motors is 3.26 A).
+The current limit should be changed in the config file to 2.5 (rated current of nanotec motors is 3.26 A).
 
 The PID values are P=0.5, I=0.0, D=0.05.
 
