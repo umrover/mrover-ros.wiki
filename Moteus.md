@@ -44,6 +44,8 @@ We use this motor for all 6 motors: https://us.nanotec.com/products/1787-df45l02
 
 To configure the moteus, you would first like to change some of the settings through the GUI called tview. Settings you'd like to change include the current limit, PID values, CAN ID, and others.
 
+To save a particular configuration, use `sudo moteus_tool -t X --dump-config > filename.cfg`. Run this through the the moteusConfigCalib.py script found in /scripts/moteusConfigCalib.py. It will spit out "filename_write.cfg". You can these use `sudo moteus_tool -t X --write-config filename_write.cfg` to write the config to moteus X.
+
 To open tview, run ```python3 -m moteus_gui.tview```. If you would like to run various targets, run something like ```python3 -m moteus_gui.tview --target 1,2```. If you are unable to detect a CAN-FD transport (if you have the fdcanusb connected), you should run the command ```sudo chmod a+rw /dev/ttyACM0```.
 
 Changing the I limit does not do anything if the ilimit is 0 (which is fine for basic velocity control applications).
