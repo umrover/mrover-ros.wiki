@@ -17,14 +17,14 @@ nmcli con
 To also forward internet from the base station enter the following on it:
 
 ```bash
-iptables -t nat -A POSTROUTING -o <iface with internet> -j MASQUERADE
+iptables -t nat -A POSTROUTING -o <interface with internet, usually this starts with 'w'> -j MASQUERADE
 sysctl -w net.ipv4.ip_forward=1
 ```
 
 And on the device that is connected to base station:
 
 ```bash
-nmcli con mod <con name> ipv4.gateway <ip of base station, usually 10.0.0.7>
+nmcli con mod <con name> ipv4.gateway <ip of base station, usually '10.0.0.7'>
 ```
 
 ### Raspberry Pi Issues
