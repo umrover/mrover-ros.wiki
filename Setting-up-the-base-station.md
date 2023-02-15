@@ -29,7 +29,10 @@ sudo systemctl start rover-base-station-gstreamer-0.service
 sudo systemctl start rover-base-station-gstreamer-1.service
 sudo systemctl start rover-base-station-gstreamer-2.service
 sudo systemctl start rover-base-station-gstreamer-3.service
-
+sudo systemctl restart rover-base-station-gstreamer-0.service
+sudo systemctl restart rover-base-station-gstreamer-1.service
+sudo systemctl restart rover-base-station-gstreamer-2.service
+sudo systemctl restart rover-base-station-gstreamer-3.service
 ```
 
 # Network 
