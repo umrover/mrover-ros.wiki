@@ -6,7 +6,7 @@ See [this](https://github.com/umrover/mrover-ros/wiki/GUI-Setup-and-Troubleshoot
 
 The systemd services need to be setup properly so that camera feed will pop up on the laptops.
 
-One should first run echo $DISPLAY and see if it is 0 or 1. Modify the system_services/rover-base-station-gstreamer.service file to be consistent with the number.
+One should first run echo $DISPLAY and see if it is 0 or 1. Modify the system_services/rover-base-station-gstreamer-0.service (and other number) files to be consistent with the number.
 
 Then run the following.
 
