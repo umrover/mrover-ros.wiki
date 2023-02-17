@@ -34,3 +34,11 @@ Update Loop:
 - **Point Cloud**: A collection of 3D points that roughly describe a scene
 - **Odometry**: The "pose" of an object, in other words description of where it is in the world (usually position and rotation)
 - **Pixel Space (or Camera Space)**: x and y coordinates of where a pixel is in an image
+
+## Stereo Odometry
+
+We currently use rtabmap for stereo visual odometry. It subscribes to the left and right images along with their respective camera infos. This mean it does depth estimation itself instead of the ZED.
+
+Links:
+- https://github.com/introlab/rtabmap
+- http://wiki.ros.org/rtabmap_ros
