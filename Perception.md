@@ -17,13 +17,19 @@ We then publish the tags to the [tf](http://wiki.ros.org/tf) tree.
 ### Details
 
 Update Loop:
-1) Detect the vertices in pixel space of ArUco fiducials currently on screen.
-2) Remove any fiducials that we no longer see from the "immediate" buffer. The immediate buffer is what is currently visible to the rover on the camera feed.
-3) Add any new fiducials detected or update existing ones. We calculate the center here by finding the average of the four vertices.
-4) Iterate each immediate fiducials and check if we have fused data from the point cloud readings. This will be the fiducials position in space relative to the rover. If we do, add to the ROS transform tree. Importantly it is now under the rover frame, we can then use ROS to calculate what it is in the global (AKA `odom`) frame. Add this global positioning to a filter that smooths out values the more readings we get. 
-5) Convert any immediate fiducials to a temporary intermediate buffer - these will not continue to the following steps until they have been seen for a specified length of time, but do collect XYZ filter values for accurate positioning once pushed.
-6) Iterate over the intermediate fiducials, and if they have been seen long enough, publish the most recent smoothed position from the filter to the transform tree under new transforms that are relative to the global frame instead of the rover frame.
-6) If debugging, draw on the detected ArUco fiducials and publish them to an image stream.
+1) Detect the IDs and vertices in pixel space of ArUco tags from the current camera frame.
+2) Add any new tags to the "immediate" map or update existing ones. We calculate the center here by finding the average of the four vertices. If we also have a point cloud reading for this tag publish it to the TF tree as an immediate tag relative to the rover. These readings are filled in by another callback.
+3) Decrement the hit counter of any tags that were not seen this frame. If it reaches zero remove them entirely from the immediate map.
+4) Publish all tags to the TF tree that have been seen enough times. Importantly this time they will be relative to the map frame not the rover.
+5) Draw the detected markers onto an image and then publish it
+
+## Stereo Odometry
+
+We currently use rtabmap for stereo visual odometry. It subscribes to the left and right images along with their respective camera infos. This mean it does depth estimation itself instead of the ZED.
+
+Links:
+- https://github.com/introlab/rtabmap
+- http://wiki.ros.org/rtabmap_ros
 
 ## Glossary
 
@@ -34,11 +40,3 @@ Update Loop:
 - **Point Cloud**: A collection of 3D points that roughly describe a scene
 - **Odometry**: The "pose" of an object, in other words description of where it is in the world (usually position and rotation)
 - **Pixel Space (or Camera Space)**: x and y coordinates of where a pixel is in an image
-
-## Stereo Odometry
-
-We currently use rtabmap for stereo visual odometry. It subscribes to the left and right images along with their respective camera infos. This mean it does depth estimation itself instead of the ZED.
-
-Links:
-- https://github.com/introlab/rtabmap
-- http://wiki.ros.org/rtabmap_ros
