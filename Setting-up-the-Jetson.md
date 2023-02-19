@@ -95,3 +95,12 @@ Install the latest version of Jetpack. As of writing this it was 5.0.2
 
 The default OpenCV that ships with the Jetson does not have the libopencv-contrib-dev package installable for some reason. So I cloned https://salsa.debian.org/science-team/opencv and ran `debuild -uc -us -b` in the root directory to generate `.deb` pacakges. I then transfered them to the Jetson and installed them.
 
+## Enabling USART (/dev/ttyTHS0) and adding to dialout group
+
+Permissions must be given to /dev/ttyTHS0 to use that port for the science node since that uses USART.
+
+The USART on the Jetson Xavier NX is mapped to /dev/ttyTHS0 usually. Another service (nvgetty) may automatically be using that port, so disable it by running `sudo systemctl disable nvgetty.service`.
+
+To enable a particular device (e.g. /dev/ttyTHS0), first run `ls -l /dev/ttyTHS0`. If it says something like "root tty", then that means that it is currently in the tty group and you need to add it to the dialout group. Do this by running `sudo usermod -a -G tty $USER`.
+
+For both of the above affects to take place, you must reboot the Jetson.
