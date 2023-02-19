@@ -22,14 +22,6 @@ It is recommended to add 10.0.0.7/8 before adding 10.1.0.7/8.
 
 For example, one might run `sudo ip address add 10.0.0.7/8 dev enp44s0`.
 
-## ODrives
-
-Someday, we won't be using ODrives. But until that day comes, you'll just need to toughen it out.
-
-A lot of information can be found on the Getting Started page [here](https://docs.odriverobotics.com/v/latest/getting-started.html).
-
-For the most part, what you'll want to do is just install odrivetool by running the following:
-
 ```
 sudo apt install python3 python3-pip
 pip3 install --upgrade odrive
