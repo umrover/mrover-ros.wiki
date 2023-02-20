@@ -12,7 +12,8 @@ If you run into errors with Yarn or Node:
 sudo apt remove yarn
 sudo apt remove yarnpkg
 sudo apt remove nodejs
-cd mrover/src/teleop/gui <-- Navigate to GUI directory
+roscd mrover
+cd src/teleop/gui
 ./gui_install.sh
 ```
 
