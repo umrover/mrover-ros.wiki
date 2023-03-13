@@ -25,7 +25,8 @@ An IMU (Inertial Measurement Unit) is a device that contains several sensors tha
 - A 3 axis gyroscope, which can measure angular velocity in each axis
 - A 3 axis accelerometer, which can measure linear acceleration in each axis
 - A 3 axis magnetometer, which essentially acts as a compass and can measure the direction of magnetic north in each axis
-All of this data is then combined using sensor fusion algorithms (more on this later) in order to produce a bearing measurement, AKA the angle of rotation around the Z axis.
+
+All of this data is then combined using sensor fusion algorithms (more on this later) in order to produce a 3D orientation estimate.
 
 ### IMU Driver
 
@@ -78,8 +79,6 @@ First, a few important notes and definitions:
 ### local vs global accuracy
 In the context of localization, we often talk about local and global accuracy, so we need to be very clear about what these things mean. Locally accurate data must change in a smooth way, i.e. no discrete/discontinuous jumps. However, it may drift over time without bounds, meaning it can gradually accumulate large errors. On the other hand, globally accurate data must not drift significantly over time, but may have discrete/discontinuous jumps at any time. These definitions are of course a little bit vague, since they somewhat depend on the idea of a short vs long period of time, but this isn't usually a problem since we don't deal with a lot of significant edge cases.
 
-
-
 ### abstraction of sensor data sources into transforms
 For the purposes of this explanation, we will abstract away any sensor processing/fusion algorithms and just imagine all localization data sources as providing a transform telling us where the robot is located. A global sensor transform will be relative to a fixed frame, in this case the `map` frame. A local sensor transform on the other hand may be relative to any arbitrary starting point, so long as the transform obeys the rules of local accuracy.
 
@@ -121,7 +120,18 @@ Suppose we want to write a function that rotates the robot 90 degrees in place. 
 
 Now suppose we want to write a function to drive to a specific waypoint on our map, a mile away. Since this routine will take a while and is based on absolute measurements (relative to the map frame), we need to use a globally accurate data source to avoid drift and so we can measure relative to the map frame. To do this, we will get the `map_to_odom` transform from the TF tree, look at its position, and then use a drive controller to drive the robot in the direction of the waypoint until the position we read from `map_to_odom` is close enough to our target waypoint.
 
+## Global EKF
+To get a globally accurate estimate of the rover's pose, we use an Extended Kalman Filter (EKF) that fuses GPS and IMU data. The EKF outputs a more accurate, less noisy pose estimate which is then published to the TF tree effectively as the `map->base_link` transform.
 
+TODO:
+### Sensor Covariance
 
+### What is an EKF?
 
+### Prediction Step
 
+### Correction Step
+
+### Sensor Inputs
+
+### Output Publishing Configuration
