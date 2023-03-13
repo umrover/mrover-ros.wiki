@@ -44,9 +44,31 @@ We use this motor for all 6 motors: https://us.nanotec.com/products/1787-df45l02
 
 To configure the moteus, you would first like to change some of the settings through the GUI called tview. Settings you'd like to change include the current limit, PID values, CAN ID, and others.
 
-To save a particular configuration, use `sudo moteus_tool -t X --dump-config > filename.cfg`. Run this through the the moteusConfigCalib.py script found in /scripts/moteusConfigCalib.py. It will spit out "filename_write.cfg". You can these use `sudo moteus_tool -t X --write-config filename_write.cfg` to write the config to moteus X.
+To save a particular configuration, use `sudo moteus_tool -t X --dump-config > filename.cfg`. Run this through the the moteusConfigCalib.py script found in /scripts/moteusConfigCalib.py. It will spit out "filename_write.cfg". You can use `sudo moteus_tool -t X --write-config filename_write.cfg` to write the config to moteus X.
 
 To open tview, run ```python3 -m moteus_gui.tview```. If you would like to run various targets, run something like ```python3 -m moteus_gui.tview --target 1,2```. If you are unable to detect a CAN-FD transport (if you have the fdcanusb connected), you should run the command ```sudo chmod a+rw /dev/ttyACM0```.
+  
+In case you want to configure the Moteus Manually you can follow these steps: 
+* In order to set the CAN ID open config > id > change value to desired ID
+![2023-02-24-004111_1920x1080_scrot](https://user-images.githubusercontent.com/45600974/224767434-1aabc0b0-ecf4-44b8-9a19-664bfe6c779b.png)
+* Re-open tview and run `conf write`
+* Open aux 2 or the port (your hall lines are on) int the config page of tview
+* Disable spi
+* Set hall enable to true
+* Set pins 2 and 3 to work on hall mode (these are the debug pins on the Moteus), also enable pull ups
+* Find out if the 3rd pin is connected to pin 1 or pin 0 [here](https://github.com/mjbots/moteus/blob/main/docs/reference.md#aux2--abs), set that to work on hall mode also enable pull ups.
+![2023-02-24-004159_1920x1080_scrot](https://user-images.githubusercontent.com/45600974/224767679-a2110b0a-faf7-4f45-a012-8614be7283e7.png)
+* Go to motor position > sources > 0 > aux number and set it to 2, also set it to hall mode
+![2023-02-24-004235_1920x1080_scrot](https://user-images.githubusercontent.com/45600974/224767776-bcc2e86a-0ea6-4e47-b42b-956edfb1e0da.png)
+* Go to config => servo => pid_position; set the PID values 
+  kp = 0.5; ki = 0; kd = 0.05 for the Maxon motors.
+* Set max current to 4 A
+* Set max_position_slip to 10
+![2023-02-24-004304_1920x1080_scrot](https://user-images.githubusercontent.com/45600974/224767880-270bd5f1-536a-4951-9a50-a2b72657797a.png)
+* config > servopos  > position_min = nan
+* config > servopos  > position_max = nan
+![2023-02-24-004323_1920x1080_scrot](https://user-images.githubusercontent.com/45600974/224767917-8f0d06cb-3df7-4bc7-8048-20cae6f73e3e.png)
+* Run `conf write` to save the configuration to memory
 
 Changing the I limit does not do anything if the ilimit is 0 (which is fine for basic velocity control applications).
 
