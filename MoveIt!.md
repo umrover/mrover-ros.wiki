@@ -16,7 +16,7 @@ URDFs of robotic arms are the main input to the MoveIt package.
 
 The [MoveIt Setup Assistant](https://ros-planning.github.io/moveit_tutorials/doc/setup_assistant/setup_assistant_tutorial.html) is a GUI tool provided by MoveIt to set up a MoveIt project. There are a few important parts of the setup.
 
-<!-- TODO: Add Image -->
+![image](https://user-images.githubusercontent.com/71604997/226372008-af28b275-9c78-49ab-a54c-bded0a3c4de4.png)
 
 ## The FollowJointTrajectory Action Server
 
@@ -41,5 +41,86 @@ Gazebo uses a positon control interface very much like the actual rover arm. Thi
 <!-- TODO: Images -->
 
 ## Important Configuration Changes
+There are a few important changes that must be made to the pre-generated MoveIt packages to work in our ecosystem.
+
+- config/ros_controllers.yaml: This configuration create a JointGroupPositionController interface for interacting with the simulated arm in Gazebp
+```yaml
+# This is the controller that actually sends positions to the joint group in gazebo
+gazebo_arm_controller:
+  type: position_controllers/JointGroupPositionController
+  joints:
+    - joint_a
+    - joint_b
+    - joint_c
+    - joint_d
+    - joint_e
+  # These PID Tunes suck, good enough for testing in sim though
+  gains:
+    joint_a:
+      p: 100
+      d: 1
+      i: 1
+      i_clamp: 1
+    joint_b:
+      p: 100
+      d: 1
+      i: 1
+      i_clamp: 1
+    joint_c:
+      p: 100
+      d: 1
+      i: 1
+      i_clamp: 1
+    joint_d:
+      p: 100
+      d: 1
+      i: 1
+      i_clamp: 1
+    joint_e:
+      p: 100
+      d: 1
+      i: 1
+      i_clamp: 1
+``` 
+
+-config/simple_moveit_controllers.yaml: point MoveIt to our FOllowJointTrajectory action server
+```yaml
+# Specification for simple action server controller
+controller_list:
+  - name: arm_controller
+    action_ns: follow_joint_trajectory
+    type: FollowJointTrajectory
+    default: True
+    joints:
+      - joint_a
+      - joint_b
+      - joint_c
+      - joint_d
+      - joint_e
+```
+
+config/gazebo_controllers.yaml: This file sets up feedback from Gazebo to a topic called /joint_states
+```yaml
+# This controller publishes joint_states topic from gazebo
+joint_state_controller:
+  type: joint_state_controller/JointStateController
+  publish_rate: 50
+
+```
+
+
+- launch/demo_gazebo.launch: moveit_controller_manager must be set to simple
+```xml
+<!-- Changed value to simple instead of ros_control in order to use FollowJointTrajectory Action -->
+    <arg name="moveit_controller_manager" value="simple" />
+```
+
+- launch/ros_controllers.launch: the controler_spawner node needs an arg that is the saem name as your position controller you set up in ros_controllers.yaml
+```xml
+  <!-- Load the controllers -->
+  <node name="controller_spawner" pkg="controller_manager" type="spawner" respawn="false"
+    output="screen" args="gazebo_arm_controller "/>
+```
+
 
 <!-- TODO: Make this section -->
