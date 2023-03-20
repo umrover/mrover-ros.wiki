@@ -17,7 +17,7 @@ URDFs of robotic arms are the main input to the MoveIt package.
 
 ## MoveIt Setup Assistant
 
-The [MoveIt Setup Assistant](https://ros-planning.github.io/moveit_tutorials/doc/setup_assistant/setup_assistant_tutorial.html) is a GUI tool provided by MoveIt to set up a MoveIt project. There are a few important parts of the setup.
+The [MoveIt Setup Assistant](https://ros-planning.github.io/moveit_tutorials/doc/setup_assistant/setup_assistant_tutorial.html) is a GUI tool provided by MoveIt to set up a MoveIt project. This is the main bit of setup that needs to be done for MoveIt once the URDF has been created.
 
 ![image](https://user-images.githubusercontent.com/71604997/226372008-af28b275-9c78-49ab-a54c-bded0a3c4de4.png)
 
@@ -27,13 +27,20 @@ The FollowJointTrajectory Action Server is the interface between MoveIt and the 
 
 Actions are great for sending commands that take a long time to execute, which is why this interface is great for delivering the motion plan to the arm. The code for the action server can be found in src/teleop/jetson/arm_trajectory_server.py
 
-<!-- TODO: Add an Image here -->
 
 ## RVIZ Control
 
 MoveIt offers an interface for controller for motion planning and arm placement through Rviz. The tool allows us to drag and drop the end effector of the arm wherever we want, use motion planning to move the arm to preset positions, and save/load positions on the fly while operating the rover.
 
-<!-- TODO: Add stuff here for how to operate the motion planning plugin with pictures -->
+For software purposes, what you need to know here is that when you "execute" a motion plan via Rviz, this will send a goal to the FollowJointTrajectory action server and begin sending the positions on the motion plan to Gazebo/ESW. 
+
+![image](https://user-images.githubusercontent.com/71604997/226401288-cd41efcb-1170-4c13-90ed-27f0a53ec763.png)
+
+It is also important to note that the preset poses that you set up in the MoveIt assistanta can be selected in this menu using the "Goal State" query dropdown.
+
+![image](https://user-images.githubusercontent.com/71604997/226401606-cf0ae833-bb13-42a3-85e2-39766965a6e4.png)
+
+For more detailed controls for the Rviz controls, check out the [MoveIt for Arm Operators page](Add link here)
 
 ## Gazebo Arm Simulator
 
@@ -43,8 +50,6 @@ MoveIt offers an interface for controller for motion planning and arm placement 
 The arm simulator is used for simulating the motion plans created by MoveIt on the real arm using the popular ROS physics simulation tool, Gazebo. You can launch it using the arm_gazebo_sim.launch file.
 
 Gazebo uses a positon control interface very much like the actual rover arm. This position control interface is defined in the gazebo_controllers.yaml file in the mrover_arm packages config folder.
-
-<!-- TODO: Images -->
 
 ## Important Configuration Changes
 There are a few important changes that must be made to the pre-generated MoveIt packages to work in our ecosystem.
