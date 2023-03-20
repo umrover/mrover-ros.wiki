@@ -4,6 +4,9 @@
 
 ## Unified Robot Description Format (URDF)
 
+![image](https://user-images.githubusercontent.com/71604997/226399390-a78149e4-c005-4296-b522-7933ee696eab.png)
+
+
 In ROS, the notion of a URDF is very important. These files define all of the properties of a certain robot and it is the format accepted by almost all major ROS packages. They are defined in XML format.
 
 Tutorials for building URDFs can be found here: <http://wiki.ros.org/urdf/Tutorials>
@@ -33,6 +36,9 @@ MoveIt offers an interface for controller for motion planning and arm placement 
 <!-- TODO: Add stuff here for how to operate the motion planning plugin with pictures -->
 
 ## Gazebo Arm Simulator
+
+![image](https://user-images.githubusercontent.com/71604997/226399467-47a7fdda-0dc3-4f16-8504-a99ea4edcef1.png)
+
 
 The arm simulator is used for simulating the motion plans created by MoveIt on the real arm using the popular ROS physics simulation tool, Gazebo. You can launch it using the arm_gazebo_sim.launch file.
 
