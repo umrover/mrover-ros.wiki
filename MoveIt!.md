@@ -43,7 +43,7 @@ Gazebo uses a positon control interface very much like the actual rover arm. Thi
 ## Important Configuration Changes
 There are a few important changes that must be made to the pre-generated MoveIt packages to work in our ecosystem.
 
-- config/ros_controllers.yaml: This configuration create a JointGroupPositionController interface for interacting with the simulated arm in Gazebp
+- config/ros_controllers.yaml: This configuration create a JointGroupPositionController interface for interacting with the simulated arm in Gazebo
 ```yaml
 # This is the controller that actually sends positions to the joint group in gazebo
 gazebo_arm_controller:
@@ -83,7 +83,7 @@ gazebo_arm_controller:
       i_clamp: 1
 ``` 
 
--config/simple_moveit_controllers.yaml: point MoveIt to our FOllowJointTrajectory action server
+-config/simple_moveit_controllers.yaml: point MoveIt to our FollowJointTrajectory action server
 ```yaml
 # Specification for simple action server controller
 controller_list:
@@ -121,6 +121,3 @@ joint_state_controller:
   <node name="controller_spawner" pkg="controller_manager" type="spawner" respawn="false"
     output="screen" args="gazebo_arm_controller "/>
 ```
-
-
-<!-- TODO: Make this section -->
