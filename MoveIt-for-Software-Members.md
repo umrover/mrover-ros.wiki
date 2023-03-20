@@ -40,7 +40,7 @@ It is also important to note that the preset poses that you set up in the MoveIt
 
 ![image](https://user-images.githubusercontent.com/71604997/226401606-cf0ae833-bb13-42a3-85e2-39766965a6e4.png)
 
-For more detailed controls for the Rviz controls, check out the [MoveIt for Arm Operators page](Add link here)
+For a more detailed description of the Rviz controls, check out the [MoveIt for Arm Operators page](https://github.com/umrover/mrover-ros/wiki/MoveIt-for-Arm-Operators)
 
 ## Gazebo Arm Simulator
 
