@@ -18,11 +18,11 @@
 
 4. Driver, FailureZones, and PathPlanner 
 
-   4.1 [Driver] (#Driver)
+   4.1 [Driver](#Driver)
 
-   4.2 [FailureZones] (#FailureZones)
+   4.2 [FailureZones](#FailureZones)
 
-   4.3 [Path Planner] (#pathplanner-failurezone-avoidance)
+   4.3 [Path Planner](#pathplanner-failurezone-avoidance)
 
 5. [Context, Rover, Environment, Course](#Context,-Rover,-Environment,-Course)
 
@@ -210,8 +210,11 @@ Input:
 ### FailureZones
 
 `FailureZone` objects can be added to the `Driver` as described above. A `FailureZone` is represented as a `Polygon` object (from the `shapely` library). `FailureZone` objects define the following methods:
+
 * `intersects(line: LineString)`: Returns true if and only if the given `LineString` object properly intersects (i.e. does not simply touch the boundary of) the underlying `Polygon` of the `FailureZone`
+
 * `get_vertices()`: Returns the four vertices of the axis-aligned bounding-box (AABB) that bounds this failure zone as a List of 4 `shapely` `Point` objects. These vertices are returned in clockwise order, starting from the lower-left vertex. 
+
 * `get_closest_vertex(point: Point)`: Returns the closest vertex to the given point as a `Point` object. 
 
 ### PathPlanner (FailureZone Avoidance)
