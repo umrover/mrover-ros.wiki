@@ -257,9 +257,9 @@ This function should not typically be called if the interface is used properly. 
 
 The PathPlanner builds and maintains a "visibility_graph" such that all corners of the axis-aligned bounding boxes that represent failure zones are vertices in this graph. Two vertices have an edge between them if and only if the straight-line path between the two points does not pass through any FailureZone objects. Each edge also has a weight corresponding to the Euclidean distance between the two points. Then, notice that traversing the edges of the graph necessarily avoids entering any failure zones (even as the rover might drive on the edge of some of them). Furthermore, the distance of the path between any two vertices precisely corresponds to the real-life distance between them. 
 
-Then, when calculating a path between a source vertex $$s$$ and a destination vertex $$t$$, the PathPlanner simply adds these vertices to the visibility graph (the criteria for edges is the same) and finds the shortest path between them using Dijkstra's algorithm for finding single-source shortest paths (using the `Dijkstar` library). This necessarily finds a path avoiding any failure zones. 
+Then, when calculating a path between a source vertex $s$ and a destination vertex $t$, the PathPlanner simply adds these vertices to the visibility graph (the criteria for edges is the same) and finds the shortest path between them using Dijkstra's algorithm for finding single-source shortest paths (using the `Dijkstar` library). This necessarily finds a path avoiding any failure zones. 
 
-Note that Dijkstra's runs in approximately $$O(n^2 \log{n})$$ time, where $n$ is the number of failure zones. As this is somewhat costly to do every time `get_drive_command` is called, the PathPlanner only recalculates the path when the ultimate target changes or a new FailureZone is added. 
+Note that Dijkstra's runs in approximately $O(n^2 \log{n})$ time, where $n$ is the number of failure zones. As this is somewhat costly to do every time `get_drive_command` is called, the PathPlanner only recalculates the path when the ultimate target changes or a new FailureZone is added. When a new path is calculated, the old source and target vertices are deleted from the graph. 
 
 ## Context, Rover, Environment, Course
 
