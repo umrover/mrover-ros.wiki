@@ -262,7 +262,7 @@ Then, when calculating a path between a source vertex $s$ and a destination vert
 Note that Dijkstra's runs in approximately $O(n^2 \log{n})$ time, where $n$ is the number of failure zones. As this is somewhat costly to do every time `get_drive_command` is called, the PathPlanner only recalculates the path when the ultimate target changes or a new FailureZone is added. When a new path is calculated, the old source and target vertices are deleted from the graph. 
 
 If no path between source and target is found in the graph, this is handled slightly differently depending on the scenario:
-* If the source is in a failure zone but the target is not, the rover first drives to the nearest vertex of the FailureZone, and then attempts to calculate a path from there to the target. If this succeeds, this path is used. If not, a straight-line path is used from source to target. 
+* If the source is in a failure zone but the target is not, the rover first drives to the nearest vertex of the bounding box of the failure zone, and then attempts to calculate a path from there to the target. If this succeeds, this path is used. If not, a straight-line path is used from source to target. 
 * Otherwise, a straight-line path is used from source to target. 
 
 ## Context, Rover, Environment, Course
