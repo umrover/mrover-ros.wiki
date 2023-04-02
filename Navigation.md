@@ -261,6 +261,10 @@ Then, when calculating a path between a source vertex $s$ and a destination vert
 
 Note that Dijkstra's runs in approximately $O(n^2 \log{n})$ time, where $n$ is the number of failure zones. As this is somewhat costly to do every time `get_drive_command` is called, the PathPlanner only recalculates the path when the ultimate target changes or a new FailureZone is added. When a new path is calculated, the old source and target vertices are deleted from the graph. 
 
+If no path between source and target is found in the graph, this is handled slightly differently depending on the scenario:
+* If the source is in a failure zone but the target is not, the rover first drives to the nearest vertex of the FailureZone, and then attempts to calculate a path from there to the target. If this succeeds, this path is used. If not, a straight-line path is used from source to target. 
+* Otherwise, a straight-line path is used from source to target. 
+
 ## Context, Rover, Environment, Course
 
 Context is a class that holds many common functions and variables between the states. It serves as the bridge between the Navigation node and the other ROS nodes. The context class also holds references to an object of the Rover class as well as an object of the Environment class and Course class. The Rover class deals with all data related to the rover, the environment class deals with all data related to the environment surrounding the rover. See below for a list of important functions in the Context, Rover, Enviornment, and Course
