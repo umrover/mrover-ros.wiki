@@ -367,11 +367,35 @@ Now we might think that this is enough to traverse through the gate, we simply f
 
 We can calculate the preparation points similar to how we calculated the approach points. We use the same normalized perpendicular vector but this time scale it by twice the approach distance (so its farther away) and add and subtract it with each of the posts (thus resulting in four points)
 
-Now we have a bunch of points that are plotted but clearly, we cannot put all of them in our path. We must select one preparation point, one approach point ane one victory point (the victory point is what will actually drive the rover through the gate).
+Now we have a bunch of points that are plotted but clearly, we cannot put all of them in our path. We must select one preparation point, one approach point and one victory point (the victory point is what will actually drive the rover through the gate).
 
 The key observation here is that if we choose the preparation point closest to the rover, we will never collide with a post. Then we simply choose the approach point closest to the selected prep point and then finally choose the other approach point as our victory point. And we're left with a three-point trajectory that will always take us through the gate with no possibility of colliding with the posts. Here is what one such trajectory may look like (in blue), we can figure out what the closest points are by finding the minimum norm of either the vector of the point minus the rover (distance to rover) or the point minus the selected prep point (distance to prep point): 
 
 <img width="363" alt="image" src="https://user-images.githubusercontent.com/20312121/192931372-c4d151e0-a4a0-413d-b58f-6989468f7ece.png">
+
+### Select_gate_path
+Utilizing the spider_gate_trajectory coordinates given, gate_select_path returns the shortest path possible. The decision of selecting the path can be shown down below. Following the same 2D plane path shown above, the graph shows all the points that can be given:
+
+![All coordinates_500x454](https://user-images.githubusercontent.com/112449909/229371294-8b7fe84b-0a63-41d7-a881-995cf991a0d5.png)
+
+The next image is an example of what the spider_gate_trajectory would return to us. This would the current path that the rover would take by going back to the preparation point, but this is inefficient so instead we pick the shortest path possible.
+
+![Spider Gate trajectory path _400x442](https://user-images.githubusercontent.com/112449909/229371422-b085afac-1dfe-411c-881f-464f0f73f7b6.png)
+
+We make this decision by using the [Shapely Library](https://shapely.readthedocs.io/en/stable/manual.html). The specific parts that we use in the Shapely library is shapes and lines. We make the gate posts a circle with a radius of 0.5 meters. The 0.5 allows us for clearance of the rover. Then we make paths starting with the shortest and then we find out if the path intersects with the circle shape made. The paths are made with the helper function make_shapely_path.
+
+### Make_shapely_path 
+In this function we are given the points and create a line string by using the np function vstack. The function creates a line string that is compared and checked in the gate_select_path function. 
+
+
+The image below shows an example path being selected.
+
+![Final path return_400x463](https://user-images.githubusercontent.com/112449909/229371630-1b98c9a1-c997-4e98-8c38-25aacfc960d7.png)
+
+The paths that we make and select from go in the following order: 
+1. Center, Victory
+2. Approach, Center, Victory
+3. Preparation, Approach, Center, Victory 
 
 
 ## PartialGate State Trajectory
@@ -379,3 +403,4 @@ The key observation here is that if we choose the preparation point closest to t
 Once exactly one (but not both) of the AR tags that comprise a gate have been identified, the rover enters the PartialGate State. Posts are exactly two meters apart; the rover conducts a search around the identified post, traversing a square-shape that approximates a circle with a radius of two meters. In the diagram below, the Rover would go to Points 1, 2, 3, 4 in order. The second post must be somewhere on the dotted black circle; so, by traversing in a square shape (approximating a circle), we are bound to run into and detect the second post. 
 
 <img width="534" alt="PartialGate Diagram" src="https://user-images.githubusercontent.com/50927446/214980166-95085a2e-3f39-4dec-9f79-669b81aaa4ed.png">
+
