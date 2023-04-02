@@ -16,7 +16,7 @@
 
     3.6 [Gate State](#Gate-State)
 
-4. Driver, FailureZones, and PathPlanner 
+4. [Driver, FailureZones, and PathPlanner](#driver-failurezones-and-pathplanner) 
 
    4.1 [Driver](#Driver)
 
@@ -170,7 +170,7 @@ Transitions:
 
 ### Driver
 
-The `Driver` class is an attribute of `Context` and is used to determine Twist commands to send the rover to a desired point while keeping track of and avoiding failure zones (See `FailureZone` description below). There are three important methods in this class:
+The `Driver` class is an attribute of `Context` and is used to determine Twist commands to send the rover to a desired point while keeping track of and avoiding failure zones (See `FailureZone` description below). The `Driver` also includes a `PathPlanner` class that helps avoid these failure zones. There are three important methods in this class:
 
 #### get_drive_command function
 
@@ -213,11 +213,47 @@ Input:
 
 * `intersects(line: LineString)`: Returns true if and only if the given `LineString` object properly intersects (i.e. does not simply touch the boundary of) the underlying `Polygon` of the `FailureZone`
 
-* `get_vertices()`: Returns the four vertices of the axis-aligned bounding-box (AABB) that bounds this failure zone as a List of 4 `shapely` `Point` objects. These vertices are returned in clockwise order, starting from the lower-left vertex. 
+* `get_vertices()`: Returns the four vertices of the axis-aligned bounding-box (AABB) that bounds this failure zone as a list of 4 `shapely` `Point` objects. These vertices are returned in clockwise order, starting from the lower-left vertex. 
 
 * `get_closest_vertex(point: Point)`: Returns the closest vertex to the given point as a `Point` object. 
 
+In general, unless working to change the FailureZone avoidance algorithm, other services should only need to instantiate FailureZone objects using Polygon objects and pass them to the Driver. 
+
 ### PathPlanner (FailureZone Avoidance)
+
+The `PathPlanner` object implements the core logic for keeping track of and avoiding failure zones. A member of type `PathPlanner` is used by the `Driver` to calculate intermediate target points on track toward an ultimate target that will enable the rover to avoid driving through failure zones. The `PathPlanner` implements several functions that are used by the driver:
+
+#### `add_failure_zone`
+
+Given a `FailureZone` object, this function adds it to the `PathPlanner` so that this failure zone is avoided in the future. 
+
+* Signature: `add_failure_zone(FailureZone fz) --> None` 
+
+#### `get_intermediate_target`
+
+Given source and destination `Point` objects, returns the current intermediate target for the rover to drive to. This intermediate target is based on the current path the rover is following, and the number of times `complete_intermediate_target` has been called. The path is recalculated only if (1) a new `FailureZone` is added or (2) the target changes from the most recent call to this function. 
+
+Signature: `get_intermediate_target(Point src, Point target) --> Point:`
+
+#### `complete_intermediate_target`
+
+Mark the current intermediate target as completed, such that `get_intermediate_target()` returns the next target in the path the next time it is called.
+
+* Signature: `complete_intermediate_target(): --> None`
+
+#### `is_path_complete`
+
+Returns a boolean depending on whether the overall target has been marked as completed. This is entirely dependent on how many times `complete_intermediate_target` has been called on the current path. 
+
+* Signature: `is_path_complete(): --> Boolean`
+
+#### `generate_path`
+
+This function should not typically be called if the interface is used properly. This overrides the caching protocol of the PathPlanner and forcibly generates a new path. A scenario where this may be necessary is if the rover did not follow the previous path commands to the current target, so the source position passed to the `get_intermediate_target` cannot be ignored as it is not on the PathPlanner's path. Once this new path is generated, it can be accessed normally using `get_intermediate_target()` and `complete_intermediate_target()`. 
+
+* Signature: `generate_path(Point src, Point target): --> None`
+
+#### Avoidance Algorithm 
 
 ## Context, Rover, Environment, Course
 
