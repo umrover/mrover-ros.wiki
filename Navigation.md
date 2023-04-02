@@ -18,11 +18,11 @@
 
 4. Driver, FailureZones, and PathPlanner 
 
-   4.1 Driver
+   4.1 Driver (#Driver)
 
-   4.2 FailureZones
+   4.2 FailureZones (#FailureZones)
 
-   4.3 Path Planner
+   4.3 Path Planner (#PathPlanner-(FailureZone
 
 5. [Context, Rover, Environment, Course](#Context,-Rover,-Environment,-Course)
 
@@ -166,7 +166,7 @@ Transitions:
 * If we have finished all the points in the Trajectory: return done
 * Else stay in Gate
 
-## Driver, PathPlanner, and Failure Zone Avoidance
+## Driver, FailureZones, and PathPlanner 
 
 ### Driver
 
@@ -209,7 +209,7 @@ Input:
 
 ### FailureZones
 
-FailureZones can be added to the Driver as described above. A FailureZone is represented as an axis-aligned bounding box (AABB). 
+FailureZone objects can be added to the Driver as described above. A FailureZone is represented as an axis-aligned bounding box (AABB). 
 
 ### PathPlanner (FailureZone Avoidance)
 
