@@ -195,7 +195,7 @@ Summary of drive algorithm: The current drive algorithm is quite simple. At a hi
 
 #### `add_failure_zone` function 
 
-The `add_failure_zone` function adds a newly-detected failure zone to keep track of to the Driver. No output is returned. 
+The `add_failure_zone` function adds a newly-detected failure zone to keep track of to the Driver's PathPlanner object. No output is returned. 
 
 Input: 
 - A `FailureZone` object to be added
@@ -221,7 +221,7 @@ In general, unless working to change the FailureZone avoidance algorithm, other 
 
 ### PathPlanner (FailureZone Avoidance)
 
-The `PathPlanner` object implements the core logic for keeping track of and avoiding failure zones. A member of type `PathPlanner` is used by the `Driver` to calculate intermediate target points on track toward an ultimate target that will enable the rover to avoid driving through failure zones. The `PathPlanner` implements several functions that are used by the driver:
+The `PathPlanner` object implements the core logic for keeping track of and avoiding failure zones. A member of type `PathPlanner` is used by the `Driver` to calculate intermediate target points on track toward an ultimate target that will avoid driving through failure zones. The `PathPlanner` implements several functions that are used by the Driver:
 
 #### `add_failure_zone`
 
