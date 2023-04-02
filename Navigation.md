@@ -16,10 +16,13 @@
 
     3.6 [Gate State](#Gate-State)
 
-4. Driver, PathPlanner, and FailureZones (#Driver,-PathPlanner,)
-    4.1 [Driver](#Driver)
+4. Driver, FailureZones, and PathPlanner 
 
-    4.2 [FailureZones] (#FailureZone Avoidance)
+   4.1 Driver
+
+   4.2 FailureZones
+
+   4.3 Path Planner
 
 5. [Context, Rover, Environment, Course](#Context,-Rover,-Environment,-Course)
 
@@ -190,25 +193,25 @@ Output:
 
 Summary of drive algorithm: The current drive algorithm is quite simple. At a high level, we start by turning to face the (potentially intermediate) target point and then drive straight towards it. This is implemented via calculating first whether we are within the tolerance of facing towards the target (and if we are we add an x component to the output vector) and then calculating a corrective turning factor based on our angular offset from our current direction vector and the vector facing towards the target. This will result in us either driving towards the target while trying to correct for any angular errors if we are within the dot-product tolerance or just simply turning in place until we are within the dot-product tolerance.
 
-### `add_failure_zone` function 
+#### `add_failure_zone` function 
 
 The `add_failure_zone` function adds a newly-detected failure zone to keep track of to the Driver. No output is returned. 
 
 Input: 
 - A `FailureZone` object to be added
 
-### `add_post_as_failure_zone` function 
+#### `add_post_as_failure_zone` function 
 
 The `add_post_as_failure_zone` function implements functionality to add a FailureZone corresponding to the position of a post to the Driver in order to avoid crashing into the post. 
 
 Input: 
 - A numpy array representing the position of the post (typically retrieved from `self.context.env.current_fid_pos()`)
 
-## FailureZones
+### FailureZones
 
 FailureZones can be added to the Driver as described above. A FailureZone is represented as an axis-aligned bounding box (AABB). 
 
-## PathPlanner (FailureZone avoidance)
+### PathPlanner (FailureZone Avoidance)
 
 ## Context, Rover, Environment, Course
 
