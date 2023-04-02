@@ -36,7 +36,7 @@ The PID values are P=0.5, I=0.0, D=0.05.
 
 The max torque is 0.13 Nm.
 
-We use this motor for all 6 motors: https://us.nanotec.com/products/1787-df45l024048-a2
+We use this motor for joint D and E motors: https://us.nanotec.com/products/1787-df45l024048-a2
 
 ---
 
