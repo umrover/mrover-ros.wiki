@@ -233,7 +233,7 @@ Given a `FailureZone` object, this function adds it to the `PathPlanner` so that
 
 Given source and destination `Point` objects, returns the current intermediate target for the rover to drive to. This intermediate target is based on the current path the rover is following, and the number of times `complete_intermediate_target` has been called. The path is recalculated only if (1) a new `FailureZone` is added or (2) the target changes from the most recent call to this function. 
 
-Signature: `get_intermediate_target(Point src, Point target) --> Point:`
+* Signature: `get_intermediate_target(Point src, Point target) --> Point:`
 
 #### `complete_intermediate_target`
 
