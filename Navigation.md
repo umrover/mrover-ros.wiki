@@ -16,7 +16,10 @@
 
     3.6 [Gate State](#Gate-State)
 
-4. [get_drive_command (current generalized driving algorithm)](#get_drive_command)
+4. Driver, PathPlanner, and FailureZones (#Driver,-PathPlanner,)
+    4.1 [Driver](#Driver)
+
+    4.2 [FailureZones] (#FailureZone Avoidance)
 
 5. [Context, Rover, Environment, Course](#Context,-Rover,-Environment,-Course)
 
@@ -160,10 +163,15 @@ Transitions:
 * If we have finished all the points in the Trajectory: return done
 * Else stay in Gate
 
+## Driver, PathPlanner, and Failure Zone Avoidance
 
-## get_drive_command function
+### Driver
 
-The get_drive_command function is used by many states and its job is to determine the Twist command to send the rover to a desired point.
+The `Driver` class is an attribute of `Context` and is used to determine Twist commands to send the rover to a desired point while keeping track of and avoiding failure zones (See `FailureZone` description below). There are three important methods in this class:
+
+#### get_drive_command function
+
+The get_drive_command function is used by many states and its job is to determine the Twist command to send the rover to a desired point. It automatically traverses to intermediate targets if the straight-line path to the ultimate target crosses through one or more FailureZones (see FailureZone and PathPlanner documentation below). 
 
 Its signature is as follows: `def get_drive_command(target_pos: np.ndarray, rover_pose: SE3,
                       completion_thresh: float, turn_in_place_thresh: float) -> Tuple[Twist, bool]:`
@@ -180,10 +188,27 @@ Output:
 * A Twist message containing the desired command velocities for the left and right sides of the drivetrain
 * A boolean that is true if the drive is complete and false if it is not complete
 
+Summary of drive algorithm: The current drive algorithm is quite simple. At a high level, we start by turning to face the (potentially intermediate) target point and then drive straight towards it. This is implemented via calculating first whether we are within the tolerance of facing towards the target (and if we are we add an x component to the output vector) and then calculating a corrective turning factor based on our angular offset from our current direction vector and the vector facing towards the target. This will result in us either driving towards the target while trying to correct for any angular errors if we are within the dot-product tolerance or just simply turning in place until we are within the dot-product tolerance.
 
-Summary of drive algorithm:
+### `add_failure_zone` function 
 
-The current drive algorithm is quite simple. At a high level, we start by turning to face the target point and then drive straight towards it. This is implemented via calculating first whether we are within the tolerance of facing towards the target (and if we are we add an x component to the output vector) and then calculating a corrective turning factor based on our angular offset from our current direction vector and the vector facing towards the target. This will result in us either driving towards the target while trying to correct for any angular errors if we are within the dot product tolerance or just simply turning in place until we are within the dotproduct tolerance.
+The `add_failure_zone` function adds a newly-detected failure zone to keep track of to the Driver. No output is returned. 
+
+Input: 
+- A `FailureZone` object to be added
+
+### `add_post_as_failure_zone` function 
+
+The `add_post_as_failure_zone` function implements functionality to add a FailureZone corresponding to the position of a post to the Driver in order to avoid crashing into the post. 
+
+Input: 
+- A numpy array representing the position of the post (typically retrieved from `self.context.env.current_fid_pos()`)
+
+## FailureZones
+
+FailureZones can be added to the Driver as described above. A FailureZone is represented as an axis-aligned bounding box (AABB). 
+
+## PathPlanner (FailureZone avoidance)
 
 ## Context, Rover, Environment, Course
 
@@ -194,6 +219,7 @@ Context is a class that holds many common functions and variables between the st
 * `course`: Course object (see Course description)
 * `env`: Environment object (see Environment description)
 * `rover`: Rover object (see Rover description)
+* `driver`: Driver object (see Driver description)
 * `disable_requested`: boolean indicating that a disable has been requested and has not yet been processed
 
 ### Course
