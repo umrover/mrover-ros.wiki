@@ -209,7 +209,7 @@ Input:
 
 ### FailureZones
 
-`FailureZone` objects can be added to the `Driver` as described above. A `FailureZone` is represented as a `Polygon` object (from the `shapely` library). `FailureZone` objects define the following methods:
+Failure zones are any area on the map that the rover should avoid in the future. They have a wide range of uses, from marking posts that the rover should not run into, to marking large areas where the rover should not go at all. Generally, the rover will drive on the edge of the failure zone, so failure zones should be created with some inherent padding. `FailureZone` objects can be added to the `Driver` as described above so that they are avoided in the future. A `FailureZone` is represented as a `Polygon` object (from the `shapely` library). `FailureZone` objects define the following methods:
 
 * `intersects(line: LineString)`: Returns true if and only if the given `LineString` object properly intersects (i.e. does not simply touch the boundary of) the underlying `Polygon` of the `FailureZone`
 
@@ -254,6 +254,12 @@ This function should not typically be called if the interface is used properly. 
 * Signature: `generate_path(Point src, Point target): --> None`
 
 #### Avoidance Algorithm 
+
+The PathPlanner builds and maintains a "visibility_graph" such that all corners of the axis-aligned bounding boxes that represent failure zones are vertices in this graph. Two vertices have an edge between them if and only if the straight-line path between the two points does not pass through any FailureZone objects. Each edge also has a weight corresponding to the Euclidean distance between the two points. Then, notice that traversing the edges of the graph necessarily avoids entering any failure zones (even as the rover might drive on the edge of some of them). Furthermore, the distance of the path between any two vertices precisely corresponds to the real-life distance between them. 
+
+Then, when calculating a path between a source vertex $$s$$ and a destination vertex $$t$$, the PathPlanner simply adds these vertices to the visibility graph (the criteria for edges is the same) and finds the shortest path between them using Dijkstra's algorithm for finding single-source shortest paths (using the `Dijkstar` library). This necessarily finds a path avoiding any failure zones. 
+
+Note that Dijkstra's runs in approximately $$O(n^2 \log{n})$$ time, where $n$ is the number of failure zones. As this is somewhat costly to do every time `get_drive_command` is called, the PathPlanner only recalculates the path when the ultimate target changes or a new FailureZone is added. 
 
 ## Context, Rover, Environment, Course
 
