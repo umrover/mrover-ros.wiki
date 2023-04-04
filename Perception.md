@@ -25,11 +25,15 @@ Update Loop:
 
 ## Visual Odometry
 
-We have the option of using the [Zed built-in tracking] or [rtabmap](http://wiki.ros.org/rtabmap_ros) stereo odometry. We have found that both are high quality but the Zed built-in tracking runs at a higher refresh rate at the cost of being more of a black box.
+We have the option of using the [Zed built-in tracking](https://www.stereolabs.com/docs/positional-tracking/) or [rtabmap](http://wiki.ros.org/rtabmap_ros) stereo odometry. We have found that both are high quality but the Zed built-in tracking runs at a higher refresh rate at the cost of being more of a black box.
 
 ## Nodelet Design
 
-Communication between nodes has to use sockets in ROS by default since they all run in separate processes. We use [nodelets](https://www.stereolabs.com/docs/ros/zed-nodelets/) instead which all run inside of the same process. In this way they share a virtual address space and can share messages via pointers. This vastly increases the update rate at which perception is able to run.
+Communication between nodes has to use sockets in ROS by default since they all run in separate processes. We use [nodelets](https://www.stereolabs.com/docs/ros/zed-nodelets/) instead which all run inside of the same process. In this way they share a virtual address space and can share messages via pointers (zero-copy). This vastly increases the update rate at which perception is able to run.
+
+## Resolution and Update Rate
+
+At least 720p is recommended. Anything lower will not work at long ranges. We also try to hit at least 10 hz so information propagates fast enough to navigation.
 
 ## Glossary
 
