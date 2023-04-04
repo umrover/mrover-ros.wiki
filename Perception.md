@@ -8,7 +8,7 @@ ArUco markers (which are a type of fiducial markers) are special patterns than e
 
 ### High Level Detection Method
 
-We use a modified version of the [aruco_detect](http://wiki.ros.org/aruco_detect) package to detect AR tags. [OpenCV](https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html) is used to run detection on the camera stream. This gives us information about where the tag is in pixel space, specifically its four corners. We can then fuse this with point cloud data, which gives us the xyz position for any given pixel relative to the camera. Specifically, we query the pointcloud at the center of the marker and thus find its transform relative to the rover.
+[OpenCV](https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html) is used to run detection on the camera stream. This gives us information about where the tag is in pixel space, specifically its four corners. We can then fuse this with point cloud data, which gives us the xyz position for any given pixel relative to the camera. Specifically, we query the pointcloud at the center of the marker and thus find its transform relative to the rover.
 
 ![image](https://user-images.githubusercontent.com/20666629/168959240-7a4b6670-731c-42c0-8a82-066cf0825432.png)
 
@@ -23,13 +23,13 @@ Update Loop:
 4) Publish all tags to the TF tree that have been seen enough times. Importantly this time they will be relative to the map frame not the rover.
 5) Draw the detected markers onto an image and then publish it
 
-## Stereo Odometry
+## Visual Odometry
 
-We currently use rtabmap for stereo visual odometry. It subscribes to the left and right images along with their respective camera infos. This mean it does depth estimation itself instead of the ZED.
+We have the option of using the [Zed built-in tracking] or [rtabmap](http://wiki.ros.org/rtabmap_ros) stereo odometry. We have found that both are high quality but the Zed built-in tracking runs at a higher refresh rate at the cost of being more of a black box.
 
-Links:
-- https://github.com/introlab/rtabmap
-- http://wiki.ros.org/rtabmap_ros
+## Nodelet Design
+
+Communication between nodes has to use sockets in ROS by default since they all run in separate processes. We use [nodelets](https://www.stereolabs.com/docs/ros/zed-nodelets/) instead which all run inside of the same process. In this way they share a virtual address space and can share messages via pointers. This vastly increases the update rate at which perception is able to run.
 
 ## Glossary
 
