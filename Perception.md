@@ -31,15 +31,15 @@ We have the option of using the [Zed built-in tracking](https://www.stereolabs.c
 
 Communication between nodes has to use sockets in ROS by default since they all run in separate processes. We use [nodelets](https://www.stereolabs.com/docs/ros/zed-nodelets/) instead which all run inside of the same process. In this way they share a virtual address space and can share messages via pointers (zero-copy) which is ~50x faster.
 
-One important note is that this message now needs to be thread safe. For this reason a new point cloud message is made every update by the point cloud publisher thread.
+One important note is that this message now needs to be thread safe. For this reason a new point cloud message is made every update by the point cloud publisher thread (instead of reusing the same one).
 
 ## Resolution and Update Rate
 
-At least 720p is recommended. Anything lower will not work at long ranges. We also try to hit at least 10 hz so information propagates fast enough to navigation.
+At least 720p is recommended. Anything lower will not work at long ranges. We also try to hit at least 15 Hz so information propagates fast enough to navigation.
 
 ## Glossary
 
-- **AruCo**: Special pattern of black and white blocks that encode a number. Often times called markers/tags/targets
+- **ArUco**: Special pattern of black and white blocks that encode a number. Often times called markers/tags/targets
 - **Stereo Camera**: A camera that uses [stereo matching](https://web.eecs.umich.edu/~fouhey/teaching/EECS442_W22/slides/stereo.pdf) to produce point clouds
 - [**Zed 2i**](https://www.stereolabs.com/zed-2i/): The stereo camera that we use
 - [**OpenCV**](https://opencv.org/): A computer vision library
