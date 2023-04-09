@@ -38,7 +38,7 @@ At least 720p is recommended. Anything lower will not work at long ranges. We al
 ## Glossary
 
 - **AruCo**: Special pattern of black and white blocks that encode a number. Often times called markers/tags/targets
-- **Stereo Camera**: A camera that uses [stereo rectification](https://en.wikipedia.org/wiki/Image_rectification) to produce point clouds
+- **Stereo Camera**: A camera that uses [stereo matching](https://web.eecs.umich.edu/~fouhey/teaching/EECS442_W22/slides/stereo.pdf) to produce point clouds
 - [**Zed 2i**](https://www.stereolabs.com/zed-2i/): The stereo camera that we use
 - [**OpenCV**](https://opencv.org/): A computer vision library
 - **Point Cloud**: A collection of 3D points that roughly describe a scene
