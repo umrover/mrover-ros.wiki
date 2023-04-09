@@ -29,7 +29,9 @@ We have the option of using the [Zed built-in tracking](https://www.stereolabs.c
 
 ## Nodelet Design
 
-Communication between nodes has to use sockets in ROS by default since they all run in separate processes. We use [nodelets](https://www.stereolabs.com/docs/ros/zed-nodelets/) instead which all run inside of the same process. In this way they share a virtual address space and can share messages via pointers (zero-copy). This vastly increases the update rate at which perception is able to run.
+Communication between nodes has to use sockets in ROS by default since they all run in separate processes. We use [nodelets](https://www.stereolabs.com/docs/ros/zed-nodelets/) instead which all run inside of the same process. In this way they share a virtual address space and can share messages via pointers (zero-copy) which is ~50x faster.
+
+One important note is that this message now needs to be thread safe. For this reason a new point cloud message is made every update by the point cloud publisher thread.
 
 ## Resolution and Update Rate
 
