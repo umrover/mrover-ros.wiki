@@ -25,7 +25,7 @@ The IMU calibration status can be found in the bottom left side of the Auton GUI
 <img width="1124" alt="image" src="https://user-images.githubusercontent.com/20312121/230969190-76a3edf7-2d5e-4a89-a377-b74b00c7936e.png">
 
 
-# Expected Time to Complete and Progression of Status numbers.
+# Expected Time to Complete and Progression of Status Numbers.
 
 The Accelerometer calibration number will start at 0, then it will go to 1, then it will go back to 0, then it will go back to 1 and finally, it will hit 3 (yes, it's magic). 
 
