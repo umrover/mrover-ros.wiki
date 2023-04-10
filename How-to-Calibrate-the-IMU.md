@@ -45,7 +45,7 @@ Verify that the IMU driver is running by running the following command:
 
 If the IMU driver is in fact running:
 
-Run `rostopic echo /imu/calibration` in a shell that is connected and can communicate with the jetson and verify that there are numbers coming back. If there are numbers coming back, keep trying to calibrate. If no numbers are coming back:
+Run `rostopic echo /imu/calibration` in a shell that is connected and can communicate with the jetson and verify that there are numbers coming back. If there are numbers coming back, keep trying to calibrate. If no numbers are coming back or if all the numbers are 0:
 
 * unplug the IMU USB.
 * replug in the IMU.
@@ -56,4 +56,4 @@ For other issues please slack the relevant people, probably Riley
 
 # Theory
 
-While it may seem magical, there is logic in why we calibrate the IMU the way we do. TODO finish this section
+While it may seem magical, there is (probably) logic in why we calibrate the IMU the way we do. TODO: figure out what the logic is
