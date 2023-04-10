@@ -36,6 +36,8 @@
 
 [Updating CI](Updating-CI)
 
+[Catkin Build Settings)(Catkin-Build-Settings)
+
 #### ESW
 [ESW Overview](ESW-Overview)
 
