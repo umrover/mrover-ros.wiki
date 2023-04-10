@@ -1,0 +1,1 @@
+When building the release code we use several different Catkin settings that directly affect how CMake generates compile commands. On the Jetson this means we use Clang 16
