@@ -1,6 +1,6 @@
 ### C++
-- Adhere to all clang-tidy checks defined in `.clang-tidy`. **This is tested by the CI.**
-- Use clang-format before committing. Read [this for VSCode](https://code.visualstudio.com/docs/cpp/cpp-ide#_code-formatting) and for CLion it should work automatically by detecting the `.clang-format` file. **This is tested by the CI.**
+- Adhere to all clang tidy checks defined in `.clang-tidy`. **This is tested by the CI.**
+- Style syntax with the clang format defined by `.clang-format`. Read [this for VSCode](https://code.visualstudio.com/docs/cpp/cpp-ide#_code-formatting) and for CLion it should work automatically. **This is tested by the CI.**
 - *Never use raw pointers*, prefer [smart pointers](https://en.cppreference.com/book/intro/smart_pointers) (usually `std::shared_ptr`).
 - Check if something exists in the standard library before you reinvent the wheel!
 - Prefer [`static_cast`](https://stackoverflow.com/questions/332030/when-should-static-cast-dynamic-cast-const-cast-and-reinterpret-cast-be-used) etc. instead of C style cast
