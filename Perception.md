@@ -39,6 +39,16 @@ At least 720p is recommended. Anything lower will not work at long ranges. We al
 
 For depth quality, we found that QUALITY is best. PERFORMANCE allows 50hz `.grab()` loop but results in lots of bad locations for the post at long ranges. 
 
+## Testing
+
+For off-rover testing a `zed_test.launch` file is provided. Here are sample usages:
+
+`roslaunch mrover zed_test.launch use_builtin_visual_odom:=true`
+
+`roslaunch mrover zed_test.launch use_rtabmap_stereo_odom:=true`
+
+Other configurable options: `run_rviz` (Useful for looking at TF tree), `run_dynamic_reconfigure` (useful for configuring tag detection settings), `run_tag_detector`
+
 ## Glossary
 
 - **ArUco**: Special pattern of black and white blocks that encode a number. Often times called markers/tags/targets
