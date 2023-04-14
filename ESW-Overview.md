@@ -10,6 +10,16 @@ A lot of the driver code can be found in the [embedded-testbench](https://github
 
 Wiki has been updated as of April 14, 2023.
 
+## Quick Summary of Systems
+
+Brushless motors (for the drive system and parts of the arm) are driven by moteus brushless motor controllers.
+
+Brushed motors (for parts of the arm, the ISH system, the SA system, and the mast gimbal) are driven by two STM32 chips located on the MCU board (one of our custom PCBs).
+
+The science system is primarily controlled by a different STM32 chip also located on the MCU board.
+
+The camera system is run on the Jetson to stream camera feed.
+
 ## System Block Diagram
 
 Below is a system block diagram. In includes systems such as the brushless motors (moteus), brushed motors, science, and camera systems.
