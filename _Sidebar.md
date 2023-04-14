@@ -47,8 +47,6 @@
 
 [Science](Science)
 
-[ODrives](ODrives)
-
 [Cameras](Cameras)
 
 [Moteus](Moteus)
