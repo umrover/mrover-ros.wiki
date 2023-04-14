@@ -1,4 +1,4 @@
-# Moteus
+# Brushless Mtoors (Moteus)
 
 ## Project Overview
 
