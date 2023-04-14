@@ -1,4 +1,4 @@
-# Brushless Mtoors (Moteus)
+# Brushless Motors (Moteus)
 
 ## Project Overview
 
