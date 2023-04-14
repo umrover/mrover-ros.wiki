@@ -10,7 +10,7 @@ How do I compose these rotations? If I just add them up and modulo by 360 I will
 ![CodeCogsEqn (1)](https://user-images.githubusercontent.com/10037572/172074100-fa816cf6-5b1b-4211-9cd9-74f18feb88e0.png)
 
 
-This is not only much easier to read, but it is also extremely computationally efficient due to the existence of hardware optimized matrix routines. The point of this example is to highlight how we need to be flexible in our representation of poses. While Euler angles may be nice to print out for a user to debug, they are often not good for internal state-keeping or operations.
+This is not only much easier to read, but it is also extremely computationally efficient due to the existence of highly optimized matrix routines. The point of this example is to highlight how we need to be flexible in our representation of poses. While Euler angles may be nice to print out for a user to debug, they are often not good for internal state-keeping or operations.
 
 ### SE(3)
 Extending on the above example even further, there are many representations of rotations. There are matrices, quaternions, euler angles, and Rodrigues vectors. Depending on what you are doing, there is likely an optimal representation. All of these representations are a way to encode information about a 3D rotation. In formal terms, they are all a way to represent an element of the SO3 group*, which is the group of all 3D rotations. 
@@ -26,5 +26,5 @@ Finally, it is worth noting that there are open source libraries out there that 
 ### Pose vs Transform 
 While there is a semantic difference between a pose and a transform, mathematically we represent both with `SE3`. See best practices for more info on this. 
 
-\* There is some more nuance with quaternions since they technically belong to a different group called S4, but this is not super important since we can map elements of S^4 to SO^3.
+\* There is some more nuance with quaternions since they technically belong to a different group called S3, but this is not super important since we can map elements of S^3 to SO3.
 
