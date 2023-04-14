@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-The Moteus controllers are used to control the brushless motors on the rover.
+The Moteus controllers are used to control the brushless motors on the rover. We use the Raspberry Pi and the Pi3Hat to communicate to the motei that are located by the drive and arm joints via CAN. The three arm brushless motors (Joints C, D, and E) are connected on one CAN bus, all the left drive wheels are connected on another CAN bus, and all the right drive wheels are connected on the last CAN bus (result in three total CAN buses).
 
 ---
 
@@ -72,25 +72,25 @@ In case you want to configure the Moteus Manually you can follow these steps:
 
 Changing the I limit does not do anything if the ilimit is 0 (which is fine for basic velocity control applications).
 
-## Raspberry Pi
-
-A Raspberry Pi will be used to control the moteus, along with a moteus pi3hat which is able to support multiple CAN buses.
-
-The arm motors will be on a CAN bus that is separate from the drive motors.
-
 ## Watchdog
 
 A watchdog timeout of 1.0 seconds is used.
+If communication between the jetson_teleop node and the brushless_motors node is lost (after 0.1s), then the brushless_motors node will tell the moteus to turn its velocity to 0. This basically means means that jetson_teleop stopped receiving updated commands from the basestation (or from navigation).
 
-If communication between the base station and rover is lost (after 1.0s), then the rover will tell the moteus to turn its velocity to 0.
+If communication between the rover node and moteus is lost (if the moteus does not receive a new CAN message after 0.1s), then the moteus driver will be placed in brake mode. 
 
-If communication between the rover node and moteus is lost (if the moteus does not receive a new CAN message after 1.0s), then the moteus driver will be disengaged from the motor. 
+MOTEUS_RESPONSE_TIME_INDICATING_DISCONNECTED_S = 0.01
+ROVER_NODE_TO_MOTEUS_WATCHDOG_TIMEOUT_S = 0.1
 
-# Drive
+# Appendix
 
-There are six moteus being used for each of the six wheel motors on the rover.
+### Pinout
 
-Each motor is assigned a unique CAN ID as defined in the esw.yaml. It is currently 0, 1, 2, 3, 4, and 5.
-Each moteus uses a hall sensor to control the commutation for the motor.
+Source is Moteus Documentation Google Sheet
+![image](https://user-images.githubusercontent.com/71603173/232091633-c050fcc9-e785-41a2-868f-a25930c68b9d.png)
 
-The moteus operates in velocity control.
+### Topics
+
+Source is Teleop ESW ICD Sheet Google Sheets
+![image](https://user-images.githubusercontent.com/71603173/232092947-f2d5ca7d-614e-49f6-bd63-a4b3e74e78f0.png)
+
