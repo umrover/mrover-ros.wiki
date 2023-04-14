@@ -55,9 +55,15 @@ sudo systemctl restart rover-base-station-gstreamer-3.service
 ---
 ## Backup Commands
 
-Without the Jetson program, you can just run ```./jetson-utils/build/aarch64/bin/video-viewer /dev/video0 rtp://10.0.0.7:5000 --headless``` on the Jetson. 
+Without the Jetson program, you can just run
 
-On the base station, you can just run ```/usr/bin/gst-launch-1.0 -v udpsrc port=5000 caps="application/x-rtp, media=(string)video, clock-rate=(int)90000, encoding-name=(string)H264, payload=(int)96" ! rtph264depay ! decodebin ! videoconvert ! autovideosink```
+```./jetson-utils/build/aarch64/bin/video-viewer /dev/video0 rtp://10.0.0.7:5000 --headless```
+
+on the Jetson. 
+
+On the base station, you can just run
+
+```/usr/bin/gst-launch-1.0 -v udpsrc port=5000 caps="application/x-rtp, media=(string)video, clock-rate=(int)90000, encoding-name=(string)H264, payload=(int)96" ! rtph264depay ! decodebin ! videoconvert ! autovideosink```
 
 ---
 
