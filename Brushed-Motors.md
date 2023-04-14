@@ -35,13 +35,13 @@ Source is Motor MCU Pinout Google Sheets
 ![image](https://user-images.githubusercontent.com/71603173/232101670-2e1a04c3-24d8-49e5-b70d-46f441a2067c.png)
 
 
-![image](https://user-images.githubusercontent.com/71603173/232102525-49918697-9972-4a2a-b108-285410d3eab3.png)
+![image](https://user-images.githubusercontent.com/71603173/232105430-8fd1d8a5-d48b-4703-9bba-68a5385ff270.png)
 
 ### Motor MCU 1 Pinout
 
 Source is Motor MCU Pinout Google Sheets
 
-![image](https://user-images.githubusercontent.com/71603173/232102582-460f3186-1f73-40bc-ba2b-ed102b1fe426.png)
+![image](https://user-images.githubusercontent.com/71603173/232105468-14ba3667-ce8b-4e2c-816c-c558beb01b3a.png)
 
 
 ### Arm Topics
