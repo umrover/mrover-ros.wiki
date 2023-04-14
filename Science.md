@@ -1,13 +1,3 @@
-## Table of Contents
-
-[Project Overview](#project-overview) \
-[System Overview](#system-overview) \
-[Top-Level Code](#top-level-code) \
-[Configuration](#configuration) \
-[UART Messages](#uart-messages)
-
----
-
 ## Project Overview
 
 On the rover exists a MCU board which essentially is a PCB powered by 12V which has
