@@ -24,4 +24,5 @@ The camera system is run on the Jetson to stream camera feed.
 
 Below is a system block diagram. In includes systems such as the brushless motors (moteus), brushed motors, science, and camera systems.
 
-![ESW System 2023 drawio](https://user-images.githubusercontent.com/71603173/232117295-8e61936e-bb19-4f93-b811-39ded410fc1a.png)
+![ESW System 2023 drawio](https://user-images.githubusercontent.com/71603173/232123443-c7f17ebb-9b77-43d4-bc94-eca1750b5d6c.png)
+
