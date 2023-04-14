@@ -71,5 +71,5 @@ On the base station, you can just run
 
 ### Services
 
-Source is the Teleop ESW ICD Google Sheets
+Source is the Teleop ESW ICD Sheet Google Sheets
 ![image](https://user-images.githubusercontent.com/71603173/232089337-c91b6f7f-4400-4b1f-9e74-e2d94fdb08f7.png)
