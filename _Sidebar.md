@@ -45,7 +45,7 @@
 
 [Cameras](Cameras)
 
-[Moteus](Moteus)
+[Brushless Motors](Brushless Motors)
 
 [Brushed Motors](Brushed-Motors)
 
