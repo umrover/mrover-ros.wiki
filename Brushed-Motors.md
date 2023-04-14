@@ -37,9 +37,17 @@ https://github.com/umrover/embedded-testbench/tree/dev/motors
 
 ## Appendix
 
+### Motor MCU Pinouts (Blurry - sorry)
+
+There are some pins that happened to be swapped on the actual motors MCU board.
+
+![image](https://user-images.githubusercontent.com/71603173/232115107-abc45131-1248-4b18-8ab7-3e385a60c9c4.png)
+
+
 ### Motor MCU 0 Pinout
 
 Source is Motor MCU Pinout Google Sheets
+
 ![image](https://user-images.githubusercontent.com/71603173/232101670-2e1a04c3-24d8-49e5-b70d-46f441a2067c.png)
 
 ![image](https://user-images.githubusercontent.com/71603173/232110356-082e2aa7-58db-469c-852e-39e9ae832fef.png)
