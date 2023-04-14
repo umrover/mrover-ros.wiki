@@ -8,56 +8,52 @@ quality, and to which laptops and window streams.
 
 --- 
 
-The camera program running on the Jetson takes in requests of which cameras to stream and then publishes it to specific laptop and window stream. Each laptop should have a unique IP (10.0.0.7 or 10.0.0.8) and the window stream is determined using the port (5000, 5001, 5002, or 5003).
-The Jetson can only capture video from 4 devices at one time.
-We access the Jetson video devices using /dev/videoX where X is a number.
+The way how camera streaming works is that there must be two devices that talk to each other, each assigned a unique IP.
 
-Because of bandwidth, we are limited in how many streams we can service at a time.
+Our Jetson is usually the one that streams (IP is 10.0.0.2) camera feed to the primary base station laptop (IP is 10.0.0.7) and sometimes the secondary science laptop (IP is 10.0.0.8). Each laptop can process different feeds via different ports, so we allow laptops to support 4 different feeds at ports 5000, 5001, 5002, and 5003.
 
-Our program streams the cameras to a specific stream using a library called jetson-utils, which uses GStreamer. Our base station laptops listen to the streams using GStreamer.
-
-When the base station laptop listens to the stream at a particular endpoint and the Jetson is streaming camera feed to that specific endpoint, a screen will pop-up on the laptop. 
-
----
+The Jetson can only capture video from 4 devices at one time. We access the Jetson video devices using /dev/videoX where X is a number.
 
 
-## Configuration
-
-Configuration can be found in esw.yaml.
+Our program streams the cameras to a specific stream using the python library OpenCV, which uses GStreamer. Our base station laptops listen to the streams using GStreamer using system services.
 
 ---
-
-## Services - Server
-
-The service is "change_cameras" and its service file is ChangeCameras.srv. The server is the cameras node and the client is the gui.
-
----
-
 
 ## Setup
 
-### Jetson: Installing jetson-utils
+The systemd services need to be setup properly so that camera feed will pop up on the laptops.
 
-See the following [link](https://github.com/umrover/mrover-ros/wiki/Setting-up-the-Jetson#camera-setup).
+One should first run echo $DISPLAY and see if it is 0 or 1. Modify the system_services/rover-base-station-gstreamer-0.service (and other number) files to be consistent with the number.
 
-### Base station: Setting up systemd services
+Then run the following.
 
-See the following [link](https://github.com/umrover/mrover-ros/wiki/Setting-up-the-base-station#cameras).
+```
+roscd mrover
+sudo cp system_services/rover-base-station-gstreamer* /etc/systemd/system
+sudo systemctl daemon-reload
+sudo systemctl enable rover-base-station-gstreamer-0.service
+sudo systemctl enable rover-base-station-gstreamer-1.service
+sudo systemctl enable rover-base-station-gstreamer-2.service
+sudo systemctl enable rover-base-station-gstreamer-3.service
+
+```
+
+This will start the service when you reboot the computer. If you want to let the actions take effect immediately, type the following as well:
+
+```
+sudo systemctl daemon-reload
+sudo systemctl start rover-base-station-gstreamer-0.service
+sudo systemctl start rover-base-station-gstreamer-1.service
+sudo systemctl start rover-base-station-gstreamer-2.service
+sudo systemctl start rover-base-station-gstreamer-3.service
+sudo systemctl restart rover-base-station-gstreamer-0.service
+sudo systemctl restart rover-base-station-gstreamer-1.service
+sudo systemctl restart rover-base-station-gstreamer-2.service
+sudo systemctl restart rover-base-station-gstreamer-3.service
+```
 
 ---
-
-Instead of enable, one might also find the following useful: start, stop, restart, disable, and status.
-
-## Running Code
-
-
-The Jetson streaming service should be integrated in ROS. Just include the cameras node in the launch file.
-
-The basestation service should be running in the background via systemd. Check the setup above for more information.
-
-
----
-## Alternate Commands
+## Backup Commands
 
 Without the Jetson program, you can just run ```./jetson-utils/build/aarch64/bin/video-viewer /dev/video0 rtp://10.0.0.7:5000 --headless``` on the Jetson. 
 
@@ -65,24 +61,8 @@ On the base station, you can just run ```/usr/bin/gst-launch-1.0 -v udpsrc port=
 
 ---
 
-## Testing Script
+## Appendix
 
-```python
-#!/usr/bin/env python3
+### Services
 
-import jetson.utils
-
-
-def main():
-    args = ["--headless"]
-    source = jetson.utils.videoSource(f"/dev/video0", argv=args)
-    output = jetson.utils.videoOutput("rtp://10.0.0.7:5000", argv=args)
-    source.Open()
-    while True:
-        image = source.Capture(timeout=5000)
-        output.Render(image)
-    source.Close()
-
-if __name__ == "__main__":
-    main()
-```
+![image](https://user-images.githubusercontent.com/71603173/232089337-c91b6f7f-4400-4b1f-9e74-e2d94fdb08f7.png)
