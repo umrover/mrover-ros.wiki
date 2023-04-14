@@ -33,9 +33,11 @@ Communication between nodes has to use sockets in ROS by default since they all 
 
 One important note is that this message now needs to be thread safe. For this reason a new point cloud message is made every update by the point cloud publisher thread (instead of reusing the same one).
 
-## Resolution and Update Rate
+## Best ZED Settings
 
 At least 720p is recommended. Anything lower will not work at long ranges. We also try to hit at least 15 Hz so information propagates fast enough to navigation.
+
+For depth quality, we found that QUALITY is best. PERFORMANCE allows 50hz `.grab()` loop but results in lots of bad locations for the post at long ranges. 
 
 ## Glossary
 
