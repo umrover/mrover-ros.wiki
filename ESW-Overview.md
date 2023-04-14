@@ -12,6 +12,6 @@ Wiki has been updated as of April 14, 2023.
 
 ## System Block Diagram
 
-Below is a system block diagram. In includes systems such as the brushless motors, brushed motors, science, and camera systems.
+Below is a system block diagram. In includes systems such as the brushless motors (moteus), brushed motors, science, and camera systems.
 
 ![ESW System 2023 drawio](https://user-images.githubusercontent.com/71603173/232110642-b8492146-2840-4f18-9532-15c642a44516.png)
