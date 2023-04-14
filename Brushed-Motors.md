@@ -32,6 +32,9 @@ The ROSHandler.cpp file defines all the functions that are called in response to
 ### Motor MCU 0 Pinout
 
 Source is Motor MCU Pinout Google Sheets
+![image](https://user-images.githubusercontent.com/71603173/232101670-2e1a04c3-24d8-49e5-b70d-46f441a2067c.png)
+
+
 ![image](https://user-images.githubusercontent.com/71603173/232101352-b8465b8f-21f5-4d90-a14d-39d251da7a18.png)
 
 ### Motor MCU 1 Pinout
