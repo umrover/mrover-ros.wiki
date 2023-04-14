@@ -51,6 +51,15 @@ you can change most things using the config file.
 
 --
 
+## MCU Code
+
+MCU code can be found in the embedded-testbench repository in dev/science.
+
+https://github.com/umrover/embedded-testbench/tree/dev/science
+
+
+--
+
 ## Appendix
 
 ### IOC (Blurry -- sorry)
