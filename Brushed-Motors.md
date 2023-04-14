@@ -29,6 +29,10 @@ The ROSHandler.cpp file defines all the functions that are called in response to
 
 ## Appendix
 
+### Motor MCU 0 Pinout
+
+
+
 ### Arm Topics
 
 Source is Teleop ESW ICD Sheet Google Sheets
