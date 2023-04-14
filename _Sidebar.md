@@ -41,10 +41,6 @@
 #### ESW
 [ESW Overview](ESW-Overview)
 
-[ESW Starter Project](ESW-Starter-Project)
-
-[Raspberry Pi OS 64-bit Buster | MRover Setup](Raspberry-Pi-OS-64-bit-Buster-%7C-MRover-Setup)
-
 [Science](Science)
 
 [Cameras](Cameras)
@@ -52,6 +48,10 @@
 [Moteus](Moteus)
 
 [Brushed Motors](Brushed-Motors)
+
+[ESW Starter Project](ESW-Starter-Project)
+
+[Raspberry Pi OS 64-bit Buster | MRover Setup](Raspberry-Pi-OS-64-bit-Buster-%7C-MRover-Setup)
 
 #### Teleop
 [Teleop Overview](Teleop-Overview)
