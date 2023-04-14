@@ -27,6 +27,14 @@ The ROSHandler.cpp file defines all the functions that are called in response to
 
 ---
 
+## MCU Code
+
+Code can be found in embedded-testbench in dev/motors.
+
+https://github.com/umrover/embedded-testbench/tree/dev/motors
+
+---
+
 ## Appendix
 
 ### Motor MCU 0 Pinout
