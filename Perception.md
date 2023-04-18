@@ -25,6 +25,8 @@ Update Loop:
 
 ## Visual Odometry
 
+Visual Odometry is a method of determining where we are by tracking unique features across multiple camera frames.
+
 We have the option of using the [Zed built-in tracking](https://www.stereolabs.com/docs/positional-tracking/) or [rtabmap](http://wiki.ros.org/rtabmap_ros) stereo odometry. We have found that both are high quality but the Zed built-in tracking runs at a higher refresh rate at the cost of being more of a black box.
 
 ## Nodelet Design
@@ -55,6 +57,7 @@ Other configurable options: `run_rviz` (Useful for looking at TF tree), `run_dyn
 
 - **ArUco**: Special pattern of black and white blocks that encode a number. Often times called markers/tags/targets
 - **Stereo Camera**: A camera that uses [stereo matching](https://web.eecs.umich.edu/~fouhey/teaching/EECS442_W22/slides/stereo.pdf) to produce point clouds
+- **Features**: Unique patterns in an image that are persistent across frames. Corners are a good example
 - [**Zed 2i**](https://www.stereolabs.com/zed-2i/): The stereo camera that we use
 - [**OpenCV**](https://opencv.org/): A computer vision library
 - **Point Cloud**: A collection of 3D points that roughly describe a scene
