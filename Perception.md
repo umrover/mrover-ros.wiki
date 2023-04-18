@@ -37,7 +37,9 @@ One important note is that this message now needs to be thread safe. For this re
 
 At least 720p is recommended. Anything lower will not work at long ranges. We also try to hit at least 15 Hz so information propagates fast enough to navigation.
 
-For depth quality, we found that QUALITY is best. PERFORMANCE allows 50hz `.grab()` loop but results in lots of bad locations for the post at long ranges. 
+For depth quality, we found that QUALITY is best. PERFORMANCE allows 50hz `.grab()` loop but results in lots of bad locations for the post at long ranges.
+
+Limited the maximum depth of the ZED 2i to around 10-14 meters (default is 20). The ArUco detector cannot really find tags beyond this depth so it is not necessary.
 
 ## Testing
 
