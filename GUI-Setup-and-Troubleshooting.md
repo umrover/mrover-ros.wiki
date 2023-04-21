@@ -35,3 +35,7 @@ then run
 ```bash
 yarn install
 ```
+
+# Science vs. Basestation GUIs
+
+Multiple GUIs can be served from the basestation (10.0.0.7) from the run_gui.sh script, which is run by the launch file for the main basestation. The science laptop (10.0.0.8) can access the GUI without launching any programs by accessing 10.0.0.7:8080 in the browser.
