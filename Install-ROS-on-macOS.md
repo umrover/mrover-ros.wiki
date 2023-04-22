@@ -4,9 +4,9 @@ Although not officially supported, running a virtual machine with VMWare Fusion 
 
 Download Ubuntu server ISO here:
 
-(M1) https://cdimage.ubuntu.com/releases/20.04/release/ubuntu-20.04.5-live-server-arm64.iso
+(M1, choose 64-bit ARM server) https://cdimage.ubuntu.com/releases/focal/release/
 
-(Intel) https://releases.ubuntu.com/20.04/ubuntu-20.04.5-desktop-amd64.iso
+(Intel, choose 64-bit AMD64 server) https://releases.ubuntu.com/focal/
 
 ### VMWare Fusion Pro (recommended)
 
