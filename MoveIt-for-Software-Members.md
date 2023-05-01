@@ -126,7 +126,7 @@ joint_state_controller:
     <arg name="moveit_controller_manager" value="simple" />
 ```
 
-- launch/ros_controllers.launch: the controler_spawner node needs an arg that is the saem name as your position controller you set up in ros_controllers.yaml
+- launch/ros_controllers.launch: the controler_spawner node needs an arg that is the same name as your position controller you set up in ros_controllers.yaml
 ```xml
   <!-- Load the controllers -->
   <node name="controller_spawner" pkg="controller_manager" type="spawner" respawn="false"
