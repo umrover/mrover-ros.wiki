@@ -34,3 +34,9 @@ On the Pi we had an issue where `eth0` kept being unmanaged. To fix this add `ex
 ### Resources
 
 You should never make persistent changes with `ip` but if you need to: https://access.redhat.com/sites/default/files/attachments/rh_ip_command_cheatsheet_1214_jcs_print.pdf
+
+### Configuring Radios
+
+If you want to temporarily change the IP of your laptop to be on the same network as one of the radios (e.g. radio is 10.2.0.1 so you want your IP to be 10.2.0.7), you can do the following:
+
+```sudo ip addr add dev enp0s31f6 10.2.0.7/24``
