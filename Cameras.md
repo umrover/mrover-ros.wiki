@@ -38,7 +38,14 @@ sudo systemctl enable rover-base-station-gstreamer-3.service
 
 ```
 
-This will start the service when you reboot the computer. If you want to let the actions take effect immediately, type the following as well:
+You will also need to go to Startup Applications Preferences and then click Add, put in a name like "gstreamer" and then put the following for the command:
+```
+sudo systemctl restart rover-base-station-gstreamer-0.service && sudo systemctl restart rover-base-station-gstreamer-1.service && sudo systemctl restart rover-base-station-gstreamer-2.service && sudo systemctl restart rover-base-station-gstreamer-3.service
+```
+
+This will start the service when you reboot the computer.
+If you want to let the actions take effect immediately, type the following as well:
+
 
 ```
 sudo systemctl daemon-reload
