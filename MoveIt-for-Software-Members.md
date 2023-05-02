@@ -136,4 +136,4 @@ joint_state_controller:
 ## Setup for Arm Operation
 
 Run `bash scripts/copy_arm_pkg.sh mrover_arm out` then `catkin build mrover_arm` then `rosdep install --from-paths src --ignore-src -r -y`
-Hopefully you can then run `roslaunch mrover arm_control.launch` as mentioned in the arm operator section.
+Hopefully you can then run `roslaunch mrover arm_control.launch` as mentioned in the MoveIt for Arm Operators wiki section.
