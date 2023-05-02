@@ -166,104 +166,68 @@ Transitions:
 * If we have finished all the points in the Trajectory: return done
 * Else stay in Gate
 
-## Driver, FailureZones, and PathPlanner 
+## DriveController Class (Current Architecture, likely for URC)
 
-### Driver
+The DriveController class maintains necessary state for driving the rover to a target. It was originally implemented as a pure function, however, we found that certain desired enhancements made maintaining state necessary.
 
-The `Driver` class is an attribute of `Context` and is used to determine Twist commands to send the rover to a desired point while keeping track of and avoiding failure zones (See `FailureZone` description below). The `Driver` also includes a `PathPlanner` class that helps avoid these failure zones. There are three important methods in this class:
+### Interface
+The caller only needs to call two functions:
+* `get_drive_command(target_pos, rover_pose, completion_thresh, turn_in_place_thresh, in_odom, drive_back) -> Tuple[Twist, bool]`
+> This function returns a tuple of a Twist message and a boolean representing the necessary drive output and a completion status for driving the rover to a POINT (not a pose, i.e no rotation) given the rover's POSE (includes position and rotation). The completion thresh is a distance representing how close the rover needs to be to the target in TF units to consider itself done. The turn in place thresh represents an angle below which the rover will try to drive straight to the target and above which the rover will try to turn towards it. The in_odom and drive_back parameters are booleans representing whether we are moving in the odom frame and driving backwards respectively. See the below algorithm section to see how this function works.
+* `reset()`
+> This function resets the state variables listed below to their initial values.
+
+
+### Driver State:
+
+* `last_angular_error (Optional[float])` represents the angular error that was recorded at the most recent call to the get_drive_command function. It is initialized as None
+* `driver_state (DriveMode)` is an enum that is either DriveMode.STOPPED, DriveMode.TURN_IN_PLACE, or DriveMode.DRIVE_STRAIGHT. It is initialized as None. 
+
+### Driver Functions
 
 #### get_drive_command function
 
 The get_drive_command function is used by many states and its job is to determine the Twist command to send the rover to a desired point. It automatically traverses to intermediate targets if the straight-line path to the ultimate target crosses through one or more FailureZones (see FailureZone and PathPlanner documentation below). 
 
-Its signature is as follows: `def get_drive_command(target_pos: np.ndarray, rover_pose: SE3,
-                      completion_thresh: float, turn_in_place_thresh: float) -> Tuple[Twist, bool]:`
+Its signature is as follows: `def get_drive_command(
+        self: DriveController,
+        target_pos: np.ndarray,
+        rover_pose: SE3,
+        completion_thresh: float,
+        turn_in_place_thresh: float,
+        in_odom: bool = False,
+        drive_back: bool = False,
+    ) -> Tuple[Twist, bool]:`
 
 Inputs: 
 
 * The target position (a 3D position vector)
 * The Rovers pose as an SE3 object
 * A completion threshold (in meters)
-* A turn-in place threshold (representing the minimum dot-product between the rover's direction and the vector towards the target position)
+* A turn-in place threshold (representing the minimum angle between the rover's direction and the vector towards the target position allowed before we begin driving straight and outside of which we turn in place)
+* in_odom represents whether we are driving in the odom frame or not
+* drive_back represents whether we are driving backwards or not.
 
 Output:
 
 * A Twist message containing the desired command velocities for the left and right sides of the drivetrain
 * A boolean that is true if the drive is complete and false if it is not complete
 
-Summary of drive algorithm: The current drive algorithm is quite simple. At a high level, we start by turning to face the (potentially intermediate) target point and then drive straight towards it. This is implemented via calculating first whether we are within the tolerance of facing towards the target (and if we are we add an x component to the output vector) and then calculating a corrective turning factor based on our angular offset from our current direction vector and the vector facing towards the target. This will result in us either driving towards the target while trying to correct for any angular errors if we are within the dot-product tolerance or just simply turning in place until we are within the dot-product tolerance.
+Summary of [previous drive algorithm: The previous drive algorithm was quite simple. At a high level, we start by turning to face the (potentially intermediate) target point and then drive straight towards it. This is implemented via calculating first whether we are within the tolerance of facing towards the target (and if we are we add an x component to the output vector) and then calculating a corrective turning factor based on our angular offset from our current direction vector and the vector facing towards the target. This will result in us either driving towards the target while trying to correct for any angular errors if we are within the dot-product tolerance or just simply turning in place until we are within the dot-product tolerance.
 
-#### `add_failure_zone` function 
+However this basic algorithm is not quite enough to get the desired behavior in all cases. In testing we found that the rover tends to oscillate in some situations (namely - when we are driving in the odom frame) this is likely because of latency in the odom frame measurements. This latency is undesirable but some amount is unavoidable so we require workarounds to stop oscillations. The primary one that we settled on was using the intermediate value theorem (IVT). Basically, if the sign of our error changes, we know that we have passed through zero and can essentially just 'give up' right there. We use this for our angular error (which is where the oscillation was) if the sign of our angular error changes: we stop trying to turn in place (even if we are still outside the turn in place threshold).
 
-The `add_failure_zone` function adds a newly-detected failure zone to keep track of to the Driver's PathPlanner object. No output is returned. 
+This is the reason why the function was refactored into a class and the last angular error is maintained. But then why did we build a state machine? It seems like on a surface level this is not that hard of a change to make because we can just add an extra check to our existing logic for not turning anymore. However the problem comes when evaluating the logic for going from driving straight to turning in place. If we continue to use the previous logic of turning in place whenever the angular error is outside of the threshold you end up at exactly the same problem,the sequence of events is as follows: From iteration 1 to 2 you switch angular error signs and then use IVT to recognize that we have done so and start driving straight, the next iteration of the loop (iteration 3) the error is of the same sign as it was in the last one but still outside of turn_in_place_thresh thus we switch to turning in place and once again begin oscillating albeit this time with a iteration in between each swing. To prevent this, we can instead switch to turning_in_place only on the rising edge of the turning error. What this means is we only switch from driving straight to turning in place if the previous error was inside of the tolerance and the current error is outside of the tolerance, this prevents us from oscillating in the aforementioned case because in both cycle 2 and 3 we would have been outside of the tolerance and thus not hit the rising edge.
 
-Input: 
-- A `FailureZone` object to be added
+Here is a diagram showing various situations from time t to t+1 that are and are not rising edge triggers
+![image](https://user-images.githubusercontent.com/20312121/235793667-7607443d-1159-4064-ba41-debbc633723a.png)
 
-#### `add_post_as_failure_zone` function 
+All of this logic can be a bit dizzying, so we decided that it would be cleanest and easiest to understand if the drive code was refactored into a state machine. Below is a diagram of the state machine.
 
-The `add_post_as_failure_zone` function implements functionality to add a FailureZone corresponding to the position of a post to the Driver in order to avoid crashing into the post. 
+![image](https://user-images.githubusercontent.com/20312121/235794430-a31494f8-3e27-48ed-9a3e-0570626953e2.png)
 
-Input: 
-- A numpy array representing the position of the post (typically retrieved from `self.context.env.current_fid_pos()`)
+The logic in the code is written to follow the state machine diagram. At a high level the rover flows from being stopped until it has a target farther away then completion_distance to turning in place until it is either within angular tolerance or IVT, and then driving towards it until it arrives, with early escapes for arriving and disabling. The actual control logic remains as described above
 
-### FailureZones
-
-Failure zones are any area on the map that the rover should avoid in the future. They have a wide range of uses, from marking posts that the rover should not run into, to marking large areas where the rover should not go at all. Generally, the rover will drive on the edge of the failure zone, so failure zones should be created with some inherent padding. `FailureZone` objects can be added to the `Driver` as described above so that they are avoided in the future. A `FailureZone` is represented as a `Polygon` object (from the `shapely` library). `FailureZone` objects define the following methods:
-
-* `intersects(line: LineString)`: Returns true if and only if the given `LineString` object properly intersects (i.e. does not simply touch the boundary of) the underlying `Polygon` of the `FailureZone`
-
-* `get_vertices()`: Returns the four vertices of the axis-aligned bounding-box (AABB) that bounds this failure zone as a list of 4 `shapely` `Point` objects. These vertices are returned in clockwise order, starting from the lower-left vertex. 
-
-* `get_closest_vertex(point: Point)`: Returns the closest vertex to the given point as a `Point` object. 
-
-In general, unless working to change the FailureZone avoidance algorithm, other services should only need to instantiate FailureZone objects using Polygon objects and pass them to the Driver. 
-
-### PathPlanner (FailureZone Avoidance)
-
-The `PathPlanner` object implements the core logic for keeping track of and avoiding failure zones. A member of type `PathPlanner` is used by the `Driver` to calculate intermediate target points on track toward an ultimate target that will avoid driving through failure zones. The `PathPlanner` implements several functions that are used by the Driver:
-
-#### `add_failure_zone`
-
-Given a `FailureZone` object, this function adds it to the `PathPlanner` so that this failure zone is avoided in the future. 
-
-* Signature: `add_failure_zone(FailureZone fz) --> None` 
-
-#### `get_intermediate_target`
-
-Given source and destination `Point` objects, returns the current intermediate target for the rover to drive to. This intermediate target is based on the current path the rover is following, and the number of times `complete_intermediate_target` has been called. The path is recalculated only if (1) a new `FailureZone` is added or (2) the target changes from the most recent call to this function. 
-
-* Signature: `get_intermediate_target(Point src, Point target) --> Point:`
-
-#### `complete_intermediate_target`
-
-Mark the current intermediate target as completed, such that `get_intermediate_target()` returns the next target in the path the next time it is called.
-
-* Signature: `complete_intermediate_target(): --> None`
-
-#### `is_path_complete`
-
-Returns a boolean depending on whether the overall target has been marked as completed. This is entirely dependent on how many times `complete_intermediate_target` has been called on the current path. 
-
-* Signature: `is_path_complete(): --> Boolean`
-
-#### `generate_path`
-
-This function should not typically be called if the interface is used properly. This overrides the caching protocol of the PathPlanner and forcibly generates a new path. A scenario where this may be necessary is if the rover did not follow the previous path commands to the current target, so the source position passed to the `get_intermediate_target` cannot be ignored as it is not on the PathPlanner's path. Once this new path is generated, it can be accessed normally using `get_intermediate_target()` and `complete_intermediate_target()`. 
-
-* Signature: `generate_path(Point src, Point target): --> None`
-
-#### Avoidance Algorithm 
-
-The PathPlanner builds and maintains a "visibility_graph" such that all corners of the axis-aligned bounding boxes that represent failure zones are vertices in this graph. Two vertices have an edge between them if and only if the straight-line path between the two points does not pass through any FailureZone objects. Each edge also has a weight corresponding to the Euclidean distance between the two points. Then, notice that traversing the edges of the graph necessarily avoids entering any failure zones (even as the rover might drive on the edge of some of them). Furthermore, the distance of the path between any two vertices precisely corresponds to the real-life distance between them. 
-
-Then, when calculating a path between a source vertex $s$ and a destination vertex $t$, the PathPlanner simply adds these vertices to the visibility graph (the criteria for edges is the same) and finds the shortest path between them using Dijkstra's algorithm for finding single-source shortest paths (using the `Dijkstar` library). This necessarily finds a path avoiding any failure zones. 
-
-Note that Dijkstra's runs in approximately $O(n^2 \log{n})$ time, where $n$ is the number of failure zones. As this is somewhat costly to do every time `get_drive_command` is called, the PathPlanner only recalculates the path when the ultimate target changes or a new FailureZone is added. When a new path is calculated, the old source and target vertices are deleted from the graph. 
-
-If no path between source and target is found in the graph, this is handled slightly differently depending on the scenario:
-* If the source is in a failure zone but the target is not, the rover first drives to the nearest vertex of the bounding box of the failure zone, and then attempts to calculate a path from there to the target. If this succeeds, this path is used. If not, a straight-line path is used from source to target. 
-* Otherwise, a straight-line path is used from source to target. 
 
 ## Context, Rover, Environment, Course
 
@@ -404,3 +368,103 @@ Once exactly one (but not both) of the AR tags that comprise a gate have been id
 
 <img width="534" alt="PartialGate Diagram" src="https://user-images.githubusercontent.com/50927446/214980166-95085a2e-3f39-4dec-9f79-669b81aaa4ed.png">
 
+
+
+## Driver, FailureZones, and PathPlanner (Not merged/used yet)
+
+### Driver
+
+The `Driver` class is an attribute of `Context` and is used to determine Twist commands to send the rover to a desired point while keeping track of and avoiding failure zones (See `FailureZone` description below). The `Driver` also includes a `PathPlanner` class that helps avoid these failure zones. There are three important methods in this class:
+
+#### get_drive_command function
+
+The get_drive_command function is used by many states and its job is to determine the Twist command to send the rover to a desired point. It automatically traverses to intermediate targets if the straight-line path to the ultimate target crosses through one or more FailureZones (see FailureZone and PathPlanner documentation below). 
+
+Its signature is as follows: `def get_drive_command(target_pos: np.ndarray, rover_pose: SE3,
+                      completion_thresh: float, turn_in_place_thresh: float) -> Tuple[Twist, bool]:`
+
+Inputs: 
+
+* The target position (a 3D position vector)
+* The Rovers pose as an SE3 object
+* A completion threshold (in meters)
+* A turn-in place threshold (representing the minimum dot-product between the rover's direction and the vector towards the target position)
+
+Output:
+
+* A Twist message containing the desired command velocities for the left and right sides of the drivetrain
+* A boolean that is true if the drive is complete and false if it is not complete
+
+Summary of drive algorithm: The current drive algorithm is quite simple. At a high level, we start by turning to face the (potentially intermediate) target point and then drive straight towards it. This is implemented via calculating first whether we are within the tolerance of facing towards the target (and if we are we add an x component to the output vector) and then calculating a corrective turning factor based on our angular offset from our current direction vector and the vector facing towards the target. This will result in us either driving towards the target while trying to correct for any angular errors if we are within the dot-product tolerance or just simply turning in place until we are within the dot-product tolerance.
+
+#### `add_failure_zone` function 
+
+The `add_failure_zone` function adds a newly-detected failure zone to keep track of to the Driver's PathPlanner object. No output is returned. 
+
+Input: 
+- A `FailureZone` object to be added
+
+#### `add_post_as_failure_zone` function 
+
+The `add_post_as_failure_zone` function implements functionality to add a FailureZone corresponding to the position of a post to the Driver in order to avoid crashing into the post. 
+
+Input: 
+- A numpy array representing the position of the post (typically retrieved from `self.context.env.current_fid_pos()`)
+
+### FailureZones
+
+Failure zones are any area on the map that the rover should avoid in the future. They have a wide range of uses, from marking posts that the rover should not run into, to marking large areas where the rover should not go at all. Generally, the rover will drive on the edge of the failure zone, so failure zones should be created with some inherent padding. `FailureZone` objects can be added to the `Driver` as described above so that they are avoided in the future. A `FailureZone` is represented as a `Polygon` object (from the `shapely` library). `FailureZone` objects define the following methods:
+
+* `intersects(line: LineString)`: Returns true if and only if the given `LineString` object properly intersects (i.e. does not simply touch the boundary of) the underlying `Polygon` of the `FailureZone`
+
+* `get_vertices()`: Returns the four vertices of the axis-aligned bounding-box (AABB) that bounds this failure zone as a list of 4 `shapely` `Point` objects. These vertices are returned in clockwise order, starting from the lower-left vertex. 
+
+* `get_closest_vertex(point: Point)`: Returns the closest vertex to the given point as a `Point` object. 
+
+In general, unless working to change the FailureZone avoidance algorithm, other services should only need to instantiate FailureZone objects using Polygon objects and pass them to the Driver. 
+
+### PathPlanner (FailureZone Avoidance)
+
+The `PathPlanner` object implements the core logic for keeping track of and avoiding failure zones. A member of type `PathPlanner` is used by the `Driver` to calculate intermediate target points on track toward an ultimate target that will avoid driving through failure zones. The `PathPlanner` implements several functions that are used by the Driver:
+
+#### `add_failure_zone`
+
+Given a `FailureZone` object, this function adds it to the `PathPlanner` so that this failure zone is avoided in the future. 
+
+* Signature: `add_failure_zone(FailureZone fz) --> None` 
+
+#### `get_intermediate_target`
+
+Given source and destination `Point` objects, returns the current intermediate target for the rover to drive to. This intermediate target is based on the current path the rover is following, and the number of times `complete_intermediate_target` has been called. The path is recalculated only if (1) a new `FailureZone` is added or (2) the target changes from the most recent call to this function. 
+
+* Signature: `get_intermediate_target(Point src, Point target) --> Point:`
+
+#### `complete_intermediate_target`
+
+Mark the current intermediate target as completed, such that `get_intermediate_target()` returns the next target in the path the next time it is called.
+
+* Signature: `complete_intermediate_target(): --> None`
+
+#### `is_path_complete`
+
+Returns a boolean depending on whether the overall target has been marked as completed. This is entirely dependent on how many times `complete_intermediate_target` has been called on the current path. 
+
+* Signature: `is_path_complete(): --> Boolean`
+
+#### `generate_path`
+
+This function should not typically be called if the interface is used properly. This overrides the caching protocol of the PathPlanner and forcibly generates a new path. A scenario where this may be necessary is if the rover did not follow the previous path commands to the current target, so the source position passed to the `get_intermediate_target` cannot be ignored as it is not on the PathPlanner's path. Once this new path is generated, it can be accessed normally using `get_intermediate_target()` and `complete_intermediate_target()`. 
+
+* Signature: `generate_path(Point src, Point target): --> None`
+
+#### Avoidance Algorithm 
+
+The PathPlanner builds and maintains a "visibility_graph" such that all corners of the axis-aligned bounding boxes that represent failure zones are vertices in this graph. Two vertices have an edge between them if and only if the straight-line path between the two points does not pass through any FailureZone objects. Each edge also has a weight corresponding to the Euclidean distance between the two points. Then, notice that traversing the edges of the graph necessarily avoids entering any failure zones (even as the rover might drive on the edge of some of them). Furthermore, the distance of the path between any two vertices precisely corresponds to the real-life distance between them. 
+
+Then, when calculating a path between a source vertex $s$ and a destination vertex $t$, the PathPlanner simply adds these vertices to the visibility graph (the criteria for edges is the same) and finds the shortest path between them using Dijkstra's algorithm for finding single-source shortest paths (using the `Dijkstar` library). This necessarily finds a path avoiding any failure zones. 
+
+Note that Dijkstra's runs in approximately $O(n^2 \log{n})$ time, where $n$ is the number of failure zones. As this is somewhat costly to do every time `get_drive_command` is called, the PathPlanner only recalculates the path when the ultimate target changes or a new FailureZone is added. When a new path is calculated, the old source and target vertices are deleted from the graph. 
+
+If no path between source and target is found in the graph, this is handled slightly differently depending on the scenario:
+* If the source is in a failure zone but the target is not, the rover first drives to the nearest vertex of the bounding box of the failure zone, and then attempts to calculate a path from there to the target. If this succeeds, this path is used. If not, a straight-line path is used from source to target. 
+* Otherwise, a straight-line path is used from source to target. 
