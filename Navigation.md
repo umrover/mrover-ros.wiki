@@ -224,7 +224,7 @@ Here is a diagram showing various situations from time t to t+1 that are and are
 
 All of this logic can be a bit dizzying, so we decided that it would be cleanest and easiest to understand if the drive code was refactored into a state machine. Below is a diagram of the state machine.
 
-![image](https://user-images.githubusercontent.com/20312121/235794430-a31494f8-3e27-48ed-9a3e-0570626953e2.png)
+<img width="971" alt="image" src="https://user-images.githubusercontent.com/20312121/235797901-afda7bed-eb80-4c40-abb5-7f00bb2e1ab9.png">
 
 The logic in the code is written to follow the state machine diagram. At a high level the rover flows from being stopped until it has a target farther away then completion_distance to turning in place until it is either within angular tolerance or IVT, and then driving towards it until it arrives, with early escapes for arriving and disabling. The actual control logic remains as described above
 
