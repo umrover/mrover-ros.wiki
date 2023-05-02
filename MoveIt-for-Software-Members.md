@@ -132,3 +132,8 @@ joint_state_controller:
   <node name="controller_spawner" pkg="controller_manager" type="spawner" respawn="false"
     output="screen" args="gazebo_arm_controller "/>
 ```
+
+## Setup for Arm Operation
+
+Run `bash scripts/copy_arm_pkg.sh mrover_arm out` then `catkin build mrover_arm` then `rosdep install --from-paths src --ignore-src -r -y`
+Hopefully you can then run `roslaunch mrover arm_control.launch` as mentioned in the arm operator section.
