@@ -39,4 +39,4 @@ You should never make persistent changes with `ip` but if you need to: https://a
 
 If you want to temporarily change the IP of your laptop to be on the same network as one of the radios (e.g. radio is 10.2.0.1 so you want your IP to be 10.2.0.7), you can do the following:
 
-```sudo ip addr add dev enp0s31f6 10.2.0.7/24``
+```sudo ip addr add dev enp0s31f6 10.2.0.7/24```
