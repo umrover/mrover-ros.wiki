@@ -103,4 +103,4 @@ The USART on the Jetson Xavier NX is mapped to /dev/ttyTHS0 usually. Another ser
 
 To enable a particular device (e.g. /dev/ttyTHS0), first run `ls -l /dev/ttyTHS0`. If it says something like "root tty", then that means that it is currently in the tty group and you need to add it to the dialout group. Do this by running `sudo usermod -a -G tty $USER`.
 
-For both of the above affects to take place, you must reboot the Jetson.
+For both of the above to take place, you must reboot the Jetson.
