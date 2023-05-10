@@ -56,11 +56,12 @@ You can now run any graphical user interface on the pi through an SSH connection
 The Pi seems a bit finicky when trying to connect. If you want to connect to your phone's hotspot, edit /etc/wpa_supplicant/wpa_supplicant.conf as root (using sudo) and add a network to the list in the form:
 ```
 network={
-\tssid="<Hotspot name>"
-\tpsk="<Password>"
-\tkey_mgmt=WPA-PSK
+ ssid="<Hotspot name>"
+ psk="<Password>"
+ key_mgmt=WPA-PSK
 }
 ```
+with tabs to offset the three arguments inside network.
 
 # Notes
 The brushless program will log some errors at times warning about "Moteus Unpowered or Not Found". These are normal and caused by bad communication between the motei and controller. For other errors logged, see the fault descriptions in [Moteus Reference](https://github.com/mjbots/moteus/blob/main/docs/reference.md)
