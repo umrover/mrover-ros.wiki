@@ -49,7 +49,18 @@ X11 forwarding is an SSH protocol that allows a user to run graphical programs o
 2. Find the line that says `X11 forwarding` and uncomment it  
 3. Close out of the file and restart the ssh service with `sudo systemctl restart ssh`  
 
-You can now run any graphical user interface on the pi through an SSH connection.  
+You can now run any graphical user interface on the pi through an SSH connection.
+
+# Connecting to the Internet
+
+The Pi seems a bit finicky when trying to connect. If you want to connect to your phone's hotspot, edit /etc/wpa_supplicant/wpa_supplicant.conf as root (using sudo) and add a network to the list in the form:
+```
+network={
+\tssid="<Hotspot name>"
+\tpsk="<Password>"
+\tkey_mgmt=WPA-PSK
+}
+```
 
 # Notes
 The brushless program will log some errors at times warning about "Moteus Unpowered or Not Found". These are normal and caused by bad communication between the motei and controller. For other errors logged, see the fault descriptions in [Moteus Reference](https://github.com/mjbots/moteus/blob/main/docs/reference.md)
