@@ -114,6 +114,8 @@ For both of the above to take place, you must reboot the Jetson.
 
 ## Raman Forwarding Via Socat
 
+Install socat by running ```sudo apt install socat```
+
 Run the following:
 
 ```
