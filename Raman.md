@@ -61,6 +61,8 @@ Complete General Setup and en* sure the Nucleo is still plugged in
 
 ## Socat Transmission
 
+On the Jetson:
+
 Need to add the following to the 99-usb-serial.rules: 
 ```SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="374b", SYMLINK+="raman"```
 This makes it so that /dev/raman corresponds to the STM32F401
@@ -69,5 +71,11 @@ Make sure to run ```sudo apt install socat```
 
 On linux device with the STM32F401 Nucleo plugged in to USB, the following needs to be ran: 
 ```/usr/bin/socat tcp-listen:8888,reuseaddr,fork file:/dev/raman,nonblock,waitlock=/var/run/tty0.lock,b115200,raw,echo=0```
+
+You might need to run the following on the basestation:
+
+```
+socat tcp:10.0.0.2:8888 file:/dev/raman,nonblock,waitlock=/var/run/tty0.lock,b115200,raw,echo=0
+```
 
 
