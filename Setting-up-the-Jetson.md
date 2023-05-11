@@ -104,3 +104,22 @@ The USART on the Jetson Xavier NX is mapped to /dev/ttyTHS0 usually. Another ser
 To enable a particular device (e.g. /dev/ttyTHS0), first run `ls -l /dev/ttyTHS0`. If it says something like "root tty", then that means that it is currently in the tty group and you need to add it to the dialout group. Do this by running `sudo usermod -a -G tty $USER`.
 
 For both of the above to take place, you must reboot the Jetson.
+
+## Raman Forwarding Via Socat
+
+Run the following:
+
+```
+roscd mrover
+sudo cp system_services/rover-jetson-raman.service /etc/systemd/system
+sudo systemctl daemon-reload
+sudo systemctl enable rover-jetson-raman.service
+```
+
+You may also need to run the following:
+```
+sudo systemctl daemon-reload
+sudo systemctl start rover-jetson-raman.service
+sudo systemctl restart rover-jetson-raman.service
+```
+
