@@ -41,5 +41,22 @@ sudo systemctl restart rover-base-station-gstreamer-2.service
 sudo systemctl restart rover-base-station-gstreamer-3.service
 ```
 
+# Science Laptop and Raman
+
+```
+roscd mrover
+sudo cp system_services/rover-science-laptop-raman.service /etc/systemd/system
+sudo systemctl daemon-reload
+sudo systemctl enable rover-science-laptop-raman.service
+```
+
+Also just run
+
+```
+sudo systemctl daemon-reload
+sudo systemctl start rover-science-laptop-raman.service
+sudo systemctl restart rover-science-laptop-raman.service
+```
+
 # Network 
 See https://github.com/umrover/mrover-ros/wiki/Setting-up-static-IPs
