@@ -30,7 +30,14 @@ sudo bash -c "curl https://cdn.odriverobotics.com/files/odrive-udev-rules.rules 
 
 ## USB Dev Rules
 
-Our system's custom usb dev rules are located in roles/jetson_service/files/99-usb-serial.rules. To add a new one plug in your usb device and type:
+Pretty sure you should run the following:
+```
+roscd mrover
+sudo cp scripts/99-usb-serial.rules /etc/udev/rules.d/
+```
+You will need to reboot for this to take place.
+
+Our system's custom usb dev rules are located in scripts/99-usb-serial.rules. To add a new one plug in your usb device and type:
 ```bash
 sudo lsusb -v | grep 'idVendor\|idProduct\|iProduct\|iSerial'
 ```
