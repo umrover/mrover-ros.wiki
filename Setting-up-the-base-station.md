@@ -58,5 +58,7 @@ sudo systemctl start rover-science-laptop-raman.service
 sudo systemctl restart rover-science-laptop-raman.service
 ```
 
+Finally, run ```sudo python3 ~/pyCCDGUI/pyCCDGUI.py``` (depends on where you downloaded pyCCDGUI. Make sure to open the Raman wiki page for details).
+
 # Network 
 See https://github.com/umrover/mrover-ros/wiki/Setting-up-static-IPs
