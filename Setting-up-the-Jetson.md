@@ -22,12 +22,6 @@ It is recommended to add 10.0.0.7/8 before adding 10.1.0.7/8.
 
 For example, one might run `sudo ip address add 10.0.0.7/8 dev enp44s0`.
 
-```
-sudo apt install python3 python3-pip
-pip3 install --upgrade odrive
-sudo bash -c "curl https://cdn.odriverobotics.com/files/odrive-udev-rules.rules > /etc/udev/rules.d/91-odrive.rules && udevadm control --reload-rules && udevadm trigger"
-```
-
 ## USB Dev Rules
 
 Pretty sure you should run the following:
