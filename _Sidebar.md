@@ -43,6 +43,8 @@
 
 [Electrical System Overview](Electrical-System-Overview)
 
+[Rover Operating Manual](Rover-Operating-Manual)
+
 [Science](Science)
 
 [Cameras](Cameras)
