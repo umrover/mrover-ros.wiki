@@ -41,6 +41,8 @@
 #### ESW
 [ESW Overview](ESW-Overview)
 
+[Electrical System Overview](Electrical-System-Overview)
+
 [Science](Science)
 
 [Cameras](Cameras)
