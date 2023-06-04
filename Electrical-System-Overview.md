@@ -5,7 +5,7 @@ Below is the electrical system information for the 2023 rover Dahlia.
 
 ---
 
-# EBox
+## EBox
 
 Our rover uses one 40 V Li-ion battery to power on the entire rover. The battery voltage goes into a power distribution board (PDB) PCB. Multiple converters on the PDB drop the voltage levels into other voltage lines (3.3V, 5V, 12V, and 36V). We also have an 24V converter that is separate from the PDB.
 
@@ -25,7 +25,15 @@ The Arduino Uno used as a UART to I2C bridge is used to convert serial messages 
 
 ---
 
-# Drive
+## Drive
+
+Because there are 6 wheels, we have 6 brushless motor controllers (moteus) placed beside each wheel to control it. Each moteus takes 36V. The three moteus on the left suspension are on one CAN bus while the other three moteus on the right suspension are on one CAN bus.
+
+---
+
+## Arm
+
+Only joints C, D, and E use brushless motors (everything else uses brushed motors). Each moteus takes 24V. All of the moteus are on one CAN bus, separate from the CAN buses on the drive system.
 
 
 
