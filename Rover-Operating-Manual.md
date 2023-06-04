@@ -38,6 +38,8 @@ Below are the primary steps you need to take before turning on the rover.
 * Open firefox and open “localhost:8080” and then click on any of the GUIs.
 * You should now be able to control the rover using the joystick. You can use the xbox controller if you enable open-loop on the arm.
 * You would likely want to calibrate the IMU depending on the mission you are in. In most GUIs (all except for equipment servicing), there is a IMU calibration status indicator. Refer to the [IMU calibration guide](https://github.com/umrover/mrover-ros/wiki/How-to-Calibrate-the-IMU) for more information on how to interpret this information.
+* If you want to operate the arm, don't forget to enable open-loop.
+* Feel free to rename cameras and/or add/drop waypoints if needed/applicable.
 * When you’re done, kill the program on the jetson terminal by running ctrl+c. Then safely turn off the Jetson by running “sudo poweroff”.
 * Open the EBox and wait up to a minute for the Jetson to turn off (the green LED should stop lighting up). Then you can power off the rover using the E-Stop.
 
