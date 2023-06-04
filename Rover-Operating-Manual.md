@@ -1,5 +1,6 @@
-Software Rover Operating Manual BRIEF (last updated 5/24)
-See below for the Software Rover Operating Manual with IMAGES (removed since outdated)
+# Software Rover Operating Manual BRIEF
+
+Below are the primary steps you need to take before turning on the rover.
 
 1. Plug in all connections for the rover then turn it on.
 2. On the base station, plug in all the connections (ethernet, xbox, joystick, charger)
