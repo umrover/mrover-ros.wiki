@@ -33,7 +33,7 @@ Because there are 6 wheels, we have 6 brushless motor controllers (moteus) place
 
 ## Arm
 
-Only joints C, D, and E use brushless motors (everything else uses brushed motors). Each moteus takes 24V. All of the moteus are on one CAN bus, separate from the CAN buses on the drive system.
+Only joints C, D, and E use brushless motors (everything else uses brushed motors). Each moteus takes 36V. All of the moteus are on one CAN bus, separate from the CAN buses on the drive system.
 
 
 
