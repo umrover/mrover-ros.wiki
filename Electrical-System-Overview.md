@@ -7,7 +7,7 @@ Below is the electrical system information for the 2023 rover Dahlia.
 
 ## EBox
 
-Our rover uses one 40 V Li-ion battery to power on the entire rover. The battery voltage goes into a power distribution board (PDB) PCB. Multiple converters on the PDB drop the voltage levels into other voltage lines (3.3V, 5V, 12V, and 36V). We also have an 24V converter that is separate from the PDB.
+Our rover uses one 40 V Li-ion battery to power on the entire rover. The battery voltage goes into a power distribution board (PDB) PCB. Multiple converters on the PDB drop the voltage levels into other voltage lines (3.3V, 5V, and 12V). We also have an 24V converter that is separate from the PDB.
 
 There is an MCU board. This board takes in 12V as an input. It has 3 MCUs (the STM32 MCU): 2 of them are used for controlling brushed motors (communicating with the Arduino Uno UART to I2C bridge via I2C) and 1 of them is used for controlling science operations and controlling MOSFETs (communicating via UART). There are various MOSFETs on the MCU board.
 
