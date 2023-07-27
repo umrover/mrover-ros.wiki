@@ -4,7 +4,7 @@ Mobile Atlas Creator is a tool used to download the tiles from a map tile API. I
 
 ## Installing MOBAC
 
-MOBAC is can be downloaded [here](https://mobac.sourceforge.io/), the install is portable, meaning that all you have to do is click the download button and extract it to a folder somewhere
+MOBAC can be downloaded [here](https://mobac.sourceforge.io/), the install is portable, meaning that all you have to do is click the download button and extract it to a folder somewhere
 
 ## Google Maps XML
 
