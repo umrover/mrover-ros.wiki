@@ -88,4 +88,4 @@ With this change you have successfully set up the Base Station GUI map to be use
 
 # S3 Storage
 There exists an AWS S3 bucket that we used in the past to store the offline map. This has not been utilized in some time, but if you would like to use it to store your offline map tile store (so that we don't further push our google drive limit), reach out to any of the software 
-leads to log into our team AWS account. If you map store is in the bucket it can be downloaded and automatically extracted to the static/map directory by running src/teleop/download_map/download_map.py after inputting our AWS keys to the json that the script automatically creates for you.
+leads to log into our team AWS account. If your map store is in the bucket it can be downloaded and automatically extracted to the static/map directory by running src/teleop/download_map/download_map.py after inputting our AWS keys to the json that the script automatically creates for you.
