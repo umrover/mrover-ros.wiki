@@ -1,10 +1,10 @@
 # Mobile Atlas Creator (MOBAC)
 
-Mobile Atlas Creator is a tool used to download the tiles from a map tile API. In our case, we will attempt to download the tiles of the google maps satellite view map.\
+Mobile Atlas Creator is a tool used to download the tiles from a map tile API. In our case, we will attempt to download the tiles of the google maps satellite view map.
 
 ## Installing MOBAC
 
-MOBAC can be downloaded [here](https://mobac.sourceforge.io/), the install is portable, meaning that all you have to do is click the download button and extract it to a folder somewhere
+MOBAC can be downloaded [here](https://mobac.sourceforge.io/), the install is portable, meaning that all you have to do is click the download button and extract it to a folder somewhere to "install" it.
 
 ## Google Maps XML
 
@@ -51,7 +51,7 @@ Now that your map source is configured, it is time to open MOBAC. This can be do
 
 ![image](https://github.com/umrover/mrover-ros/assets/71604997/b01eb37a-2c12-4288-8204-86df68979b03)
 
-In the top left is your selection for which map tile API you would like to download from. Zoom levels is which zoom levels of tiles you would like to download and also shows you how many individuals tiles (downloaded as .png images) will be used for your tile store. Also note that zoom levels are in ascending order, meaning that 19 is the zoom level that is the furthest zoomed in. Atlas content displays the current atlases that you will be creating. At the bottom left there is the "Create Atlas" button, which will allow you to download the selected area on the map.
+In the top left is your selection for which map tile API you would like to download from select the "Google-hybridni-256" option that you just created the config for. Zoom levels is used to selected which zoom levels of tiles you would like to download and also shows you how many individuals tiles (downloaded as .png images) will be used for your tile store. Also note that zoom levels are in ascending order, meaning that 19 is the zoom level that is the furthest zoomed in. Atlas content displays the current atlases that you will be creating. At the bottom left there is the "Create Atlas" button, which will allow you to download the selected area on the map.
 
 You can navigate the map by right clicking and dragging, and using the zoom bar in the top left of the map to adjust which tile zoom level you are viewing.
 
