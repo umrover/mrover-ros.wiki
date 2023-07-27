@@ -85,3 +85,7 @@ const offlineTileOptions = {
 In this case, if zoom level 16 were the most detailed we were to have downloaded this tells leaflet that after zoom level 16 it will zoom further into the level 16 zoom tiles instead of trying to find more detailed tiles if the zoom is increased.
 
 With this change you have successfully set up the Base Station GUI map to be used without an internet connection! Just uncheck the online map box on any of the GUIs to test it out.
+
+# S3 Storage
+There exists an AWS S3 bucket that we used in the past to store the offline map. This has not been utilized in some time, but if you would like to use it to store your offline map tile store (so that we don't further push our google drive limit), reach out to any of the software 
+leads to log into our team AWS account. If you map store is in the bucket it can be downloaded and automatically extracted to the static/map directory by running src/teleop/download_map/download_map.py after inputting our AWS keys to the json that the script automatically creates for you.
