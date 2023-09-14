@@ -69,3 +69,5 @@ And restart the VM:
 17) After installing packages (100%), run `sudo reboot` in the terminal space at the bottom of the screen
 18) Login
 19) Livepath: don’t need to set up, Next. Help improve Ubuntu: pick then click next. Privacy: Next. Done
+
+Finally go to https://github.com/umrover/mrover-ros/wiki/2.-Install-ROS to Set Up Your SSH Key, Install ROS Natively, Update Dependencies, and Setup MRover codebase.
