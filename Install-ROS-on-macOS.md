@@ -4,7 +4,7 @@ Although not officially supported, running a virtual machine with VMWare Fusion 
 
 Download Ubuntu server ISO here:
 
-(M1, choose 64-bit ARM server) https://cdimage.ubuntu.com/releases/focal/release/
+(M1 or M2, choose 64-bit ARM server) https://cdimage.ubuntu.com/releases/focal/release/
 
 (Intel, choose 64-bit AMD64 server) https://releases.ubuntu.com/focal/
 
