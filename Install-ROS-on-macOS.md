@@ -15,7 +15,8 @@ Download Ubuntu server ISO here:
 3) Visit this link and make sure you are still logged into your account. Request a license for VMWare Fusion Pro (version 13.x as of writing): https://itacademy.vmware.com/catalog?pagename=Software-Licenses-Repository (up to 12 hours wait)
 4) Download VMWare Fusion **Pro** from https://www.vmware.com/products/fusion/fusion-evaluation.html and install it
 5) Install the downloaded OS from the .iso file
-6) ADVANCED: Enable "Accelerate 3D Graphis" under "Settings > Display" for the VM. In the VM install the latest Mesa drivers `sudo add-apt-repository ppa:kisak/kisak-mesa && sudo apt update && sudo apt upgrade`. Also install the latest Linux kernel `sudo add-apt-repository ppa:cappelikan/ppa && sudo apt update && sudo apt install mainline`. Kernel version `6.2.11` worked as of writing this. Note the header apt package may fail to install but that is okay.
+6) Move on to UTM and VMWare section below
+7) ADVANCED: Enable "Accelerate 3D Graphis" under "Settings > Display" for the VM. In the VM install the latest Mesa drivers `sudo add-apt-repository ppa:kisak/kisak-mesa && sudo apt update && sudo apt upgrade`. Also install the latest Linux kernel `sudo add-apt-repository ppa:cappelikan/ppa && sudo apt update && sudo apt install mainline`. Kernel version `6.2.11` worked as of writing this. Note the header apt package may fail to install but that is okay.
 
 ### UTM (second open source option)
 
@@ -27,22 +28,23 @@ Download Ubuntu server ISO here:
 6) On the storage page, set to 64GB, but if your computer doesn't have that much empty storage, set to at least 32GB. Continue
 7) Shared Directory: Continue
 8) Summary: Save
+9) Move on to UTM and VMWare section below
 
 ### UTM and VMWare
-9) Launch the VM (click play button) and let ubuntu server install
-10) Enter for install
-11) Continue without updating
-12) Select keyboard is English: Done
-13) Network connections: Done
-14) Configure proxy: Done
-15) Configure Ubuntu archive mirror: Done
-16) Guided storage configuration: [X] Use entire disk and [X] Set up this disk as LVM group, arrow down to done
-17) Storage configuration: Done. Confirm destructive action: Continue
-18) Profile setup: Names can be whatever you want, but make sure you remember both the username and password. Done
-19) SSH Setup: don't need to install now. Done.
-20) Featured Server Snaps: don’t need to select any, can install later if needed. Done
-21) Wait for “subiquity/Late/run” then arrow down to Reboot Now
-22) If you boot to a blinking cursor and you are using UTM, shut down the VM, go to settings (three lines with circles in top right after clicking on your virtual machine), find the USB disk drive, and delete it. Save. Then start the VM again
+1) Launch the VM (click play button) and let ubuntu server install
+2) Enter for install
+3) Continue without updating
+4) Select keyboard is English: Done
+5) Network connections: Done
+6) Configure proxy: Done
+7) Configure Ubuntu archive mirror: Done
+8) Guided storage configuration: [X] Use entire disk and [X] Set up this disk as LVM group, arrow down to done
+9) Storage configuration: Done. Confirm destructive action: Continue
+10) Profile setup: Names can be whatever you want, but make sure you remember both the username and password. Done
+11) SSH Setup: don't need to install now. Done.
+12) Featured Server Snaps: don’t need to select any, can install later if needed. Done
+13) Wait for “subiquity/Late/run” then arrow down to Reboot Now
+14) If you boot to a blinking cursor and you are using UTM, shut down the VM, go to settings (three lines with circles in top right after clicking on your virtual machine), find the USB disk drive, and delete it. Save. Then start the VM again
 
 If you are using VMWare and you get stuck on this page:
 <br/>                         
@@ -62,8 +64,8 @@ And restart the VM:
 <img width="627" alt="Screen Shot 2023-09-14 at 12 50 42 PM" src="https://github.com/umrover/mrover-ros/assets/91025934/86457827-eac0-428b-a618-be7030ee66bd">
 <br/>
 
-23) Enter username, then password (set during profile setup)
-24) Run `sudo apt update && sudo apt install tasksel && sudo tasksel install ubuntu-desktop` to install GNOME (the display manager)
-25) After installing packages (100%), run `sudo reboot` in the terminal space at the bottom of the screen
-26) Login
-26) Livepath: don’t need to set up, Next. Help improve Ubuntu: pick then click next. Privacy: Next. Done
+15) Enter username, then password (set during profile setup)
+16) Run `sudo apt update && sudo apt install tasksel && sudo tasksel install ubuntu-desktop` to install GNOME (the display manager)
+17) After installing packages (100%), run `sudo reboot` in the terminal space at the bottom of the screen
+18) Login
+19) Livepath: don’t need to set up, Next. Help improve Ubuntu: pick then click next. Privacy: Next. Done
