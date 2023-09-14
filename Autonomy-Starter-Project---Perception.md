@@ -32,9 +32,9 @@ You will want to use the [`cv::aruco::detectMarkers`](https://docs.opencv.org/4.
 
 Make sure to also fill in `Perception::getClosenessMetricFromTagCorners` and `Perception::getCenterFromTagCorners`. You should use these in the `Perception::findTagsInImage`.
 
-Implementing these two functions will require some thought and we will not provide a way to do it. Discuss with your partners or others about how to solve both. `xTagCenterPixel` and `yTagCenterPixel` can be thought of as the center of the four corners of the tags, which you have access to via `std::vector<cv::Point2f>`. Note the types carefully! It is worth reading them in `perception.hpp`. For closeness metric, you only need an approximation. It will be used to drive towards the tag and stop within a distance. Be creative!
+Implementing these two functions will require some thought and we will not provide a way to do it. Discuss with your partners or others about how to solve both. `xTagCenterPixel` and `yTagCenterPixel` can be thought of as the center of the four corners of the tags, which you have access to via `std::vector<cv::Point2f>`. Note the types carefully! It is worth reading them in `perception.hpp`. For closeness metric, you only need an approximation. It will be used to drive towards the tag and stop within a distance. Consider how you as a human would estimate how far something is from you using your eyes. How would you approximate how far the vehicles in the image below are from you? How do you know they are different distances away? Be creative!
 
-Consider reading the [contour features page](https://docs.opencv.org/4.2.0/dd/d49/tutorial_py_contour_features.html) in OpenCV to gather some ideas.
+![Cars on a road](https://upload.wikimedia.org/wikipedia/commons/9/9a/Depth_cues_1.png)
 
 ### Selecting the Center-most Tag
 
