@@ -27,6 +27,8 @@ Download Ubuntu server ISO here:
 6) On the storage page, set to 64GB, but if your computer doesn't have that much empty storage, set to at least 32GB. Continue
 7) Shared Directory: Continue
 8) Summary: Save
+
+### UTM and VMWare
 9) Launch the VM (click play button) and let ubuntu server install
 10) Enter for install
 11) Continue without updating
@@ -40,7 +42,26 @@ Download Ubuntu server ISO here:
 19) SSH Setup: don't need to install now. Done.
 20) Featured Server Snaps: don’t need to select any, can install later if needed. Done
 21) Wait for “subiquity/Late/run” then arrow down to Reboot Now
-22) If you boot to a blinking cursor, shut down the VM, go to settings (three lines with circles in top right after clicking on your virtual machine), find the USB disk drive, and delete it. Save. Then start the VM again
+22) If you boot to a blinking cursor and you are using UTM, shut down the VM, go to settings (three lines with circles in top right after clicking on your virtual machine), find the USB disk drive, and delete it. Save. Then start the VM again
+
+If you are using VMWare and you get stuck on this page:
+<br/>                         
+<img width="576" alt="image" src="https://github.com/umrover/mrover-ros/assets/91025934/e1ea0601-e4b8-4fab-9a30-672559b8683c">
+<br/>
+<br/>
+Click on the settings:
+<br/>
+<img width="322" alt="Screen Shot 2023-09-14 at 12 51 10 PM" src="https://github.com/umrover/mrover-ros/assets/91025934/f7bec185-9dc7-4626-93a9-b29f95a1ed7f"> 
+<br/>        
+Open starter disk:
+<br/>
+<img width="629" alt="Screen Shot 2023-09-14 at 12 50 36 PM" src="https://github.com/umrover/mrover-ros/assets/91025934/b268a830-c8fe-4f59-9778-88b4e9621646">  
+<br/>                
+And restart the VM:
+<br/>
+<img width="627" alt="Screen Shot 2023-09-14 at 12 50 42 PM" src="https://github.com/umrover/mrover-ros/assets/91025934/86457827-eac0-428b-a618-be7030ee66bd">
+<br/>
+
 23) Enter username, then password (set during profile setup)
 24) Run `sudo apt update && sudo apt install tasksel && sudo tasksel install ubuntu-desktop` to install GNOME (the display manager)
 25) After installing packages (100%), run `sudo reboot` in the terminal space at the bottom of the screen
