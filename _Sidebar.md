@@ -52,14 +52,16 @@
 [Brushless Motors](Brushless-Motors)
 
 [Brushed Motors](Brushed-Motors)
-##### Planning
-[Brushed Motors Planning](Brushed-Motors-Planning)
 
 [Raman](Raman)
 
 [ESW Starter Project](ESW-Starter-Project)
 
 [Raspberry Pi OS 64-bit Buster | MRover Setup](Raspberry-Pi-OS-64-bit-Buster-%7C-MRover-Setup)
+
+##### F23/W24 Planning
+
+    [Brushed Motors Planning](Brushed-Motors-Planning)
 
 #### Teleop
 [Teleop Overview](Teleop-Overview)
