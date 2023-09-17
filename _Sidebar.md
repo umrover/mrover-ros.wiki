@@ -52,6 +52,8 @@
 [Brushless Motors](Brushless-Motors)
 
 [Brushed Motors](Brushed-Motors)
+##### Planning
+[Brushed Motors Planning](Brushed-Motors-Planning)
 
 [Raman](Raman)
 
