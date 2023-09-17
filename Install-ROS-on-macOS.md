@@ -15,8 +15,20 @@ Download Ubuntu server ISO here:
 3) Visit this link and make sure you are still logged into your account. Request a license for VMWare Fusion Pro (version 13.x as of writing): https://itacademy.vmware.com/catalog?pagename=Software-Licenses-Repository (up to 12 hours wait)
 4) Download VMWare Fusion **Pro** from https://www.vmware.com/products/fusion/fusion-evaluation.html and install it
 5) Install the downloaded OS from the .iso file
-6) Move on to UTM and VMWare section below
-7) ADVANCED: Enable "Accelerate 3D Graphis" under "Settings > Display" for the VM. In the VM install the latest Mesa drivers `sudo add-apt-repository ppa:kisak/kisak-mesa && sudo apt update && sudo apt upgrade`. Also install the latest Linux kernel `sudo add-apt-repository ppa:cappelikan/ppa && sudo apt update && sudo apt install mainline`. Kernel version `6.2.11` worked as of writing this. Note the header apt package may fail to install but that is okay.
+6) Configure the memory and hard disk (allocate as much RAM as you can based on your computer's limits for memory. For hard disk, we recommend at least 64GB for disk storage but if you can't 32GB should be fine). 
+On this page, click on customize settings
+<br/>
+<img width="500" alt="Screen Shot 2023-09-17 at 12 18 22 PM" src="https://github.com/umrover/mrover-ros/assets/91025934/eef19187-2548-4478-8b4c-d800d8985f46">
+<br/>
+<br/>
+Then customize memory and hard disk in these locations:
+<br/>
+<br/>
+<img width="500" alt="Screen Shot 2023-09-17 at 11 52 16 AM" src="https://github.com/umrover/mrover-ros/assets/91025934/061406c6-c719-4c8d-b24d-8f1a23dc1569">
+
+
+7) Move on to UTM and VMWare section below
+8) ADVANCED: Enable "Accelerate 3D Graphis" under "Settings > Display" for the VM. In the VM install the latest Mesa drivers `sudo add-apt-repository ppa:kisak/kisak-mesa && sudo apt update && sudo apt upgrade`. Also install the latest Linux kernel `sudo add-apt-repository ppa:cappelikan/ppa && sudo apt update && sudo apt install mainline`. Kernel version `6.2.11` worked as of writing this. Note the header apt package may fail to install but that is okay.
 
 ### UTM (second open source option)
 
