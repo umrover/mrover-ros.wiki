@@ -81,5 +81,25 @@ And restart the VM:
 17) After installing packages (100%), run `sudo reboot` in the terminal space at the bottom of the screen
 18) Login
 19) Livepath: don’t need to set up, Next. Help improve Ubuntu: pick then click next. Privacy: Next. Done
-
-Finally go to https://github.com/umrover/mrover-ros/wiki/2.-Install-ROS to Set Up Your SSH Key, Install ROS Natively, Update Dependencies, and Setup MRover codebase.
+20) Power off the VM:
+<img width="600" alt="Screenshot 2023-09-17 at 10 42 23 PM" src="https://github.com/umrover/mrover-ros/assets/101608185/171fcb16-cc0d-4827-be09-c1ad7530651f">
+<br/>
+<br/>
+Click on the settings:
+<br/>
+<img width="322" alt="Screen Shot 2023-09-14 at 12 51 10 PM" src="https://github.com/umrover/mrover-ros/assets/91025934/f7bec185-9dc7-4626-93a9-b29f95a1ed7f"> 
+<br/> 
+<br/>
+Open CD/DVD (SATA):
+<br/>
+<img width="600" alt="Screenshot 2023-09-17 at 10 42 43 PM" src="https://github.com/umrover/mrover-ros/assets/101608185/78068b82-9cf6-477e-b99c-683dd51b42e0">
+<br/>
+<br/>
+Make sure "Connect CD/DVD Drive" is not checked:
+<br/>
+<img width="600" alt="Screenshot 2023-09-17 at 10 42 52 PM" src="https://github.com/umrover/mrover-ros/assets/101608185/d94c7b2a-2f58-4c14-8a7e-baf4d9e284eb">
+<br/>
+<br/>
+21. Press the play button and login back into the VM
+<br/>
+22. Finally go to https://github.com/umrover/mrover-ros/wiki/2.-Install-ROS to Set Up Your SSH Key, Install ROS Natively, Update Dependencies, and Setup MRover codebase
