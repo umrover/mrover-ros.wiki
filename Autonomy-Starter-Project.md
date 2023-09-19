@@ -74,7 +74,7 @@ Now that you have your data, you need to use it to figure out where the rover is
 ![image](https://user-images.githubusercontent.com/32557768/187351874-6eb6fe51-17bd-49cd-bf08-f6d99abbad5e.png)
 
 For this to work, we will need to define a point on the earth in (latitude, longitude) coordinates where the center of our tangent plane will be; this point will be called the reference point. As long as this reference point is 
-close (within a few hundred miles probably) to where the rover is going to be, this tangent plane will be a pretty good approximation. For this project we will simulate the rover as driving near ann arbor, so you will use reference coordinates of `latitude = 42.2, longitude = -83.7`. 
+close (within a few hundred miles probably) to where the rover is going to be, this tangent plane will be a pretty good approximation. For this project we will simulate the rover as driving near ann arbor. Use the reference latitude and longitude found in `mrover/rover_description/rover_gazebo_plugins.xacro`
 
 ![image](https://user-images.githubusercontent.com/32557768/189253869-78c9585a-86ec-479f-8043-85bd5a9590ef.png)
 
