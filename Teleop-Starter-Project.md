@@ -4,7 +4,11 @@ This project will involve the creation of a drive control test bench, in which y
 In this tutorial any code that is surrounded by \*asteriks\* is code that you are meant to add to the project in a certain spot. Please make sure you understand what you are adding when you add it and ask questions as you go. This project is solely for your learning so take as much time as you need to understand what is actually happening as you go through it.
 
 # Getting Started
-First, checkout a new branch to work on:
+First, checkout a the branch that has the starter project code: 
+```bash
+git checkout tjn/teleop-starter
+```
+Then checkout a new branch to work on:
 ```bash
 git checkout -b <your initials>/starter-project
 example: git checkout -b jnn/starter-project
