@@ -4,25 +4,36 @@ The embedded software team of MRover (ESW) writes the driver code that allows th
 
 This page will list all the systems that the ESW sub-team must write code for. If you are interested in helping out or in any of these systems or offering suggestions for improvement, please reach out! You can do this via by sending a message on Slack or by submitting a GitHub issue ticket.
 
-If you want to jump straight into the starter project, click [here](https://github.com/umrover/mrover-ros/wiki/ESW-Starter-Project).
+The steps for onboarding are listed below in the separate section.
 
-A lot of the driver code can be found in the [embedded-testbench](https://github.com/umrover/embedded-testbench) repository.
-
-Wiki has been updated as of April 14, 2023.
+Wiki has been updated as of September 20, 2023.
 
 ## Quick Summary of Systems
 
 Brushless motors (for the drive system and parts of the arm) are driven by moteus brushless motor controllers.
 
-Brushed motors (for parts of the arm, the ISH system, the SA system, and the mast gimbal) are driven by two STM32 chips located on the MCU board (one of our custom PCBs).
+Brushed motors (for parts of the arm, the ISH system, the SA system, and the mast gimbal) are driven by STM32 chips. We are currently developing custom brushed motor controller PCBs.
 
-The science system is primarily controlled by a different STM32 chip also located on the MCU board.
+The science system is primarily controlled by a different STM32 chip. We are currently developing a custom science board PCB.
 
 The camera system is run on the Jetson to stream camera feed.
 
 ## System Block Diagram
 
-Below is a system block diagram. In includes systems such as the brushless motors (moteus), brushed motors, science, and camera systems.
+Below is an OUTDATED system block diagram (this was for Dahlia, the 2022-2023 rover). It includes systems such as the brushless motors (moteus), brushed motors, science, and camera systems.
 
 ![ESW System 2023 drawio](https://user-images.githubusercontent.com/71603173/232123443-c7f17ebb-9b77-43d4-bc94-eca1750b5d6c.png)
+
+## Onboarding
+
+Below are the all the things you need to do for onboarding (Steps 1-2 are independent of 3-7)
+
+1. [Install Ubuntu OS](https://github.com/umrover/mrover-ros/wiki/2.-Install-ROS)
+2. [Install ROS on Ubuntu](https://github.com/umrover/mrover-ros/wiki/2.-Install-ROS)
+3. [Install Cube IDE for STM32 (on desired OS, doesn't have to be on Ubuntu)](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Cube-IDE-Install-Guide)
+4. [Do STM32 New Project tutorial](https://github.com/umrover/embedded-testbench/wiki/Cube-IDE-New-Project-Guide)
+5. [Do STM32 LED tutorial](https://github.com/umrover/embedded-testbench/wiki/Nucleo-LED-Starter-Project)
+6. [Do STM32 servo tutorial](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Servo-Starter-Project)
+7. [Do STM32 accelerometer tutorial](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Accel-Starter-Project)
+8. Finished!
 
