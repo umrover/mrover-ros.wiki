@@ -215,7 +215,6 @@ beforeUnmount: function () {
 
 methods: {
   *sendToROS(msg) {
-    msg.type = "joystick_update";
     this.socket.send(JSON.stringify(msg));
   }*
 },
@@ -225,6 +224,7 @@ created: function () {
 ...
 
             const joystickData = {
+              'type': 'joystick',
               'forward_back': this.linear,
               'left_right': this.rotational,
             }
@@ -247,62 +247,38 @@ import rospy
 from mrover.msg import Joystick
 
 class GUIConsumer(JsonWebsocketConsumer):
-    def connect(self):
-        self.room_name = 'drive-controls'
 
-        # Join room group
-        self.channel_layer.group_add(
-            self.room_name,
-            self.channel_name
-        )
+    def connect(self):
         self.accept()
 
     def disconnect(self, close_code):
-        # Leave room group
-        self.channel_layer.group_discard(
-            self.room_name,
-            self.channel_name
-        )
-        # what is the channel_layer
         self.sub.unregister()
 
     def receive(self, text_data):
         """
         Receive message from WebSocket.
         """
-        response = json.loads(text_data)
-        fb = response.get("forward_back", None)
-        lr = response.get("left_right", None)
-        # Send message to room group
-        self.channel_layer.group_send(self.room_name, {
-            'type': 'joystick_update',
-            'forward_back': fb,
-            'left_right': lr
-        })
-```
-This class connects to Websockets, receives JSON string objects (our joystick values), and can disconnect from Websockets. When data is received, it has a type. This type corresponds to a callback function to be called. You can see that before we sent the data to this backend, we specified a "joystick_update" type. Therefore, we need to create this callback:
-```python
-def joystick_update(self, event):
-        """ Receive message from room group """
-        fb = event["forward_back"]
-        lr = event["left_right"]
+        message = json.loads(text_data)
+        if message['type'] == "joystick":
+            self.handle_joystick_message(message)
 
-        pub = rospy.Publisher('/joystick', Joystick)
+```
+This class connects to Websockets, receives JSON string objects (our joystick values), and can disconnect from Websockets. To better organize our receiving of data, all messages we send will have a type. This type corresponds to a function to be called. You can see that before we sent the data to this backend, we specified a "joystick" type. Therefore, we need to create this function:
+```python
+def handle_joystick_message(self, msg):
+        fb = msg["forward_back"]
+        lr = msg["left_right"]
+
+        pub = rospy.Publisher('/joystick', Joystick, queue_size=100)
         message = Joystick()
         message.forward_back = float(fb)
         message.left_right = float(lr)
         pub.publish(message)
-
-        # Send message to WebSocket
-        self.send(text_data=json.dumps({
-            'forward_back': fb,
-            'left_right': lr
-        }))
 ```
 As you can see, we get the values from the parameter and then create a publisher that publishes data to the /joystick topic. The data being sent will be type Joystick (the custom message we created earlier). We assign the message variables data and then finally publish the message. 
 
 # Transform joystick values to motor outputs
-Currently, our interface and send Vue data and publish to ROS, but what about the other way? Next, we'll create a subscriber to listen to the /joystick topic and then send that data to Vue through the websocket.
+Currently, our interface can send Vue data and publish to ROS, but what about the other way? Next, we'll create a subscriber to listen to the /joystick topic and then send that data to Vue through the websocket.
 
 ```python
 class GUIConsumer(JsonWebsocketConsumer):
@@ -346,6 +322,7 @@ This is the part of the project where, if you would like, you can write custom c
 
         # Send output to WebSocket
         self.send(text_data=json.dumps({
+            'type': 'wheel_cmd',
             'left': left,
             'right': right
         }))
@@ -407,8 +384,10 @@ const JOYSTICK_CONFIG = {
   this.socket = new WebSocket('ws://127.0.0.1:8000/ws/drive-controls');
   *this.socket.onmessage = (msg) => {
     msg = JSON.parse(msg.data)
-    this.left = msg.left;
-    this.right = msg.right;
+    if(msg.type == "wheel_cmd"){
+      this.left = msg.left;
+      this.right = msg.right;
+    }
   }*
 ...
   
