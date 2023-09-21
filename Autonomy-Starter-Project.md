@@ -18,7 +18,7 @@ Follow the setup instructions [here](./2.-Install-ROS) to setup up the codebase.
 
 # Perception
 
-Make sure you read the "Overview" of the [Perception page](./Perception) before working on this part of the project.
+Make sure you read the "Overview" of the [perception page](./Perception) before working on this part of the project. Note that this is the overall Wiki page for our non starter project code and there is one specific to the starter project later in this subsection.
 
 For perception, you will write a ROS node that uses camera data to detect ArUco tags using [OpenCV](https://github.com/opencv/opencv), a popular computer vision library. Navigation will read this data in order to align the rover with it.
 
