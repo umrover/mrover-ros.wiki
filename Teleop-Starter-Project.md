@@ -247,29 +247,43 @@ Now that the joystick values are sent to Django, we need to publish these values
 import json
 from channels.generic.websocket import JsonWebsocketConsumer
 
-import rospy
-from mrover.msg import Joystick
-
 class GUIConsumer(JsonWebsocketConsumer):
 
     def connect(self):
         self.accept()
 
     def disconnect(self, close_code):
-        self.sub.unregister()
+        pass
 
     def receive(self, text_data):
         """
         Receive message from WebSocket.
         """
-        message = json.loads(text_data)
-        if message['type'] == "joystick":
-            self.handle_joystick_message(message)
+        pass
 
 ```
-This class connects to Websockets, receives JSON string objects (our joystick values), and can disconnect from Websockets. To better organize our receiving of data, all messages we send will have a type. This type corresponds to a function to be called. You can see that before we sent the data to this backend, we specified a "joystick" type. Therefore, we need to create this function:
+This class connects to Websockets, receives JSON string objects (our joystick values), and can disconnect from Websockets. To better organize our receiving of data, all messages we send will have a type. 
+
+Add the following to the receive() method:
 ```python
-def handle_joystick_message(self, msg):
+def receive(self, text_data):
+        """
+        Receive message from WebSocket.
+        """
+        *message = json.loads(text_data)
+        if message['type'] == "joystick":
+            self.handle_joystick_message(message)*
+```
+This type corresponds to a function to be called. You can see that before we sent the data to this backend, we specified a "joystick" type. Therefore, we need to create this function:
+```python
+*import rospy
+from mrover.msg import Joystick*
+
+class GUIConsumer(JsonWebsocketConsumer):
+
+...
+
+    *def handle_joystick_message(self, msg):
         fb = msg["forward_back"]
         lr = msg["left_right"]
 
@@ -277,7 +291,7 @@ def handle_joystick_message(self, msg):
         message = Joystick()
         message.forward_back = float(fb)
         message.left_right = float(lr)
-        pub.publish(message)
+        pub.publish(message)*
 ```
 As you can see, we get the values from the parameter and then create a publisher that publishes data to the /joystick topic. The data being sent will be type Joystick (the custom message we created earlier). We assign the message variables data and then finally publish the message. 
 
@@ -288,7 +302,9 @@ Currently, our interface can send Vue data and publish to ROS, but what about th
 class GUIConsumer(JsonWebsocketConsumer):
     def connect(self):
         *self.sub = rospy.Subscriber('/joystick', Joystick, self.joystick_callback)*
-        ...
+        self.accept()
+    def disconnect(self, close_code):
+        *self.sub.unregister()*
 
     *def joystick_callback(self, msg):
         forward_back = msg.forward_back
