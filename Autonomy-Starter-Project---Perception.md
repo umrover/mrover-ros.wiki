@@ -61,7 +61,11 @@ Now run `roslaunch mrover starter_project.launch` to open the simulator. Then ru
 
 ### Debugging
 
-First comment out launching our node in the `starter_project.launch` file. You will instead be launching it from VSCode. Copy the `launch.json` file from here: https://vector-of-bool.github.io/docs/vscode-cmake-tools/debugging.html. Run `roslaunch mrover starter_project.launch` in one terminal. Then run the launch configuration we created from VSCode, it should start debugging. Make sure to set breakpoints, they are almost always better than print statements.
+First comment out launching our node in the `starter_project.launch` file. You will instead be launching it from VSCode.
+
+Now run `roslaunch mrover starter_project.launch` in one terminal
+
+Then hit Ctrl-Shift-P and run `Cmake: Debug`. Select the starter project program if it asks. Make sure to set breakpoints in the source code files! They are almost always better than print statements.
 
 ## Extra
 
