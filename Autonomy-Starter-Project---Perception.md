@@ -63,7 +63,7 @@ Now run `roslaunch mrover starter_project.launch` to open the simulator. Then ru
 
 First comment out launching our node in the `starter_project.launch` file. You will instead be launching it from VSCode.
 
-Now run `roslaunch mrover starter_project.launch` in one terminal
+Now run `roslaunch mrover starter_project.launch` in a terminal.
 
 Then hit Ctrl-Shift-P and run `Cmake: Debug`. Select the starter project program if it asks. Make sure to set breakpoints in the source code files! They are almost always better than print statements.
 
