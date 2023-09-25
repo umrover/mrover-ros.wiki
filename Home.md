@@ -16,7 +16,7 @@ If you notice any part of this wiki being out-of-date, conflicting with somethin
 
 ## Contact
 
-Reach out to the 2023-2024 Software Branch Lead, Quintin Dwight, at [mrover-software-lead@umich.edu](mailto:mrover-software-lead@umich.edu).
+Reach out to software leadership at [rover-software-team@umich.edu](mailto:rover-software-team@umich.edu).
 
 ## Inclusivity
 
