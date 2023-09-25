@@ -37,7 +37,7 @@ Then customize memory and hard disk in these locations:
 3) Open the UTM application (through launchpad or `cmd-space` then search UTM)
 4) Select the plus button, click virtualize, click other, click browse, then choose the iso file you downloaded. Continue
 5) On the hardware page, set it to how much you want (suggested: around 3/4 to all of your computer's memory). Continue
-6) On the storage page, set to 64GB, but if your computer doesn't have that much empty storage, set to at least 32GB. Continue
+6) On the storage page, set to 64GB. Continue
 7) Shared Directory: Continue
 8) Summary: Save
 9) Move on to UTM and VMWare section below
