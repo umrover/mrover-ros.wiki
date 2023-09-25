@@ -76,12 +76,12 @@ And restart the VM:
 <img width="627" alt="Screen Shot 2023-09-14 at 12 50 42 PM" src="https://github.com/umrover/mrover-ros/assets/91025934/86457827-eac0-428b-a618-be7030ee66bd">
 <br/>
 
-15) Enter username, then password (set during profile setup)
-16) Run `sudo apt update && sudo apt install tasksel && sudo tasksel install ubuntu-desktop` to install GNOME (the display manager)
-17) After installing packages (100%), run `sudo reboot` in the terminal space at the bottom of the screen
-18) Login
-19) Livepath: don’t need to set up, Next. Help improve Ubuntu: pick then click next. Privacy: Next. Done
-20) Power off the VM:
+15. Enter username, then password (set during profile setup)
+16. Run `sudo apt update && sudo apt install tasksel && sudo tasksel install ubuntu-desktop` to install GNOME (the display manager)
+17. After installing packages (100%), run `sudo reboot` in the terminal space at the bottom of the screen
+18. Login
+19. Livepath: don’t need to set up, Next. Help improve Ubuntu: pick then click next. Privacy: Next. Done
+20. Power off the VM:
 <img width="600" alt="Screenshot 2023-09-17 at 10 42 23 PM" src="https://github.com/umrover/mrover-ros/assets/101608185/171fcb16-cc0d-4827-be09-c1ad7530651f">
 <br/>
 <br/>
@@ -100,6 +100,6 @@ Make sure "Connect CD/DVD Drive" is not checked:
 <img width="600" alt="Screenshot 2023-09-17 at 10 42 52 PM" src="https://github.com/umrover/mrover-ros/assets/101608185/d94c7b2a-2f58-4c14-8a7e-baf4d9e284eb">
 <br/>
 <br/>
+
 21. Press the play button and login back into the VM
-<br/>
 22. Finally go [here](2.-Install-ROS) to finish setup.
