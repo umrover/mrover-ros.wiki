@@ -99,8 +99,6 @@ Open CD/DVD (SATA):
 Make sure "Connect CD/DVD Drive" is not checked:
 <br/>
 <img width="600" alt="Screenshot 2023-09-17 at 10 42 52 PM" src="https://github.com/umrover/mrover-ros/assets/101608185/d94c7b2a-2f58-4c14-8a7e-baf4d9e284eb">
-<br/>
-<br/>
 
 21. Press the play button and login back into the VM
-22. Finally go [here](2.-Install-ROS#install-ros-natively) to finish setup.
+22. Finally go [here](2.-Install-ROS#install-ros-natively) to finish setup
