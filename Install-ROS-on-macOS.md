@@ -17,6 +17,7 @@ Download Ubuntu server ISO here:
 5. Install the downloaded OS from the .iso file
 6. Configure the memory and hard disk (allocate as much RAM as you can based on your computer's limits for memory. For hard disk, we recommend at least 64GB for disk storage). 
 On this page, click on customize settings
+
 <br/>
 <img width="500" alt="Screen Shot 2023-09-17 at 12 18 22 PM" src="https://github.com/umrover/mrover-ros/assets/91025934/eef19187-2548-4478-8b4c-d800d8985f46">
 <br/>
@@ -25,7 +26,6 @@ Then customize memory and hard disk in these locations:
 <br/>
 <br/>
 <img width="500" alt="Screen Shot 2023-09-17 at 11 52 16 AM" src="https://github.com/umrover/mrover-ros/assets/91025934/061406c6-c719-4c8d-b24d-8f1a23dc1569">
-
 
 7. Move on to UTM and VMWare section below
 8. ADVANCED: Enable "Accelerate 3D Graphics" under "Settings > Display" for the VM. In the VM install the latest Mesa drivers `sudo add-apt-repository ppa:kisak/kisak-mesa && sudo apt update && sudo apt upgrade`. Also install the latest Linux kernel `sudo add-apt-repository ppa:cappelikan/ppa && sudo apt update && sudo apt install mainline`. Kernel version `6.2.16` worked as of writing this. Note the header apt package may fail to install but that is okay. Fix it with `sudo apt --fix-broken install`.
@@ -82,6 +82,7 @@ And restart the VM:
 18. Login
 19. Livepath: don’t need to set up, Next. Help improve Ubuntu: pick then click next. Privacy: Next. Done
 20. Power off the VM:
+
 <img width="600" alt="Screenshot 2023-09-17 at 10 42 23 PM" src="https://github.com/umrover/mrover-ros/assets/101608185/171fcb16-cc0d-4827-be09-c1ad7530651f">
 <br/>
 <br/>
@@ -102,4 +103,4 @@ Make sure "Connect CD/DVD Drive" is not checked:
 <br/>
 
 21. Press the play button and login back into the VM
-22. Finally go [here](2.-Install-ROS) to finish setup.
+22. Finally go [here](2.-Install-ROS#install-ros-natively) to finish setup.
