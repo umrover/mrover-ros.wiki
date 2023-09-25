@@ -28,7 +28,7 @@ Then customize memory and hard disk in these locations:
 
 
 7) Move on to UTM and VMWare section below
-8) ADVANCED: Enable "Accelerate 3D Graphis" under "Settings > Display" for the VM. In the VM install the latest Mesa drivers `sudo add-apt-repository ppa:kisak/kisak-mesa && sudo apt update && sudo apt upgrade`. Also install the latest Linux kernel `sudo add-apt-repository ppa:cappelikan/ppa && sudo apt update && sudo apt install mainline`. Kernel version `6.2.16` worked as of writing this. Note the header apt package may fail to install but that is okay. Fix it with `sudo apt --fix-broken install`.
+8) ADVANCED: Enable "Accelerate 3D Graphics" under "Settings > Display" for the VM. In the VM install the latest Mesa drivers `sudo add-apt-repository ppa:kisak/kisak-mesa && sudo apt update && sudo apt upgrade`. Also install the latest Linux kernel `sudo add-apt-repository ppa:cappelikan/ppa && sudo apt update && sudo apt install mainline`. Kernel version `6.2.16` worked as of writing this. Note the header apt package may fail to install but that is okay. Fix it with `sudo apt --fix-broken install`.
 
 ### UTM (second open source option)
 
