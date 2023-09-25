@@ -21,9 +21,7 @@ On this page, click on customize settings
 <br/>
 <img width="500" alt="Screen Shot 2023-09-17 at 12 18 22 PM" src="https://github.com/umrover/mrover-ros/assets/91025934/eef19187-2548-4478-8b4c-d800d8985f46">
 <br/>
-<br/>
 Then customize memory and hard disk in these locations:
-<br/>
 <br/>
 <img width="500" alt="Screen Shot 2023-09-17 at 11 52 16 AM" src="https://github.com/umrover/mrover-ros/assets/91025934/061406c6-c719-4c8d-b24d-8f1a23dc1569">
 
@@ -62,7 +60,6 @@ If you are using VMWare and you get stuck on this page:
 <br/>                         
 <img width="576" alt="image" src="https://github.com/umrover/mrover-ros/assets/91025934/e1ea0601-e4b8-4fab-9a30-672559b8683c">
 <br/>
-<br/>
 Click on the settings:
 <br/>
 <img width="322" alt="Screen Shot 2023-09-14 at 12 51 10 PM" src="https://github.com/umrover/mrover-ros/assets/91025934/f7bec185-9dc7-4626-93a9-b29f95a1ed7f"> 
@@ -85,16 +82,13 @@ And restart the VM:
 
 <img width="600" alt="Screenshot 2023-09-17 at 10 42 23 PM" src="https://github.com/umrover/mrover-ros/assets/101608185/171fcb16-cc0d-4827-be09-c1ad7530651f">
 <br/>
-<br/>
 Click on the settings:
 <br/>
 <img width="322" alt="Screen Shot 2023-09-14 at 12 51 10 PM" src="https://github.com/umrover/mrover-ros/assets/91025934/f7bec185-9dc7-4626-93a9-b29f95a1ed7f"> 
-<br/> 
 <br/>
 Open CD/DVD (SATA):
 <br/>
 <img width="600" alt="Screenshot 2023-09-17 at 10 42 43 PM" src="https://github.com/umrover/mrover-ros/assets/101608185/78068b82-9cf6-477e-b99c-683dd51b42e0">
-<br/>
 <br/>
 Make sure "Connect CD/DVD Drive" is not checked:
 <br/>
