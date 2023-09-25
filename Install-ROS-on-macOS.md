@@ -15,7 +15,7 @@ Download Ubuntu server ISO here:
 3) Visit this link and make sure you are still logged into your account. Request a license for VMWare Fusion Pro (version 13.x as of writing): https://itacademy.vmware.com/catalog?pagename=Software-Licenses-Repository (up to 12 hours wait)
 4) Download VMWare Fusion **Pro** from https://www.vmware.com/products/fusion/fusion-evaluation.html and install it
 5) Install the downloaded OS from the .iso file
-6) Configure the memory and hard disk (allocate as much RAM as you can based on your computer's limits for memory. For hard disk, we recommend at least 64GB for disk storage but if you can't 32GB should be fine). 
+6) Configure the memory and hard disk (allocate as much RAM as you can based on your computer's limits for memory. For hard disk, we recommend at least 64GB for disk storage). 
 On this page, click on customize settings
 <br/>
 <img width="500" alt="Screen Shot 2023-09-17 at 12 18 22 PM" src="https://github.com/umrover/mrover-ros/assets/91025934/eef19187-2548-4478-8b4c-d800d8985f46">
