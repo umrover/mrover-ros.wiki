@@ -14,24 +14,44 @@ increasing in range from approximately 5-20 m.
 * Navigation will run a control loop to center the tag on the screen, and then drive forward
 * Navigation will obey 3D readings from ZED when close enough
 
+<hr>
+
 **Interface** (subject to change)
 
-Node: `LongRangeTagDetector`
+Node: `long_range_tag_detector`
 
 Subscribes: [sensor_msgs/Image](http://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/Image.html)
 
-Publishes: `LongRangeTag.msg`
+Publishes:
+
+`Tags.msg`
 ```
-uint8 tag_id
-float32 tag_x
-float32 tag_y
+Tag[] tags
+```
+
+`Tag.msg`
+```
+uint8 id
+float32 image_x
+float32 image_y
 ```
 
 Note: This will most likely have to run as a [nodelet](http://wiki.ros.org/nodelet) since passing Image messages is costly otherwise.
 
-**Rough Steps**
+Rough Steps:
+1. Create a subscriber for the Image topic
+2. Write a function that takes an Image and detects tags
+3. Create a publisher for the Tag topic
+4. Write a function that publishes the detected tags from the Image message to the Tag topic
 
-1. Create a new C++ ROS node (a lead will take care of this)
-2. Use [`cv::VideoCapture`](https://docs.opencv.org/3.4/d8/dfe/classcv_1_1VideoCapture.html) to start reading frames from a USB camera into a `cv::Mat`
-3. Use the [OpenCV ArUco module](https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html) to detect tags in the RGB image
-4. Define a 
+<hr>
+
+We also need a Node that can deliver an Image message. Try out this premade package first: http://wiki.ros.org/usb_cam. If it is too slow we can try rolling our own using V4L or [`cv::VideoCapture`](https://docs.opencv.org/4.2.0/d8/dfe/classcv_1_1VideoCapture.html).
+
+Rough Steps:
+1. Try the usb_cam package first
+2. If not, summarize your findings to a lead. We are targeting around 15-30 Hz update rate.
+3. The lead will create a C++ node if we are not satisfied
+4. Try to use `cv::VideoCapture` to read a `cv::Mat` and publish that as an Image message
+5. If too slow, try V4L directly
+6. We will go from there
