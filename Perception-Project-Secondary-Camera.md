@@ -18,13 +18,16 @@ increasing in range from approximately 5-20 m.
 
 Node: `LongRangeTagDetector`
 
-Publishes: `LongRangeTag.msg`
+Subscribes: [sensor_msgs/Image](http://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/Image.html)
 
+Publishes: `LongRangeTag.msg`
 ```
 uint8 tag_id
 float32 tag_x
 float32 tag_y
 ```
+
+Note: This will most likely have to run as a [nodelet](http://wiki.ros.org/nodelet) since passing Image messages is costly otherwise.
 
 **Rough Steps**
 
