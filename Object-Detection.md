@@ -42,3 +42,6 @@ Subscribes:
 Either ZED depth or ground plane estimation
 
 Publishes: SE3 pose to the TF tree
+
+
+Note: This might have to run as a nodelet inside of the ZED wrapper nodelet configuration because passing images using ROS is costly.
