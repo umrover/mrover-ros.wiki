@@ -1,7 +1,9 @@
-**Context**: [URC rules](https://urc.marssociety.org/home/requirements-guidelines) dictate that we must detect [ArUco *tags*](Perception) that are placed upon posts:
+**Context**: [URC rules](https://urc.marssociety.org/home/requirements-guidelines) dictate that we must detect ArUco *tags*that are placed upon posts:
 
 > The 3 posts will have GNSS coordinates that are within the vicinity of the posts,
 increasing in range from approximately 5-20 m.
+
+Please also read the Wiki page on [perception](Perception).
 
 **Problem**: The [ZED stereo camera](https://www.stereolabs.com/zed-2/) can only detect tags around 8 meters away. As such we have to run a spiral search to find the tag. This takes precious time since the autonomy period is only 30 minutes long.
 
