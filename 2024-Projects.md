@@ -1,12 +1,21 @@
 ## Perception
 
-* [Long range ArUco tag detection](Perception-Project-Secondary-Camera)
+* [Long range ArUco tag detection](Long-Range-Tag-Detection)
+* [Object detection](Object-Detection)
 
 ## Navigation
 
+* [Adaptive pure pursuit](Adaptive-Pure-Pursuit)
+
 ## Localization
 
+* [Real-time kinematic positioning](RTK)
+
 ## ESW
+
+* [Hardware accelerated and robust camera streaming](Camera-Streaming)
+* [Brushed motor controller STM](Brushed-Controller-STM)
+* [Brushed motor controller ROS](Brushed-Controller-ROS)
 
 ## Teleop
 
