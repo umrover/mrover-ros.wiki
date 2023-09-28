@@ -23,7 +23,7 @@ float32 image_y
 ```
 
 Rough Steps:
-1. Run a pre-trained image segmentation model (such as [YOLO](https://docs.ultralytics.com/tasks/segment/)) to detect the objects
+1. Run a pre-trained image segmentation model to detect the objects
 2. Create a subscriber for the Image topic
 2. Write a function that takes an Image and passes it into the model to detect the objects
 3. Create a publisher for the Object topic
