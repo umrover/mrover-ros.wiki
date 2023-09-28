@@ -15,12 +15,12 @@ Publishes:
 
 `Object.msg`
 
-`Object.msg`
 ```
 string object_type
 float32 detection_confidence
 float32 image_x
 float32 image_y
+```
 
 Rough Steps:
 1. Collect data and train an image segmentation model (such as YOLO) to detect the objects
