@@ -23,11 +23,12 @@ float32 image_y
 ```
 
 Rough Steps:
-1. Collect data and train an image segmentation model (such as YOLO) to detect the objects
+1. Run a pre-trained image segmentation model (such as YOLO) to detect the objects
 2. Create a subscriber for the Image topic
 2. Write a function that takes an Image and passes it into the model to detect the objects
 3. Create a publisher for the Object topic
 4. Write a function that publishes the detected Objects from the Image message to the Object topic
+5. Revisit the image segmentation model and fine-tune with our own images if necessary
 
 <hr>
 
