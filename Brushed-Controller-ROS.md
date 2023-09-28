@@ -24,4 +24,10 @@
 * This project is big. So it might be overwhelming
 * We are developing all code in the mrover-ros repository in the branch embedded
 * The code is located in the src/esw/ folder in various folders
+* We need help developing the CAN node and making sure that we can process ROS messages and send out actual CAN messages
+* For the CAN node, once we receive CAN messages back, we need to be able to understand it as well
+* For the motors_library library, we need to be able to abstract between brushed motor controllers and brushless controllers. This project does not deal with brushless controllers but it is a consequence of working with the same software.
+* For the bridges, you will need to call on the motors_library and keep track of instances that are Motors.
+* Whenever you ask a Motor to set_velocity (or something similar to that), then you are asking for it to send a request to the CAN Node to send a message. 
+* This request to the CAN Node should basically have the information of a raw CAN frame. The formatting of this raw CAN frame should be consistent with whatever is being written for the STM32 firmware. See the Brushed Controller STM32 for more information on that.
 * As for hardware, you can perhaps try testing if you are sending out CAN messages once the CAN node is implemented. If you want to test on actual motors, then we currently do not have actual hardware to test on. This will change once we have EHW's dev board and on actual motors once we have EHW's actual BDCMC. Also, in order to test this actual hardware, then you will need to wait for the firmware for that hardware to be developed. See the Brushed Controller STM32 project for more information on that.
