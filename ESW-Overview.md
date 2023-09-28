@@ -31,5 +31,5 @@ Below are the all the things you need to do for onboarding (Steps 1-2 are indepe
 1. [Install Ubuntu OS](https://github.com/umrover/mrover-ros/wiki/2.-Install-ROS)
 2. [Install ROS on Ubuntu](https://github.com/umrover/mrover-ros/wiki/2.-Install-ROS)
 3. Follow the steps on the [ESW Starter Project](https://github.com/umrover/mrover-ros/wiki/ESW-Starter-Project) page. This has a few more steps.
-4. Finished!
+4. Finished! Now go ask a lead to get involved on our [projects](https://github.com/umrover/mrover-ros/wiki/2024-Projects)!
 
