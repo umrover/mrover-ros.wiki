@@ -37,6 +37,7 @@ Node: `get_object_pose`
 
 Subscribes: 
 `Object.msg` topic published by `detect_objects`
+
 Either ZED depth or ground plane estimation
 
 Publishes: SE3 pose to the TF tree
