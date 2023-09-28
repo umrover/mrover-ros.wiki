@@ -30,10 +30,6 @@ Below are the all the things you need to do for onboarding (Steps 1-2 are indepe
 
 1. [Install Ubuntu OS](https://github.com/umrover/mrover-ros/wiki/2.-Install-ROS)
 2. [Install ROS on Ubuntu](https://github.com/umrover/mrover-ros/wiki/2.-Install-ROS)
-3. [Install Cube IDE for STM32 (on desired OS, doesn't have to be on Ubuntu)](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Cube-IDE-Install-Guide)
-4. [Do STM32 New Project tutorial](https://github.com/umrover/embedded-testbench/wiki/Cube-IDE-New-Project-Guide)
-5. [Do STM32 LED tutorial](https://github.com/umrover/embedded-testbench/wiki/Nucleo-LED-Starter-Project)
-6. [Do STM32 servo tutorial](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Servo-Starter-Project)
-7. [Do STM32 accelerometer tutorial](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Accel-Starter-Project)
-8. Finished!
+3. Follow the steps on the [ESW Starter Project](https://github.com/umrover/mrover-ros/wiki/ESW-Starter-Project) page. This has a few more steps.
+4. Finished!
 
