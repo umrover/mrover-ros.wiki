@@ -1,9 +1,9 @@
-**Context**: At URC we have to detect ArUco *tags* that are placed upon posts:
+**Context**: [URC rules](https://urc.marssociety.org/home/requirements-guidelines) dictate that we must detect ArUco *tags* that are placed upon posts:
 
 > The 3 posts will have GNSS coordinates that are within the vicinity of the posts,
 increasing in range from approximately 5-20 m.
 
-**Problem**: The ZED stereo camera can only detect tags around 8 meters away. As such we have to run a spiral search to find the tag. This takes precious time since the autonomy period is only 30 minutes long.
+**Problem**: The [ZED stereo camera](https://www.stereolabs.com/zed-2/) can only detect tags around 8 meters away. As such we have to run a spiral search to find the tag. This takes precious time since the autonomy period is only 30 minutes long.
 
 **Solution**: Longer distance tag detection via a secondary camera (compared to just the ZED):
 
@@ -46,7 +46,7 @@ Rough Steps:
 
 <hr>
 
-We also need a Node that can deliver an Image message. Try out this premade package first: http://wiki.ros.org/usb_cam. If it is too slow we can try rolling our own using V4L or [`cv::VideoCapture`](https://docs.opencv.org/4.2.0/d8/dfe/classcv_1_1VideoCapture.html).
+We also need a Node that can deliver an Image message. Try out this premade [usb_cam](http://wiki.ros.org/usb_cam) package first. You should be able to install it via `sudo apt install ros-noetic-usb-cam`. If it is too slow we can try rolling our own using V4L or [`cv::VideoCapture`](https://docs.opencv.org/4.2.0/d8/dfe/classcv_1_1VideoCapture.html).
 
 Rough Steps:
 1. Try the usb_cam package first
