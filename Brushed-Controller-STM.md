@@ -11,3 +11,19 @@
 * The CAN messages should be consistent with whatever the corresponding ROS program is sending (see the Brushed Controller ROS project)
 * The CAN messages interface should be defined 
 * The firmware should be able to control the movement of a particular motor
+
+**Interface**:
+
+* There is currently not a good description of the interface since it is still in the works of being developed
+* However, one can expect the STM32 to be able to do the following: Process velocity commands in terms of rad/s. Report angular data based on quadrature encoder data. Respect limits based on limit switches.
+* See the below picture to see how the firmware that you are writing fits into the bigger picture
+
+![ESW Software drawio](https://github.com/umrover/mrover-ros/assets/71603173/0fd93cbc-5830-46c7-a8be-69e6d66915bc)
+
+**Rough Steps To Get Started**:
+
+* This project is big. So it might be overwhelming
+* We are developing all code in the mrover-ros repository in the branch embedded
+* The code is located in the src/esw/fw/bdcmc folder
+* CubeIDE should be installed
+* As for hardware, we currently do not have actual hardware to test on. This will change once we have EHW's dev board and on actual motors once we have EHW's actual BDCMC.
