@@ -1,4 +1,4 @@
-# Thermistor Calculations
+## Thermistor Calculations
 
 **Context**
 
