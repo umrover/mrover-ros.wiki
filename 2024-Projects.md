@@ -6,6 +6,7 @@
 ## Navigation
 
 * [Adaptive pure pursuit](Adaptive-Pure-Pursuit)
+* [URC vs. CIRC switch](URC-vs.-CIRC-switch)
 
 ## Localization
 
