@@ -5,6 +5,7 @@
 Currently, the perception system does not support detection of objects besides ARTags so we must experiment with and implement such a detection system. One way to do this is using a learning-based instance segmentation model such as [YOLO](https://github.com/opencv/opencv/blob/4.x/samples/dnn/object_detection.cpp) to extract the mallet and waterbottle from the ZED camera feed.
 
 <hr>
+
 **Interface**: (Subject to change)
 
 Node: `detect_objects`
