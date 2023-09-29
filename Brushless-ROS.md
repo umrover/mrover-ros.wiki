@@ -4,21 +4,20 @@ TODO - INCOMPLETE
 
 ![ESW System 2024 drawio](https://github.com/umrover/mrover-ros/assets/71603173/65774651-5b85-482d-8301-f127c86f35f4)
 
-**Problem**: 
+**Problem**: We need to write ROS programs that communicate with these brushless motor controllers. Teleop will ask ESW to move the joints/motors, and ESW's ROS node needs to tell eventually communicate to the motors over CAN about how to reach that target (target velocity or target position). 
 
 **Solution**:
 
-* Develop STM32 software (firmware) using the CubeIDE in C++
-* The firmware should be able to receive CAN messages and process them
-* The CAN messages should be consistent with whatever the corresponding ROS program is sending (see the Brushed Controller ROS project)
-* The CAN messages interface should be defined 
-* The firmware should be able to control the movement of a particular motor
+* Develop all the ROS software in C++.
+* Implement the bridge software
+* Implement the motor_library library software for the brushless side only
+* Implement the CAN node (technically a separate project but it is very closely related)
 
 **Interface**:
 
 * There is currently not a good description of the interface since it is still in the works of being developed
-* However, one can expect the STM32 to be able to do the following: Process velocity commands in terms of rad/s. Report angular data based on quadrature encoder data. Respect limits based on limit switches.
-* See the below picture to see how the firmware that you are writing fits into the bigger picture
+* However, we can expect the ROS node to be able to do the following: Send velocity commands in terms of rad/s. Receive and process angular data based on encoder/hall effector sensor data. More.
+* See the below picture to see how the software that you are writing fits into the bigger picture
 
 ![ESW Software drawio](https://github.com/umrover/mrover-ros/assets/71603173/0fd93cbc-5830-46c7-a8be-69e6d66915bc)
 
