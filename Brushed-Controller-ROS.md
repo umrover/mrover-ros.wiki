@@ -2,7 +2,7 @@
 
 ![ESW System 2024 drawio](https://github.com/umrover/mrover-ros/assets/71603173/65774651-5b85-482d-8301-f127c86f35f4)
 
-**Problem**: We need to write ROS programs that communicate with these BDCMC PCBs. Teleop will ask ESW to move the joints, and ESW's ROS node needs to tell eventually communicate to the motors over CAN about how to reach that target (target velocity or target position). 
+**Problem**: We need to write ROS programs that communicate with these BDCMC PCBs. Teleop will ask ESW to move the joints/motors, and ESW's ROS node needs to tell eventually communicate to the motors over CAN about how to reach that target (target velocity or target position). 
 
 **Solution**:
 
