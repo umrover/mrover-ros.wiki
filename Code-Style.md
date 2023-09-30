@@ -1,3 +1,6 @@
+### Formatting
+Run `./style.sh` in the top-level directory. `./style.sh --fix` will attempt to auto-format.
+
 ### General
 - Prefer longer variable names. Avoid abbreviations. We have autocomplete for a reason!
 
@@ -15,9 +18,7 @@
 - Avoid `std::bind`, use an explicit lambda
 
 ### Python
-- Currently `black`, and `mypy` are enforced style checks
-    - To install use `sudo apt install mypy` and `pip3 install black`
-    - In the top level directory of the mrover package, run `black --line-length=120 .` and `mypy .` to check your code 
+- Currently `black` and `mypy` are used. **This is tested by the CI.**
 - If you are writing a function, *please use [type hinting](https://docs.python.org/3/library/typing.html) for the signature*. For other places, only use if necessary, for example a situation where the types are confusing.
 - Black is an autoformating tool that will control the format of your code
 - MyPy is a static type analysis tool that will make sure you don't violate type hinted functions
