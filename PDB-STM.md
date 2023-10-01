@@ -16,7 +16,7 @@ The ADC for the temperature sensor takes in voltage from a thermistor. We need t
 Example: _Insert 2022-2023 thermistor here_
 
 Since we know the relationship between volts and Celcius, we can just get the temperature directly from the ADC.
-The general equation for converting ADC value ($val_{ADC}$)  given a certain source voltage ($V_{source}$) and the ADC bits ($bits_{ADC}$) is to voltage ($V_{ADC}$):
+The general equation for converting ADC value ($val_{ADC}$) to voltage ($V_{ADC}$), given a certain source voltage ($V_{source}$) and ADC bits ($bits_{ADC}$) is:
 $$V_{ADC} = val_{ADC} * V_{source} * \frac{1}{2^{bits_{ADC}}}$$
 
 So, we need to get the parameters of the ADC. The STM boards should have a 12 bit ADC. The thermistor is also powered by a 3.3V source. This means the math to convert the ADC value to voltage will be:
