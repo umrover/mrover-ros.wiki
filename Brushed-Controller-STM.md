@@ -8,7 +8,7 @@
 
 * Develop STM32 software (firmware) using the CubeIDE in C++
 * The firmware should be able to receive CAN messages and process them
-* The CAN messages should be consistent with whatever the corresponding ROS program is sending (see the Brushed Controller ROS project)
+* The CAN messages should be consistent with whatever the corresponding ROS program is sending (see the [Brushed Controller ROS project](https://github.com/umrover/mrover-ros/wiki/Brushed-Controller-ROS))
 * The CAN messages interface should be defined 
 * The firmware should be able to control the movement of a particular motor
 
