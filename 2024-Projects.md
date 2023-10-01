@@ -2,6 +2,7 @@
 
 * [Long range ArUco tag detection](Long-Range-Tag-Detection)
 * [Object detection](Object-Detection)
+* [Surface Normals Costmap](Surface-Normals-Costmap)
 
 ## Navigation
 
