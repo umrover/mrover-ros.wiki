@@ -10,3 +10,13 @@ The ADC for the temperature sensor takes in voltage from a thermistor. We need t
 
 
 **Solution**
+
+## ADC Current Calculations
+
+**Context**
+
+
+**Problem**
+
+
+**Solution**
