@@ -1,5 +1,5 @@
 ## Context
-The science system, which is designed for the science mission at URC, uses sensors, LEDs, and servos (think what is inside of ISH system). We want to control all of these with one STM chip on a science PCB. 
+The science system, which is designed for the science mission at URC, uses sensors, heaters, LEDs (think what is inside of ISH system). We want to control all of these with one STM chip on a science PCB. 
 
 Look at the following diagram to get an idea of how this PCB fits in with the rest of hardware and software:
 ![ESW System 2024 drawio](https://github.com/umrover/mrover-ros/assets/71603173/65774651-5b85-482d-8301-f127c86f35f4)
@@ -18,10 +18,10 @@ ISH is iterating their system, and want to use different components, which we ha
 
 ## Interfaces
 * For sensors: STM32 chip should read in and update values constantly, and send them to the Jetson when requested via CAN
-* For other actions, the STM32 chip should be able to process positions for servos, commands for LEDs, and states for heaters
+* For other actions, the STM32 chip should be able to process commands for LEDs, and states for heaters
 
 ## Getting started
 * Review code from [last year's science system](https://github.com/umrover/mrover-ros/tree/embedded/src/esw/fw/science-mother)
-* Start with the interface between the STM32 and the sensors (spectral and thermistor), servos, LEDs, heaters
+* Start with the interface between the STM32 and the sensors (spectral and thermistor), LEDs, heaters
 * Add in the CAN communication (this has not been finalized yet)
 
