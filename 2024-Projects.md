@@ -3,7 +3,7 @@
 * [Long range ArUco tag detection](Long-Range-Tag-Detection)
 * [Object detection](Object-Detection)
 * [Surface normals costmap](Surface-Normals-Costmap)
-* [Spatial mapping](Spatial-Mapping)
+* [Spatial mapping for teleop](Spatial-Mapping)
 
 ## Navigation
 
