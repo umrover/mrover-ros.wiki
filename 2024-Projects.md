@@ -2,7 +2,8 @@
 
 * [Long range ArUco tag detection](Long-Range-Tag-Detection)
 * [Object detection](Object-Detection)
-* [Surface Normals Costmap](Surface-Normals-Costmap)
+* [Surface normals costmap](Surface-Normals-Costmap)
+* [Spatial mapping](Spatial-Mapping)
 
 ## Navigation
 
@@ -19,8 +20,8 @@
 * [Brushed motor controller STM](Brushed-Controller-STM)
 * [Brushed motor controller ROS](Brushed-Controller-ROS)
 * [Brushless ROS](Brushless-ROS)
-* [Science Controller ROS](Science-Controller-ROS)
-* [Science Controller STM](Science-Controller-STM)
+* [Science controller ROS](Science-Controller-ROS)
+* [Science controller STM](Science-Controller-STM)
 * [PDB ROS](PDB-ROS)
 * [PDB STM](PDB-STM)
 
