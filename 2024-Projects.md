@@ -20,9 +20,7 @@
 * [Brushed motor controller STM](Brushed-Controller-STM)
 * [Brushed motor controller ROS](Brushed-Controller-ROS)
 * [Brushless ROS](Brushless-ROS)
-* [Science controller ROS](Science-Controller-ROS)
 * [Science controller STM](Science-Controller-STM)
-* [PDB ROS](PDB-ROS)
 * [PDB STM](PDB-STM)
 
 ## Teleop
