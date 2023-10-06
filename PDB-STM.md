@@ -50,7 +50,9 @@ $$R_{therm} = \frac{\frac{10000*V_{therm}}{V_{source}}}{1-\frac{V_{therm}}{V_{so
 ## ADC Current Calculations
 
 **Context**
+We have a PDB on the rover.
 
+![ESW System 2024 drawio](https://github.com/umrover/mrover-ros/assets/71603173/13eb49e7-a9c3-4e05-b9bf-7684708c8dbd)
 
 **Problem**
 
