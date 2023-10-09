@@ -7,6 +7,7 @@
 
 ## Navigation
 
+* [Second Camera Navigation Integration](Second-Camera-Navigation-Integration)
 * [Adaptive pure pursuit](Adaptive-Pure-Pursuit)
 * [URC vs. CIRC switch](URC-vs.-CIRC-switch)
 
