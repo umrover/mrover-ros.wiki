@@ -19,8 +19,7 @@ Publishes:
 ```
 string object_type
 float32 detection_confidence
-float32 image_x
-float32 image_y
+float32 heading
 ```
 
 Rough Steps:
