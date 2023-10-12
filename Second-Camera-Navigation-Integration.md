@@ -20,8 +20,7 @@ Tag[] tags
 `Tag.msg`
 ```
 uint8 id
-float32 image_x
-float32 image_y
+float32 bearing
 ```
 **Rough Steps**:
 1. Create a data structure/something in context for new messages from the secondary camera. Make sure to keep track of the time we last saw the tag. And since we might not consistently get updates/messages from the secondary camera, create a timeout/expiration of 5-10 seconds for each tag (similar expiration in get_fid_pos).
@@ -29,7 +28,7 @@ float32 image_y
 
 Description of state: Once the rover goes into the search state (starts the search spiral), look for the tag in both the ZED and new cameras. 
 * If the rover sees the tag in the ZED camera (even if the new camera sees it or not), this overrides any information from the new camera so the rover will drive to the tag normally (transition into approach post state).
-* If the rover sees the tag only in the new camera, not the ZED camera, the rover will transition into a new state (new approach post state: name of state to be determined). We can resolve the 3D array that the AR tag is on and drive along that array, but we won’t know how far the tag is from the rover since the zoom camera has no depth perception, unlike the ZED camera.
+* If the rover sees the tag only in the new camera, not the ZED camera, the rover will transition into a new state (new approach post state: name of state to be determined). Incorporate this new bearing and use the [DriveController](https://github.com/umrover/mrover-ros/wiki/Navigation#drivecontroller-class-current-architecture-likely-for-urc) to drive towards the tag. We won’t know how far the tag is from the rover since the zoom camera has no depth perception, unlike the ZED camera.
 * In this new state, as soon as we see the tag in the ZED camera, we will transition back to the regular approach post state.
 <img width="650" alt="Screenshot 2023-10-09 at 7 06 58 PM" src="https://github.com/umrover/mrover-ros/assets/101608185/fe813ad0-d65d-45b6-b6d2-9e71f58abae9">
 
