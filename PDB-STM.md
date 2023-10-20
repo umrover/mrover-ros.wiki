@@ -64,7 +64,7 @@ $$Temp = \frac{R_{therm}-47000}{6.400*10^{-3}}+25$$
 Now, we can plug the resistance of the thermistor into the equation and get the temperature in terms of the ADC value (as stated above, the voltage read by the ADC is the same as the voltage drop over the thermistor, so we can substitute $V_{ADC} = V_{therm}$):
 $$Temp = \frac{10000*\frac{val_{ADC} * 3.3 * \frac{1}{4096}}{3.3-(val_{ADC} * 3.3 * \frac{1}{4096})}-47000}{6.400*10^{-3}}+25$$
 
-In the code, this equation is broken down into the ADC Value, Thermistor resistance, and final temperature for readability.
+In the code, this equation is broken down into the ADC Value, Thermistor Resistance, and Final Temperature for readability.
 
 
 ## ADC Current Calculations
