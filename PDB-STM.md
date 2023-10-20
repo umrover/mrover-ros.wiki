@@ -56,7 +56,7 @@ $$R_{therm} = \frac{10000*V_{therm}}{3.3-V_{therm}}$$
 Now, since we have to resistance of the thermistor, we can relate that to the temperature. The 2023-2024 thermistor had a temperature coefficient($Co_{temp}$) of 6400 ppm per degree Celcius, or 6400 microOhms per degree Celcius or $6.400*10^{-3}$ Ohms per degree Celcius. 
 
 We also know the resistance at a base temperature($R_{base}$). In this case, the resistance at 25 degrees Celcius is 47000 Ohms. That means we can make the following equation:
-$$Temp = \frac{R_{therm}-R_{base}}{Co_{temp}}+25$$
+$$Temp = \frac{R_{therm}-R_{base}}{Co_{temp}}+temp_{base}$$
 
 And after plugging in the values we have:
 $$Temp = \frac{R_{therm}-47000}{6.400*10^{-3}}+25$$
