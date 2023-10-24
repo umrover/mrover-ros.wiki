@@ -18,6 +18,8 @@
 
 * [Real-time kinematic positioning](RTK)
 * [Dual GNSS Heading](Dual-GNSS-Heading)
+* [IMU Setup](IMU-setup)
+* [Tip Detection](Tip-Detection)
 
 ## ESW
 
