@@ -7,7 +7,8 @@
 
 ## Navigation
 
-* [Second Camera Navigation Integration](Second-Camera-Navigation-Integration)
+* [Approach Target Base State](Approach-Target-Base-State)
+  * [Second Camera Navigation Integration (LongRangeState)](Second-Camera-Navigation-Integration-(LongRangeState))
 * [Adaptive pure pursuit](Adaptive-Pure-Pursuit)
 * [URC vs. CIRC switch](URC-vs.-CIRC-switch)
 
