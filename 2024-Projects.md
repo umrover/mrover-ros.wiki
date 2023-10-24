@@ -17,6 +17,7 @@
 ## Localization
 
 * [Real-time kinematic positioning](RTK)
+* [Dual GNSS Heading](Dual-GNSS-Heading)
 
 ## ESW
 
