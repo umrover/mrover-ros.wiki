@@ -21,6 +21,7 @@ string object_type
 float32 detection_confidence
 float32 distance
 ```
+Object pose to tf tree in map frame
 
 Rough Steps:
 1. Run a pre-trained object detection model outside of ROS to confirm performance
@@ -28,24 +29,8 @@ Rough Steps:
 3. Write a function that takes the point cloud, compresses it into a 2D cv::Mat, and passes it into the model to detect the objects (see tag_detector.processing.cpp for an example of this)
 4. Find the point that corresponds to the center of the object bounding box in the Point Cloud and assign that as the Object's distance from the rover
 5. Create a publisher for the Object topic
-6. Write a function that publishes the detected Objects from the Point Cloud message to the Object topic
+6. Write a function that publishes the detected Objects from the Point Cloud message to the Object topic as well as the tf tree
 7. Determine a more robust way of detecting the Object's distance from ZED. Picking the center point of the bounding box could often be NaN or located somewhere in open space
 8. Revisit the image segmentation model and fine-tune with our own images if necessary
 
 See: https://github.com/umrover/mrover-ros/tree/percep/obj-detect/src/perception/object_detector
-
-<hr>
-
-We also need a node to put the detected object(s) into the TF tree so the rover can navigate toward them. This involves translating the tag from image_x, image_y pixel space to an SE3 pose relative to the rover. One possible way of doing this is determining the depth reading at image_x, image_y and navigating toward that point much like we do with ARTags. Another possible solution is to project the object into the ground plane and using the ground plane estimate and relative location of the rover to determine the pose of the object of interest.
-
-Node: `get_object_pose`
-
-Subscribes: 
-`Object.msg` topic published by `detect_objects`
-
-Either ZED depth or ground plane estimation
-
-Publishes: SE3 pose to the TF tree
-
-
-Note: This might have to run as a nodelet inside of the ZED wrapper nodelet configuration because passing images using ROS is costly.
