@@ -19,16 +19,18 @@ Publishes:
 ```
 string object_type
 float32 detection_confidence
-float32 heading
+float32 distance
 ```
 
 Rough Steps:
 1. Run a pre-trained object detection model outside of ROS to confirm performance
-2. Create a subscriber for the Image topic
-3. Write a function that takes an Image and passes it into the model to detect the objects
-4. Create a publisher for the Object topic
-5. Write a function that publishes the detected Objects from the Image message to the Object topic
-6. Revisit the image segmentation model and fine-tune with our own images if necessary
+2. Create a subscriber to the ZED point cloud topic
+3. Write a function that takes the point cloud, compresses it into a 2D cv::Mat, and passes it into the model to detect the objects (see tag_detector.processing.cpp for an example of this)
+4. Find the point that corresponds to the center of the object bounding box in the Point Cloud and assign that as the Object's distance from the rover
+5. Create a publisher for the Object topic
+6. Write a function that publishes the detected Objects from the Point Cloud message to the Object topic
+7. Determine a more robust way of detecting the Object's distance from ZED. Picking the center point of the bounding box could often be NaN or located somewhere in open space
+8. Revisit the image segmentation model and fine-tune with our own images if necessary
 
 See: https://github.com/umrover/mrover-ros/tree/percep/obj-detect/src/perception/object_detector
 
