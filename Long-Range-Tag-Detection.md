@@ -34,17 +34,25 @@ Tag[] tags
 `Tag.msg`
 ```
 uint8 id
-float32 image_x
-float32 image_y
+float32 bearing
 ```
 
-Note: This will most likely have to run as a [nodelet](http://wiki.ros.org/nodelet) since passing Image messages is costly otherwise.
+Note: This will most likely have to run as a [nodelet](http://wiki.ros.org/nodelet) under the perception_nodelet_manager since passing Image messages is costly otherwise.
 
 Rough Steps:
 1. Create a subscriber for the Image topic
 2. Write a function that takes an Image and detects tags
+3. Calculate the bearing of the tag based on the camera FOV (see below)
 3. Create a publisher for the Tag topic
 4. Write a function that publishes the detected tags from the Image message to the Tag topic
+
+<hr>
+
+**Tag Bearing**
+To tell navigation where to drive, we must compute a bearing from the tag information. This can be done using information about the ZED's camera [intrinsics](https://support.stereolabs.com/hc/en-us/articles/360007395634-What-is-the-camera-focal-length-and-field-of-view-) and the tag's location in pixel space.
+
+![FOV](https://github.com/umrover/mrover-ros/assets/51866496/1c8f8142-ea06-454e-bea2-0f90bf4e9772)
+
 
 <hr>
 
