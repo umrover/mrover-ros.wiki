@@ -1,4 +1,4 @@
-**Context**: [URC rules](https://urc.marssociety.org/home/requirements-guidelines) dictate that we must detect ArUco *tags*that are placed upon posts:
+**Context**: [URC rules](https://urc.marssociety.org/home/requirements-guidelines) dictate that we must detect ArUco tags that are placed upon posts:
 
 > The 3 posts will have GNSS coordinates that are within the vicinity of the posts,
 increasing in range from approximately 5-20 m.
