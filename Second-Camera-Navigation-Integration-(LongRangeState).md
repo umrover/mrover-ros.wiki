@@ -23,7 +23,7 @@ uint8 id
 float32 bearing
 ```
 **Rough Steps**:
-1. Create a data structure/something in context for new messages from the secondary camera. Make sure to keep track of the time we last saw the tag. And since we might not consistently get updates/messages from the secondary camera, create a timeout/expiration of 5-10 seconds for each tag (similar expiration in get_fid_pos).
+1. Create a data structure/something in context for new messages from the secondary camera.
 2. Create a new file for the new state. Add this state to the infrastructure and outline it. 
 
 Description of state: Once the rover goes into the search state (starts the search spiral), look for the tag in both the ZED and new cameras. 
