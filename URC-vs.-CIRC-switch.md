@@ -7,10 +7,11 @@
 **Interface** (more to be added)
 
 **Rough Steps:**
-1. Read through this year’s [URC rules](https://urc.marssociety.org/home/requirements-guidelines) and previous years' CIRC rules ([2023](https://circ.cstag.ca/2023/tasks/#traversal), [2022](https://circ.cstag.ca/2022/tasks/#reactor-patrol-route-traversal-task)) to find differences 
-2. Remove all code from the master branch related to gate since it is no longer needed by either competition
-3. Add a value in a .yaml file that we will set for either URC mode or CIRC mode
-4. Make CIRC changes. Throughout the code there will be if statements to perform certain actions based on the mode we are in
+1. Read through this year’s [URC rules](https://urc.marssociety.org/home/requirements-guidelines) and previous years' CIRC rules ([2023](https://circ.cstag.ca/2023/tasks/#traversal), [2022](https://circ.cstag.ca/2022/tasks/#reactor-patrol-route-traversal-task)) to find differences **DONE**
+2. Remove all code from the master branch related to gate since it is no longer needed by either competition **DONE**
+3. Add a value in a .yaml file that we will set for either URC mode or CIRC mode **DONE**
+4. Make CIRC changes. Throughout the code there will be if statements to perform certain actions based on the mode we are in 
+
 
 CIRC changes (more can be added):
 1. Create a new publisher, mTagIdPub, to publish the AR tag ID number (in perception code)
