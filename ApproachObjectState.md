@@ -10,12 +10,22 @@
 
 We will receive messages from perception:
 
-`Object.msg`
+`DetectedObject.msg`
 
 ```
-string object_type
+DetectedObjectType type
 float32 detection_confidence
-float32 heading
+float32 bearing
+float32 distance
+```
+DetectedObjectType is like an enum and looks like this:
+
+`DetectedObjectType.msg`
+
+```
+uint8 NO_OBJ=0
+uint8 MALLET=1
+uint8 WATER_BOTTLE=2
 ```
 
 **Rough Steps**:
