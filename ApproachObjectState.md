@@ -6,27 +6,10 @@
 
 **Solution**: Since we are also going to be traversing to objects, we will need to add another approach state specifically for the objects.
 
-**Interface**: (Subject to change)
+**Interface**:
 
-We will receive messages from perception:
-
-`DetectedObject.msg`
-
-```
-DetectedObjectType type
-float32 detection_confidence
-float32 bearing
-float32 distance
-```
-DetectedObjectType is like an enum and looks like this:
-
-`DetectedObjectType.msg`
-
-```
-uint8 NO_OBJ=0
-uint8 MALLET=1
-uint8 WATER_BOTTLE=2
-```
+Perception will publish information about permanent objects to the TF tree. Navigation will receive the information through the TF tree by querying what we are looking for (rubber mallet, water bottle).
 
 **Rough Steps**:
 1. Look at outline of the state in ENGIN|MRover/Software/Auton/New States folder in the shared drive.
+2. Add a state for approaching objects (ApproachObjectState) inherited from the new ApproachTargetBaseState. Traverse to objects in a similar way as the tags because we have a distance measurement provided by perception in the TF tree.
