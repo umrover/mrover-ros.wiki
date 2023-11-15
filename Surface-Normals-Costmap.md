@@ -26,3 +26,10 @@ Rough Steps:
 3. Project surface normals into local occupancy grid
 4. Apply transform on local occupancy grid from the zed frame to map frame
 5. Fill global costmap in using local costmap
+
+<hr>
+The local occupancy grid will be expressed in the ZED camera frame and the global occupancy grid will be expressed in the map frame. Determining the buckets in the global occupancy grid that are occupied will require expressing each bucket in the local occupancy grid as a point (i.e. the center of the bucket), transforming that point into the global map frame, then projecting that point into the global occupancy grid to mark the corresponding global grid bucket as occupied. A visualization of the local and global grids are below.
+
+![Screenshot from 2023-11-15 14-04-34](https://github.com/umrover/mrover-ros/assets/51866496/702fff05-1101-44f0-b95b-b2a7412df3b6)
+
+Ask an auton lead if you have any questions about this.
