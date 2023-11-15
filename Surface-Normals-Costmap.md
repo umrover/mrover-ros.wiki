@@ -14,9 +14,9 @@
 
 Node: `costmap`
 
-Subscribes: [sensor_msgs/PointCloud2](https://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/PointCloud2.html)
+Subscribes: [sensor_msgs/PointCloud2](https://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/PointCloud2.html) (ZED point cloud)
 
-Publishes: [nav_msgs/OccupancyGrid](https://docs.ros.org/en/melodic/api/nav_msgs/html/msg/OccupancyGrid.html)
+Publishes: [nav_msgs/OccupancyGrid](https://docs.ros.org/en/melodic/api/nav_msgs/html/msg/OccupancyGrid.html) (Global costmap)
 
 Note: This will have to run as a [nodelet](http://wiki.ros.org/nodelet) under the perception_nodelet_manager
 
