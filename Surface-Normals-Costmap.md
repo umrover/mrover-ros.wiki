@@ -6,11 +6,13 @@
 
 **Solution**: Perception will construct a local costmap using the ZED's point cloud [surface normals](https://www.stereolabs.com/docs/depth-sensing/using-depth/#getting-normal-map). This costmap will be stitched together over time in the map frame and allow navigation to autonomously path plan.
 
+**IMPORTANT NOTE**: The design for this has changed from having two separate nodes for projection and stitching respectively. This is because projection is relatively straightforward and we think having both steps in the same node is fine.
+
 <hr>
 
 **Interface** (subject to change)
 
-Node: `point_cloud_projection`
+Node: `costmap`
 
 Subscribes: [sensor_msgs/PointCloud2](https://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/PointCloud2.html)
 
@@ -20,6 +22,7 @@ Note: This will have to run as a [nodelet](http://wiki.ros.org/nodelet) under th
 
 Rough Steps:
 1. Create subscriber for the point cloud topic
-2. Compute surface normals from the point cloud using [PCL](https://pointclouds.org/documentation/classpcl_1_1_normal_estimation.html)
-
-<hr>
+2. Compute surface normals from the point cloud using [PCL](https://pointclouds.org/documentation/classpcl_1_1_normal_estimation.html) (see last year's branch https://github.com/umrover/mrover-ros/tree/arschallwig/cost-mapping for reference)
+3. Project surface normals into local occupancy grid
+4. Apply transform on local occupancy grid from the zed frame to map frame
+5. Fill global costmap in using local costmap
