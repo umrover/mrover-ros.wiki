@@ -4,6 +4,7 @@
 * [Object detection](Object-Detection)
 * [Surface normals costmap](Surface-Normals-Costmap)
 * [Spatial mapping for teleop](Spatial-Mapping)
+* [Lander auto-align](Lander-Auto-Align)
 
 ## Navigation
 
