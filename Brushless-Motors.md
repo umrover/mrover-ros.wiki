@@ -8,6 +8,13 @@ The Moteus controllers are used to control the brushless motors on the rover. We
 
 # Important (last updated 2/13/2023)
 
+
+## 2024 DRIVE (updated 1/17/2024)
+
+- To calibrate: `moteus_tool --calibrate --cal-hall --cal-motor-poles 28`
+- Use AUX1
+- Use hall pins 0, 1, 2
+
 ## FOR DRIVE and ARM JOINT C:
 To calibrate
 ```bash
