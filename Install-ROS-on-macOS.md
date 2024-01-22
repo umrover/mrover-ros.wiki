@@ -10,7 +10,7 @@ Although it is not officially supported, we have had success using RoboStack to 
 4. Run `mkdir -p ~/catkin_ws/src` and change directory to it with `cd ~/catkin_ws/src`
 5. Ensure you have your Git credentials set up. Clone the repository with: `git clone git@github.com:umrover/mrover-ros.git mrover`
 6. Ensure you are in the mrover repository: `cd ~/catkin_ws/src/mrover`
-7. Create the virtual environment, activate it, and configure it:
+7. Create the virtual environment, activate it, and configure it (it is OK if the last command complains):
 ```
 mamba create python=3.9 -n ros_env
 mamba activate ros_env
@@ -18,7 +18,6 @@ conda config --env --add channels conda-forge
 conda config --env --add channels robostack-staging
 conda config --env --remove channels defaults
 ```
-It is OK if that last command fails
 8. Now you should see "ros_env" somewhere in your prompt.
 9. Install needed packages:
 ```
