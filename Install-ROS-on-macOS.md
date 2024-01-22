@@ -26,6 +26,7 @@ mamba install compilers ccache ninja cmake pkg-config make opencv assimp bullet 
 ```
 10. Build dawn: `./scripts/build_dawn.sh`
 11. Install Python dependencies: `pip3 install -e ".[dev]"`
-12. Run `catkin build`
+12. `cd ~/catkin_ws` and do `catkin init`
+12. Run `catkin build`. Add `-i` for extra fun
 
 Every time you open a shell, you need to run: `mamba activate ros_env && source ../../setup/devel.sh`
