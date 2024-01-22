@@ -16,8 +16,9 @@ mamba create python=3.9 -n ros_env
 mamba activate ros_env
 conda config --env --add channels conda-forge
 conda config --env --add channels robostack-staging
-conda config --env --remove channels defaults || true
+conda config --env --remove channels defaults
 ```
+It is OK if that last command fails
 8. Now you should see "ros_env" somewhere in your prompt.
 9. Install needed packages:
 ```
