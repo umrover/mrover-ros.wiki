@@ -28,4 +28,4 @@ mamba install compilers ccache ninja cmake pkg-config make opencv assimp bullet 
 11. Install Python dependencies: `pip3 install -e ".[dev]"`
 12. Run `catkin build`
 
-Every time you open a shell, you need to run: `mamba activate ros_env && source ../../devel.sh`
+Every time you open a shell, you need to run: `mamba activate ros_env && source ../../setup/devel.sh`
