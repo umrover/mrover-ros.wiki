@@ -5,7 +5,7 @@ Although it is not officially supported, we have had success using RoboStack to 
 ### Steps
 
 1. Install homebrew: `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`
-2. Install miniforge: `brew install miniforge`. You should run `mamba init zsh` afterward and restart your shell.
+2. Install miniforge: `brew install miniforge`. You should run `conda init "$(basename "${SHELL}")"` afterward and restart your shell.
 3. Install Git LFS: `brew install git-lfs`. You should run `git lfs install` afterward.
 4. Run `mkdir -p ~/catkin_ws/src` and change directory to it with `cd ~/catkin_ws/src`
 5. Ensure you have your Git credentials set up. Clone the repository with: `git clone git@github.com:umrover/mrover-ros.git mrover`
