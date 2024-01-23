@@ -30,3 +30,9 @@ mamba install compilers ccache ninja cmake pkg-config make opencv assimp bullet 
 12. Run `catkin build`. Add `-i` for extra fun
 
 Every time you open a shell, you need to run: `mamba activate ros_env && source ~/catkin_ws/devel/setup.zsh`
+
+Optionally you can add the following line to the end of `~/.zshrc` for a shortcut
+
+`alias mrover="cd ~/catkin_ws/src/mrover && mamba activate ros_env && source ~/catkin_ws/devel/setup.zsh"`
+
+After adding and restarting your shell once, you should now be able to run `mrover` from anywhere to navigate to the repository, activate the virtual environment and source the setup script.
