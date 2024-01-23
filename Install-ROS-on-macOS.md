@@ -29,4 +29,4 @@ mamba install compilers ccache ninja cmake pkg-config make opencv assimp bullet 
 12. `cd ~/catkin_ws` and do `catkin init`
 12. Run `catkin build`. Add `-i` for extra fun
 
-Every time you open a shell, you need to run: `mamba activate ros_env && source ~/catkin_ws/devel/setup.sh`
+Every time you open a shell, you need to run: `mamba activate ros_env && source ~/catkin_ws/devel/setup.zsh`
