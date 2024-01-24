@@ -22,7 +22,7 @@ conda config --env --remove channels defaults
 9. Install needed packages:
 ```
 mamba install catkin_tools ros-noetic-ros-base ros-noetic-rviz ros-noetic-xacro ros-noetic-robot-localization
-mamba install compilers ccache ninja cmake pkg-config make opencv assimp bullet glfw fmt
+mamba install clang=16 clangxx=16 ccache ninja cmake pkg-config make opencv assimp bullet glfw fmt
 ```
 10. Build dawn: `./scripts/build_dawn.sh`
 11. Install Python dependencies: `pip3 install -e ".[dev]"`
