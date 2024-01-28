@@ -6,7 +6,7 @@ The BOOT0 pin only really matters for the first 4 clock cycles of the boot seque
 If it is held high, for example let's say you are using it as an I2C CLK line with an external pull up resistor, this can cause make the chip boot from a region other than flash, which could lead to erratic behavior and floating pins.
 
 ## Alternate Boot Options
-As you can see from the table below, there are actually other ways of selecting the boot region. In fact, there is one option (row 2) that completely bypasses the BOOT0 pin in order to boot from flash. This is the option we want if using the BOOT0 pin for its alternate functions.
+As you can see from the table below, there are actually other ways of selecting the boot region. In fact, there is one option (row 2) that completely bypasses the BOOT0 pin in order to boot from flash. This is the option we want if using the BOOT0 pin for its alternate functions.\
 ![image](https://github.com/umrover/mrover-ros/assets/55666129/a1fa6c0d-9d32-4765-aa1d-42b851ef1ac6)\
 _[STM32 G4 Series Manual](https://www.st.com/resource/en/reference_manual/dm00355726-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)_
 
