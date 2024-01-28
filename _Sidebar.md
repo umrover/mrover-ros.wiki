@@ -61,6 +61,8 @@
 
 [Raspberry Pi OS 64-bit Buster | MRover Setup](Raspberry-Pi-OS-64-bit-Buster-%7C-MRover-Setup)
 
+[STM32 Startup Boot Options](STM32-Startup-Boot-Options)
+
 ##### F23/W24 ESW Planning
 
 [Brushed Motors Planning](Brushed-Motors-Planning)
