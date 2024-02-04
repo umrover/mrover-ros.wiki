@@ -24,10 +24,11 @@ conda config --env --remove channels defaults
 mamba install catkin_tools ros-noetic-ros-base ros-noetic-rviz ros-noetic-xacro ros-noetic-robot-localization
 mamba install compilers ninja cmake pkg-config make opencv assimp bullet glfw fmt
 ```
-10. Build dawn: `./scripts/build_dawn.sh`
-11. Install Python dependencies: `pip3 install -e ".[dev]"`
-12. `cd ~/catkin_ws` and do `catkin init`
-12. Run `catkin build`. Add `-i` for extra fun
+10. Checkout integration branch containing build scripts: `git checkout integration`
+11. Build dawn: `./scripts/build_dawn.sh`
+12. Install Python dependencies: `pip3 install -e ".[dev]"`
+13. `cd ~/catkin_ws` and do `catkin init`
+14. Run `catkin build`. Add `-i` for extra fun
 
 Every time you open a shell, you need to run: `mamba activate ros_env && source ~/catkin_ws/devel/setup.zsh`
 
