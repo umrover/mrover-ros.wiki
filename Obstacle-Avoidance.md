@@ -17,7 +17,7 @@ f(n) = total estimated cost of path through point n <br />
 g(n) = cost so far to reach point n using costs in the local cost map <br />
 h(n) = distance from n to next obtainable point on search spiral (target) <br />
 
-**Interface**: We are provided a global 2D cost map from perception, sent over message. It will be an NxM matrix with float values representing 15m x 15m square area with origin at GNSS waypoint. The costmap will be thresholded. Each cell will contain one of three values: -1 (invalid), 0 (low cost), or 100 (high cost). The message type is [`nav_msgs/OccupancyGrid.msg`](https://docs.ros.org/en/melodic/api/nav_msgs/html/msg/OccupancyGrid.html). 
+**Interface**: We are provided a global 2D cost map from perception, sent over message. It will be an NxM matrix with float values representing 30m x 30m square area with origin at GNSS waypoint. The costmap will be thresholded. Each cell will contain one of three values: -1 (invalid), 0 (low cost), or 1 (high cost). The message type is [`nav_msgs/OccupancyGrid.msg`](https://docs.ros.org/en/melodic/api/nav_msgs/html/msg/OccupancyGrid.html). 
 
 **Rough Steps**:
 1. Learn how the new state machine library works. The code new code is merged into [master](https://github.com/umrover/mrover-ros). The files for the library are in src/util/state_lib and the updated states are in src/navigation. Some other examples of how to use the library are in test/util/state_lib.
