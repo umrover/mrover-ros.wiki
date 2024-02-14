@@ -39,7 +39,7 @@ Find your device and it's idVendor, idProduct, iProduct and iSerial numbers/tags
 ```
 SUBSYSTEM=="< your subsystem, normally tty for sub >", ATTRS{idVendor}=="< idVendor >", ATTRS{idProduct}=="< idProduct >", ATTRS{iProduct}=="< iProduct >", ATTRS{serial}=="< serial >", SYMLINK+="< name >"
 ```
-The name can be anything. Save the file and run the following command to restart udev:
+The name can be anything. You may have to remove the ‘iProduct` and/or `serial` attribute sections if they aren’t provided in `lsusb` or if the device doesn’t appear at the end of this procedure. Once done, save the file and run the following command to restart udev:
 ```
 sudo udevadm control --reload-rules && sudo service udev restart && sudo udevadm trigger
 ```
