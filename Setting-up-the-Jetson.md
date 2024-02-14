@@ -39,7 +39,11 @@ Find your device and it's idVendor, idProduct, iProduct and iSerial numbers/tags
 ```
 SUBSYSTEM=="< your subsystem, normally tty for sub >", ATTRS{idVendor}=="< idVendor >", ATTRS{idProduct}=="< idProduct >", ATTRS{iProduct}=="< iProduct >", ATTRS{serial}=="< serial >", SYMLINK+="< name >"
 ```
-The name can be anything. Save the file and reboot, you now should be able to access your serial device as `/dev/<name>`.
+The name can be anything. Save the file and run the following command to restart udev:
+```
+sudo udevadm control --reload-rules && sudo service udev restart && sudo udevadm trigger
+```
+You should now be able to access your serial device as `/dev/<name>`.
 
 This is useful since we use USB Dev Rules to set up /dev/gps and /dev/imu.
 
