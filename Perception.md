@@ -27,7 +27,7 @@ Update Loop:
 
 ### Overview
 
-As part of URC the rover must be able to identify two objects, a mallet and water bottle. These objects will be placed in close proximity to two GNSS coordinates and the rover has to identify, locate, and drive to these objects.
+As part of URC the rover must be able to identify two objects, a hammer and water bottle. These objects will be placed in close proximity to two GNSS coordinates and the rover has to identify, locate, and drive to these objects.
 
 ![Objects](https://github.com/umrover/mrover-ros/assets/134429827/60b235f1-41d0-4566-8cd7-b309939f314c)
 
