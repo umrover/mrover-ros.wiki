@@ -23,6 +23,32 @@ Update Loop:
 4) Publish all tags to the TF tree that have been seen enough times. Importantly this time they will be relative to the map frame not the rover.
 5) Draw the detected markers onto an image and then publish it
 
+## Object Detection
+
+### Overview
+
+As part of the URC the rover must be able to identify two objects, a mallet and water bottle. These objects will be placed in close proximity to two GNSS coordinates and the rover has to identify, locate, and drive to these objects.
+
+
+![Screenshot from 2024-01-29 17-18-19](https://github.com/umrover/mrover-ros/assets/134429827/53efbbea-4cd8-4b53-950f-1a7abf094eeb)
+
+### High Level Detection Method
+
+[OpenCV](https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html) is used to run detection on the camera stream. This gives us information about where the tag is in pixel space, specifically its four corners. We can then fuse this with point cloud data, which gives us the xyz position for any given pixel relative to the camera. Specifically, we query the pointcloud at the center of the marker and thus find its transform relative to the rover.
+
+![image](https://user-images.githubusercontent.com/20666629/168959240-7a4b6670-731c-42c0-8a82-066cf0825432.png)
+
+We then publish the tags to the [tf](http://wiki.ros.org/tf) tree.
+
+### Details
+
+Update Loop:
+1) Detect the IDs and vertices in pixel space of ArUco tags from the current camera frame.
+2) Add any new tags to the "immediate" map or update existing ones. We calculate the center here by finding the average of the four vertices. If we also have a point cloud reading for this tag publish it to the TF tree as an immediate tag relative to the rover. These readings are filled in by another callback.
+3) Decrement the hit counter of any tags that were not seen this frame. If it reaches zero remove them entirely from the immediate map.
+4) Publish all tags to the TF tree that have been seen enough times. Importantly this time they will be relative to the map frame not the rover.
+5) Draw the detected markers onto an image and then publish it
+
 ## Visual Odometry
 
 Visual Odometry is a method of determining where we are by tracking unique features across multiple camera frames.
