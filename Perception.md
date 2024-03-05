@@ -33,7 +33,7 @@ As part of URC the rover must be able to identify two objects, a hammer and wate
 
 ### High Level Detection Method
 
-At a high level, the detection algorithm uses a custom ML model trained (Using [Roboflow](https://roboflow.com/)) to identify hammers and water bottles. This model is then loaded and executed on the GPU using NVIDIA's [TensorRT](https://developer.nvidia.com/tensorrt) framework. TensorRT takes advantage of the Tensor Cores available on the Jetson's GPU to accelerate the networks forward pass. The forward pass returns  a pair of coordinates in image space, and using the pointcloud this location is then converted into an xyz position. Finally, the xyz position is published to the tf tree in map space where navigation can then move towards.
+At a high level, the detection algorithm uses a custom ML model trained (Using [Roboflow](https://roboflow.com/)) to identify hammers and water bottles. This model is then loaded and executed on the GPU using NVIDIA's [TensorRT](https://developer.nvidia.com/tensorrt) framework. TensorRT takes advantage of the Tensor Cores available on the Jetson's GPU to accelerate the networks forward pass. The forward pass returns  a pair of coordinates in image space, and using the pointcloud this location is then converted into an xyz position. Finally, the xyz position is published to the tf tree in map space where navigation can then move towards the object.
 
 ### Example Video
 https://youtu.be/1mlohZMx3wQ
