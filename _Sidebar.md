@@ -32,10 +32,6 @@
 
 [Setting up the Base Station](Setting-up-the-base-station)
 
-[Setting up the Pi](Setting-up-the-Pi)
-
-[Setting up static IPs](Setting-up-static-IPs)
-
 [Updating CI](Updating-CI)
 
 [Catkin Build Settings](Catkin-Build-Settings)
@@ -56,8 +52,6 @@
 [Raman](Raman)
 
 [ESW Starter Project](ESW-Starter-Project)
-
-[Raspberry Pi OS 64-bit Buster | MRover Setup](Raspberry-Pi-OS-64-bit-Buster-%7C-MRover-Setup)
 
 [STM32 Startup Boot Options](STM32-Startup-Boot-Options)
 
