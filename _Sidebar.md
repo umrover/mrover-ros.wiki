@@ -16,13 +16,13 @@
 ### General Tutorials and Resources
 [Command Line & Git](Intro-to-the-Command-Line-and-Git)
 
-[General Programming](General-Programming-Skills)
-
 [Best Practices](Best-Practices)
 
 [Code Style](Code-Style)
 
 [Contributing to the Wiki](Contributing-to-the-Wiki)
+
+### [Rover Operating Manual](Rover-Operating-Manual)
 
 ### Subteam-Specific Documentation
 
@@ -40,8 +40,6 @@
 [ESW Overview](ESW-Overview)
 
 [Electrical System Overview](Electrical-System-Overview)
-
-[Rover Operating Manual](Rover-Operating-Manual)
 
 [Science](Science)
 
@@ -61,8 +59,6 @@
 
 #### Teleop
 [Teleop Overview](Teleop-Overview)
-
-[GUI Setup/Troubleshooting](GUI-Setup-and-Troubleshooting)
 
 [GUI Style Checking](GUI-Style-Checking)
 
