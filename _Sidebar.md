@@ -66,10 +66,6 @@
 
 [GUI Style Checking](GUI-Style-Checking)
 
-[MoveIt for Software Members](MoveIt-for-Software-Members)
-
-[MoveIt for Arm Operators](MoveIt-for-Arm-Operators)
-
 [Teleop Starter Project](Teleop-Starter-Project)
 
 [Sample Vue Component](Sample-Vue-Component)
