@@ -5,14 +5,14 @@ Although it is not officially supported, we have had success using RoboStack to 
 ### Steps
 
 1. Install homebrew: `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`
-2. Install miniforge: `brew install miniforge`. You should run `conda init "$(basename "${SHELL}")"` and `mamba init zsh` afterward and restart your shell. After restarting you should see "base" in your prompt. We recommend adding `mamba deactivate` to the end of your `.zshrc` to preserve your Python environment previous to the install.
+2. Install miniforge: `brew install miniforge`. Run `conda init "$(basename "${SHELL}")"`. Restart your shell. Run `mamba init zsh`. Restart your shell again. Now you should see "base" in your prompt. We recommend adding `mamba deactivate` to the end of your `.zshrc` to preserve your Python environment previous to the install.
 3. Install Git LFS: `brew install git-lfs`. You should run `git lfs install` afterward.
 4. Run `mkdir -p ~/catkin_ws/src` and change directory to it with `cd ~/catkin_ws/src`
 5. Ensure you have your Git credentials set up. Clone the repository with: `git clone git@github.com:umrover/mrover-ros.git mrover`
 6. Ensure you are in the mrover repository: `cd ~/catkin_ws/src/mrover`
 7. Create the virtual environment, activate it, and configure it (it is OK if the last command complains):
 ```
-mamba create python=3.9 -n ros_env
+mamba create -n ros_env
 mamba activate ros_env
 conda config --env --add channels conda-forge
 conda config --env --add channels robostack-staging
