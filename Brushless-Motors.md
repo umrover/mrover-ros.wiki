@@ -62,12 +62,13 @@ All motei need a commutation source, for Rover applications this would be the ha
 The moteus supports a limited selection of absolute encoders. We use the [AS5048B](https://look.ams-osram.com/m/287d7ad97d1ca22e/original/AS5048-DS000298.pdf).
 
 Configure the moteus to read the absolute encoder data:
-1. Add an I2C device to the Aux port that the absolute encoder is wired to
-2. Change the motor_position.output or motor_position.reference_source as needed
+1. Configure I2C device 0 on the Aux port that the absolute encoder is wired to to be type: AS5048
+2. If there is only one absolute encoder on the moteus, the address should be 64. If there are multiple absolute encoders, refer to the reference sheet and selection pins
+3. Change the motor_position.output or motor_position.reference_source as needed
 
 ## Limit switches
 We handle limit switches in application layer code (ROS). However, we need to set the moteus up to have data on the limit switches ready. 
-1. Change the Pins configuration in tview. Go to Aux[]->Pins. Configure the pin(s) that the limit switch(s) are connected to to be digital_in and pull_up.
+1. Change the Pins configuration in tview. Go to aux[1,2]->Pins. Configure the pin(s) that the limit switch(s) are connected to to be digital_in and pull_up.
 2. Check that the pin values are updating as expected with the pin value in the Telemetry tab. Connect the limit switches and press them to see the values change. The values are a decimal conversion of binary bits based on which pins are high or low.
 
 # Other helpful commands
