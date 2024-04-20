@@ -69,7 +69,7 @@ After the download is complete you can click "Open Atlas Folder" and you will fi
 
 ## Setting up the offline map for the GUI
 
-The map tiles should be place in the src/teleop/gui/src/static/map directory of our code base. The map folder should just contained the numbered folders, like so:
+The map tiles should be place in the src/teleoperation/frontend/public/map/[urc wc circ] directory of our code base. The [urc wc circ] folder should just contained the numbered folders, like so:
 
 ![image](https://github.com/umrover/mrover-ros/assets/71604997/4a69674d-9342-4cc8-9478-a3567a9e4aee)
 
