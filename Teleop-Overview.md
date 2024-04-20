@@ -5,10 +5,10 @@ The Base Station GUI is the heads-up display used while the rover is being opera
 
 The GUI is responsible for fetching controller inputs, displaying sensor, GPS, and camera data, sending waypoints for the auton code to navigate to, controlling the various devices for science sample collection, and much more!
 
-## Jetson/Teleop
-Jetson/Teleop can be thought of as the "backend" of teleop. Here we write many callback functions in Python to respond and adjust drive/motor controls, camera views, and various aspects relating to the rover's robotic arm. This is also where our open loop code for controlling the drivetrain and robotic arm using open loop controls can be found.
+## Django
+This year, we added an official backend to our system: Django. The Vue frontend is able to communicate to the Django backend via websockets.
+All information needed for ROS goes through Django. Using this backend, we're able to save important information like GPS waypoints in the event of a refresh (which could potentially delete information). In Django, we handle all the callbacks from ROS and calculate the open/closed loop commands for the robotic arm.
 
 ## Robotic Arm Control/Inverse Kinematics
- Inverse Kinematics, or IK for short, is the mathematical problem of finding a set of joint angles in order to navigate the end affector of the rover's robotic arm to a certain point in space, as well as having it oriented in a specific way in that point in space.
+Inverse Kinematics, or IK for short, is the mathematical problem of finding a set of joint angles in order to navigate the end effector of the rover's robotic arm to a certain point in space, as well as having it oriented in a specific way in that point in space. We implemented a custom solver and are able to visual the arm's pose using THREE.js, a 3D web browser graphics renderer.
 
- The most promising package for accomplishing this in ROS thus far seems to be IKFast, detailed [here.](https://ros-planning.github.io/moveit_tutorials/doc/ikfast/ikfast_tutorial.html)
