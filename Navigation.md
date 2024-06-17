@@ -15,6 +15,8 @@
     3.5 [Partial Gate State](#Partial-Gate-State)
 
     3.6 [Gate State](#Gate-State)
+    
+    3.7 [Water Bottle State](#Water-Bottle-State)
 
 4. [Driver, FailureZones, and PathPlanner](#driver-failurezones-and-pathplanner) 
 
@@ -165,6 +167,13 @@ Transitions:
 
 * If we have finished all the points in the Trajectory: return done
 * Else stay in Gate
+
+### Water Bottle State
+Summary:
+
+Actions: 
+
+Transitions: 
 
 ## DriveController Class (Current Architecture, likely for URC)
 
