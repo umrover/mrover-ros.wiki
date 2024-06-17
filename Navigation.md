@@ -169,7 +169,7 @@ Transitions:
 * Else stay in Gate
 
 ### Water Bottle State
-Summary:
+Summary: The water bottle state is enacted similarly to the search state. The difference mainly being that the search spiral is modified where the rover will take a lower cost (a route that avoids obstacles). This lower cost route is found with the a custom implementation of the A-STAR. The algorithm uses an occupancy grid that shows the cost of each cell. After the algorithm adds the cost of distance from the search spiral and other factors that contribute to the rover getting stuck. 
 
 Actions: 
 
