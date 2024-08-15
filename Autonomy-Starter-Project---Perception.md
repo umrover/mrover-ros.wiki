@@ -22,7 +22,7 @@ add_message_files(
 )
 ```
 
-Now run `catkin build` in terminal or hit Ctrl-Shift-P in VSCode and run `CMake: Build` to generate the C++ code.
+Now run `catkin build` in terminal or hit Ctrl-Shift-P in VSCode and run `CMake: Build` to generate the C++ code. (For those interested the source can be see in `~/catkin_ws/devel/.private/mrover/include/mrover/StarterProjectTag.msg`)
 
 ### Detecting ArUco tags
 
