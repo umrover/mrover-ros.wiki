@@ -46,18 +46,7 @@ Now that we have our desired tag, it is time to publish it to the proper topic. 
 
 ### Testing your Work
 
-First you will want to edit the world to place the tag right in front of the rover. Open `starter_project.world` (Ctrl-P to search in VSCode) and find the following snippet:
-
-```xml
-...
-<model name='waypoint_post'>
-      <pose>5.5 2.0 0.5 0 0 4.71239</pose>
-...
-```
-
-The pose encodes the position and rotation of the tag in 3D space (X position Y position Z position X rotation Y rotation Z rotation). Change the position to `1.0 0.0 0.5` so it is right in front of the rover.
-
-Now run `roslaunch mrover starter_project.launch` to open the simulator. Then run `rostopic echo /tag` to monitor the output of perception. Make sure your node (the code you wrote) is not crashing in the log output!
+To test your tag detection algorithm run `roslaunch mrover starter_project.launch` to open the simulator. Then run `rostopic echo /tag` to monitor the output of perception. Make sure your node (the code you wrote) is not crashing in the log output!
 
 ### Debugging
 
