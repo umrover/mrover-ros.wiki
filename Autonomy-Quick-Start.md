@@ -9,7 +9,7 @@ From catkin_ws first run the navigation launch file:
 This starts the simulation environment and starts all necessary nodes for the autonomy mission.
 
 
-<img width="400" alt="image" src="https://raw.githubusercontent.com/umrover/mrover-ros/JRA/starter-project/data/starter_project/rover_and_hammer.png">
+<img width="400" alt="image" src="https://media.githubusercontent.com/media/umrover/mrover-ros/JRA/starter-project/data/starter_project/rover_and_hammer.png">
 <img width="400" alt="image" src="https://user-images.githubusercontent.com/20312121/187812246-5f82cebf-616c-498d-a314-daacc54ccf1e.png">
 
 
