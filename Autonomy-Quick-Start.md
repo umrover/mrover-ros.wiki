@@ -4,7 +4,7 @@ This tutorial will take you through starting up the autonomy system and running 
 
 From catkin_ws first run the navigation launch file: 
 
-`roslaunch mrover auton_sim.launch`
+`roslaunch mrover starter_project.launch`
 
 This starts the simulation environment and starts all necessary nodes for the autonomy mission.
 
