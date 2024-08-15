@@ -1,6 +1,6 @@
 # Overview
 
-![Starter Project Scene](https://user-images.githubusercontent.com/20666629/188174126-78f4ada7-c682-469b-af3e-b7663213bf81.png)
+![Starter Project Scene](https://media.githubusercontent.com/media/umrover/mrover-ros/JRA/starter-project/data/starter_project/rover_and_tag.png)
 
 Welcome to the autonomy starter project tutorial! In this tutorial, you will write code for all three subsystems encompassed by autonomy: perception, navigation, and localization. You will then put them all together in order to complete a task with a simulated rover. The goal is to familiarize yourself with what type of problems we tackle and how to do that with our codebase.
 
