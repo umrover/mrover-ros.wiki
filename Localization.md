@@ -141,7 +141,7 @@ A general algorithm flowchart is shown below:
 
 ## Determining the System Model
 
-At its core, the Kalman filter is a recursive function. We use this fact to determine the system model matrices $A$, $H$, $Q$, and $R$.
+At its core, the Kalman filter is a recursive function. We use this fact to determine the system model matrices $A$, $H$, $Q$, and $R.$
 
 Linear state estimation is defined recursively by:
 
