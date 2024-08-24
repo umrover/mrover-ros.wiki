@@ -171,7 +171,7 @@ The error covariance is instead computed separately and makes use of the error m
 
 First, the Kalman Gain $K_k$ is computed. This determines how much “weight” the algorithm gives incoming measurements. The more weight, the more the incoming measurement influences the state estimate. 
 
-The estimate is computed using the state prediction, Kalman gain, and the difference between the measurement and predicted measurement $Hx_k$. The error covariance is also calculated, and will be used to predict the ${k + 1}^{th}$ error covariance. 
+The estimate is computed using the state prediction, Kalman gain, and the difference between the measurement and predicted measurement $H{\hat{x_k}}^{-}$. The error covariance is also calculated, and will be used to predict the ${k + 1}^{th}$ error covariance. 
 
 
 TODO:
