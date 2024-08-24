@@ -50,7 +50,7 @@ __TODO__: add section about cameras and visual odometry
 
 
 
-## GPS Linearization
+# GPS Linearization
 The geodetic coordinates (latitude, longitude, altitude) that the GPS gives us are very hard to work with, since they can be very inconvenient and unintuitive over small distances. To solve this problem, we can linearize them into cartesian coordinates (x, y, z) using an ENU local tangent plane approximation.
 
 <p align="center">
@@ -64,22 +64,22 @@ The linearization is computed by first converting the geodetic coordinates from 
 
 The local tangent plane is centered at a reference geodetic coordinate, which is a (latitude, longitude, altitude) coordinate that we choose which is close enough to the area of operation that the linearization approximation is accurate. This means __the reference coordinate needs to be changed__ when the rover is being operated in very different geographical location, such as when we move from Michigan to Utah for our competition.
 
-### Accuracy
+## Accuracy
 It's difficult to measure the accuracy of the tangent plane linearization, since we don't have any pairs of ground truth geodetic coordinates that are a known distance apart (maybe you could find some of these online). What we've done to measure accuracy is use [this calculator](https://www.gpsvisualizer.com/calculators) to calculate distance between geodetic coordinates (that were around 30 km apart) and compare that calculated distance to the distance calculated through linearization. The calculator uses [Vincenty's Formulae](https://en.wikipedia.org/wiki/Vincenty%27s_formulae) to calculate distance, which is accurate within a millimeter. Unfortunately the calculator is only precise to 1 meter, so the only hard accuracy bound we can give is __within 1 meter across 30km__. If we want a tighter bound, we could find a higher precision calculator that uses the same formula and compare to that.
 
 Having a tight accuracy bound probably isn't all that important, because small inaccuracies probably won't be reflected in our system's actual performance. This is because our target geodetic waypoints are linearized using the same algorithm, so effectively both our measured position and our target position are being mapped through the same function. The properties of this linearization function mean that even if it maps our current GPS geodetic coordinate to an incorrect cartesian coordinate, it will map our target coordinate to an incorrect cartesian coordinate in the same way. This means our distance to the target will still approach zero as we get closer to the target, and the distance between position and target will have all of the properties required for our navigation to work, even if the actual distances are inaccurate.
 
-## Guide to Localization Frames
+# Guide to Localization Frames
 When determining and defining where the robot is, we have to deal with an inherent tradeoff in data quality. Usually data sources can be either locally accurate or globally accurate, but it is much more difficult to get a single source of data that is both globally and locally accurate.
 
 This problem is addressed by the standards introduced in [REP 105](https://www.ros.org/reps/rep-0105.html) (which you should read to get a general overview). Unfortunately, the REP uses some misleading terms and gives a somewhat confusing explanation, so here is a hopefully more clear way of explaining it.
 
 First, a few important notes and definitions:
 
-### local vs global accuracy
+## local vs global accuracy
 In the context of localization, we often talk about local and global accuracy, so we need to be very clear about what these things mean. Locally accurate data must change in a smooth way, i.e. no discrete/discontinuous jumps. However, it may drift over time without bounds, meaning it can gradually accumulate large errors. On the other hand, globally accurate data must not drift significantly over time, but may have discrete/discontinuous jumps at any time. These definitions are of course a little bit vague, since they somewhat depend on the idea of a short vs long period of time, but this isn't usually a problem since we don't deal with a lot of significant edge cases.
 
-### abstraction of sensor data sources into transforms
+## abstraction of sensor data sources into transforms
 For the purposes of this explanation, we will abstract away any sensor processing/fusion algorithms and just imagine all localization data sources as providing a transform telling us where the robot is located. A global sensor transform will be relative to a fixed frame, in this case the `map` frame. A local sensor transform on the other hand may be relative to any arbitrary starting point, so long as the transform obeys the rules of local accuracy.
 
 <p align="center">
@@ -109,7 +109,7 @@ The transform from the map frame to the odom frame, which we will call map_to_od
 
 
 
-### Using these frames in practice
+## Using these frames in practice
 The main benefit of this system is having an organized way of separately accessing local and global localization data. For applications where you need a locally accurate localization source, you can get the `odom_to_base_link` transform from the TF tree and use that as your robot pose. Similarly, for applications where you need globally accurate localization, you can get the `map_to_odom` transform from the TF tree and use it as your robot pose (for exact syntax, see the wiki section about the TF tree or just google it).
 
 Here's a simple example of using these localization frames: suppose we have a simple 4 wheeled robot equipped with a GPS unit and wheel encoders. The GPS provides a globally accurate source of localization data, while the wheel encoder data can be fed into a sensor processing algorithm to produce a locally accurate source of localization data. 
@@ -120,17 +120,61 @@ Suppose we want to write a function that rotates the robot 90 degrees in place. 
 
 Now suppose we want to write a function to drive to a specific waypoint on our map, a mile away. Since this routine will take a while and is based on absolute measurements (relative to the map frame), we need to use a globally accurate data source to avoid drift and so we can measure relative to the map frame. To do this, we will get the `map_to_odom` transform from the TF tree, look at its position, and then use a drive controller to drive the robot in the direction of the waypoint until the position we read from `map_to_odom` is close enough to our target waypoint.
 
-## Global EKF
+# Global EKF
 To get a globally accurate estimate of the rover's pose, we use an Extended Kalman Filter (EKF) that fuses GPS and IMU data. The EKF outputs a more accurate, less noisy pose estimate which is then published to the TF tree effectively as the `map->base_link` transform.
 
+# Kalman Filters and Sensor Fusion
+
+A Kalman filter is a dynamic low-pass filter that reduces noise in sensor measurements. It is a 2-phase recursive algorithm consisting of a prediction step and estimation step, allowing it to accept many inputs at various points for the best possible estimation of the system's state. This kind of sensor fusion is integral to the localization subsystem to provide accurate pose information. 
+
+A general algorithm flowchart is shown below:
+
+<img width="660" alt="Screenshot 2024-08-24 at 3 29 28 PM" src="https://github.com/user-attachments/assets/a198556f-1297-4e62-a0d6-0263d732404c">
+
+ - Inputs: sensor measurement(s) ($z$, n x 1 column matrix). Can be obtained from a variety of sources. For example, gyroscope and accelerometer data are often fused to produce a 3D orientation measurement.
+
+ - Outputs: state variable ($x_k$, m x 1 column matrix). What you want to estimate - this does not have to be the same type as the input. For example, a very common use of the Kalman filter takes in position (measurement) to estimate velocity (state).
+
+ - System model: Parameters for the Kalman filter (matrices $A$, $H$, $Q$, $R$). Dependent on the process being estimated and amount of noise in sensors. More on this below.
+
+ - Additional Notes: hat symbol ($\hat{x_k}$) denotes estimation, minus symbol (${\hat{x_k}}^{-}$) denotes prediction.
+
+## Determining the System Model
+
+At its core, the Kalman filter is a recursive function. We use this fact to determine the system model matrices $A$, $H$, $Q$, and $R$.
+
+Linear state estimation is defined recursively by:
+
+## $x_k = Ax_{k-1} + w_k$
+
+Where $w_k$ is the state error and $A$ is the n x n state transition matrix. Because the state estimation is linear, it follows that no elements within $A$ may depend on the state variable $x_k$. An extended Kalman filter (EKF) is a generalized version of the Kalman filter that allows for nonlinear state estimation.
+
+Sensor measurement is defined by:
+
+## $z = Hx_k + v_k$
+
+Where $v_k$ is the measurement error, and $H$ is the m x n matrix that maps state to measurement.
+
+$Q$ and $R$ are the process covariance and sensor covariance matrices respectively. These are sometimes given by the manufacturer, otherwise they are tuned from the information given on the sensor's noise level and educated guesses on how it affects the state variable.
+
+## Prediction and Estimation
+
+After providing the filter with an initial state and error covariance, the prediction and estimation steps loop to continuously receive new data and update the state estimate. 
+
+### Prediction
+
+The algorithm predicts the state estimate and the error covariance. Notice that the equation used to predict the state estimate is identical to the linear state estimation function, only without the error term.
+
+The error covariance is instead computed separately and makes use of the error matrix $Q$. 
+
+### Estimation
+
+First, the Kalman Gain $K_k$ is computed. This determines how much “weight” the algorithm gives incoming measurements. The more weight, the more the incoming measurement influences the state estimate. 
+
+The estimate is computed using the state prediction, Kalman gain, and the difference between the measurement and predicted measurement $Hx_k$. The error covariance is also calculated, and will be used to predict the ${k + 1}^{th}$ error covariance. 
+
+
 TODO:
-### Sensor Covariance
-
-### What is an EKF?
-
-### Prediction Step
-
-### Correction Step
 
 ### Sensor Inputs
 
