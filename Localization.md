@@ -131,7 +131,7 @@ A general algorithm flowchart is shown below:
 
 <img width="660" alt="Screenshot 2024-08-24 at 3 29 28 PM" src="https://github.com/user-attachments/assets/a198556f-1297-4e62-a0d6-0263d732404c">
 
- - Inputs: sensor measurement(s) ($z$, n x 1 column matrix). Can be obtained from a variety of sources. For example, gyroscope and accelerometer data are often fused to produce a 3D orientation measurement.
+ - Inputs: sensor measurement(s) ($z$, n x 1 column matrix). Can be obtained from a variety of sources. For example, magnetometer and accelerometer data are often fused to produce a 3D orientation measurement.
 
  - Outputs: state variable ($x_k$, m x 1 column matrix). What you want to estimate - this does not have to be the same type as the input. For example, a very common use of the Kalman filter takes in position (measurement) to estimate velocity (state).
 
