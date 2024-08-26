@@ -120,9 +120,6 @@ Suppose we want to write a function that rotates the robot 90 degrees in place. 
 
 Now suppose we want to write a function to drive to a specific waypoint on our map, a mile away. Since this routine will take a while and is based on absolute measurements (relative to the map frame), we need to use a globally accurate data source to avoid drift and so we can measure relative to the map frame. To do this, we will get the `map_to_odom` transform from the TF tree, look at its position, and then use a drive controller to drive the robot in the direction of the waypoint until the position we read from `map_to_odom` is close enough to our target waypoint.
 
-# Global EKF
-To get a globally accurate estimate of the rover's pose, we use an Extended Kalman Filter (EKF) that fuses GPS and IMU data. The EKF outputs a more accurate, less noisy pose estimate which is then published to the TF tree effectively as the `map->base_link` transform.
-
 # Kalman Filters and Sensor Fusion
 
 A Kalman filter is a dynamic low-pass filter that reduces noise in sensor measurements. It is a 2-phase recursive algorithm consisting of a prediction step and estimation step, allowing it to accept many inputs at various points for the best possible estimation of the system's state. This kind of sensor fusion is integral to the localization subsystem to provide accurate pose information. 
@@ -163,11 +160,18 @@ After providing the filter with an initial state and error covariance, the predi
 
 ### Prediction
 
-The algorithm predicts the state estimate and the error covariance. Notice that the equation used to predict the state estimate is identical to the linear state estimation function, only without the error term.
+<img width="200" alt="Screenshot 2024-08-26 at 10 58 54 AM" src="https://github.com/user-attachments/assets/9569dc51-8781-4aa2-be4c-e00fe986271e"><br>
+
+The algorithm predicts the state estimate and the error covariance using the above equations. Notice that the equation used to predict the state estimate is identical to the linear state estimation function, only without the error term.
 
 The error covariance is instead computed separately and makes use of the error matrix $Q$. 
 
 ### Estimation
+
+<img height="70" alt="Screenshot 2024-08-26 at 11 01 36 AM" src="https://github.com/user-attachments/assets/310d9aa0-ffc4-49b2-b4d9-d6c829e2eb65"><br>
+<img height="70" alt="Screenshot 2024-08-26 at 11 01 42 AM" src="https://github.com/user-attachments/assets/f0993933-b789-4a53-9bd8-70d467b9dac7"><br>
+<img height="70" alt="Screenshot 2024-08-26 at 11 01 47 AM" src="https://github.com/user-attachments/assets/40e63dba-b733-4fe2-ba93-c84842cc9caf"><br>
+
 
 First, the Kalman Gain $K_k$ is computed. This determines how much “weight” the algorithm gives incoming measurements. The more weight, the more the incoming measurement influences the state estimate. 
 
