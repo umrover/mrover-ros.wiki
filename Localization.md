@@ -177,6 +177,9 @@ First, the Kalman Gain $K_k$ is computed. This determines how much “weight” 
 
 The estimate is computed using the state prediction, Kalman gain, and the difference between the measurement and predicted measurement $H{\hat{x_k}}^{-}$. The error covariance is also calculated, and will be used to predict the ${k + 1}^{th}$ error covariance. 
 
+## Global EKF
+
+To get a globally accurate estimate of the rover's pose, we use an EKF that fuses GPS and IMU data. The EKF outputs a more accurate, less noisy pose estimate which is then published to the TF tree effectively as the `map->base_link` transform.
 
 TODO:
 
