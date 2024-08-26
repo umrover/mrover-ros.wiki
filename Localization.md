@@ -160,7 +160,7 @@ After providing the filter with an initial state and error covariance, the predi
 
 ### Prediction
 
-<img width="200" alt="Screenshot 2024-08-26 at 10 58 54 AM" src="https://github.com/user-attachments/assets/9569dc51-8781-4aa2-be4c-e00fe986271e"><br>
+<img height="100" alt="Screenshot 2024-08-26 at 10 58 54 AM" src="https://github.com/user-attachments/assets/242c0bee-b64f-4d93-8e5d-e0939eff95b6"><br>
 
 The algorithm predicts the state estimate and the error covariance using the above equations. Notice that the equation used to predict the state estimate is identical to the linear state estimation function, only without the error term.
 
@@ -168,9 +168,9 @@ The error covariance is instead computed separately and makes use of the error m
 
 ### Estimation
 
-<img height="70" alt="Screenshot 2024-08-26 at 11 01 36 AM" src="https://github.com/user-attachments/assets/310d9aa0-ffc4-49b2-b4d9-d6c829e2eb65"><br>
-<img height="70" alt="Screenshot 2024-08-26 at 11 01 42 AM" src="https://github.com/user-attachments/assets/f0993933-b789-4a53-9bd8-70d467b9dac7"><br>
-<img height="70" alt="Screenshot 2024-08-26 at 11 01 47 AM" src="https://github.com/user-attachments/assets/40e63dba-b733-4fe2-ba93-c84842cc9caf"><br>
+<img height="50" alt="Screenshot 2024-08-26 at 11 01 36 AM" src="https://github.com/user-attachments/assets/d0be7378-720a-436c-a100-1916497fad1e"><br>
+<img height="50" alt="Screenshot 2024-08-26 at 11 01 42 AM" src="https://github.com/user-attachments/assets/d8d40f04-ef6b-4fa0-8bda-cdd9dc50495b"><br>
+<img height="50" alt="Screenshot 2024-08-26 at 11 01 47 AM" src="https://github.com/user-attachments/assets/c173d453-5d80-4201-9adf-7de8efa69929"><br>
 
 
 First, the Kalman Gain $K_k$ is computed. This determines how much “weight” the algorithm gives incoming measurements. The more weight, the more the incoming measurement influences the state estimate. 
