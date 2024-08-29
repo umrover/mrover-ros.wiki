@@ -6,10 +6,8 @@ In simple terms, localization is just figuring out where the robot is. In the ca
 GPS (Global Positioning System) is a system that uses signals from an array of satellites orbiting earth to figure out where you are on the planet (read more about how this works [here](https://en.wikipedia.org/wiki/Global_Positioning_System)). We use a GPS unit mounted to the rover, which outputs our position on the earth in degrees latitude and degrees longitude.
 
 <p align="center">
-   <img src="https://user-images.githubusercontent.com/32557768/189783892-0ada5db3-5be6-4ce7-8665-06aa7e897b7e.png" width="600" />
+   <img src="https://user-images.githubusercontent.com/32557768/189783892-0ada5db3-5be6-4ce7-8665-06aa7e897b7e.png" width="600">
 </p>
-
-TODO: copy/adapt [David's RTK wiki page](https://github.com/umrover/mrover-workspace/wiki/Introduction-to-RTK) (and any other useful pages) from the old mrover workspace into here
 
 ### GPS Driver
 
@@ -18,6 +16,47 @@ TODO: copy/adapt [David's RTK wiki page](https://github.com/umrover/mrover-works
 We use an [ArduSimple RTK2B Budget](https://www.ardusimple.com/product/simplertk2b/) GPS receiver. Once configured, this receiver outputs [NMEA messages](https://en.wikipedia.org/wiki/NMEA_0183) ([full reference here](https://gpsd.gitlab.io/gpsd/NMEA.html)) over USB, which contain all of the GPS data we need for our autonomy system. In order to get them from serial messages on a USB port to ROS messages sent to our autonomy nodes, we need a GPS driver.
 
 Fortunately, there is already a ROS package that handles this for us, called [nmea_navsat_driver](http://wiki.ros.org/nmea_navsat_driver). This package can be configured to read from a certain USB port at a certain baud rate, and to accept messages that produce either estimated position covariance or estimated velocity. These parameters are configured in `config/esw.yaml`. The driver will then publish [NavSatFix](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/NavSatFix.html) messages to the `\fix` topic, which contains the information we want.
+
+### RTK
+
+Real-Time Kinematics (RTK) is a technique used to improve the accuracy of satellite-based positioning (like GPS). It uses measurements of the phase of a signal's carrier wave in addition to the content of the signal (GPS data) in order make a positioning observation. In addition, the system relies on real-time corrections coming from a base station or an aggregate of base stations who also measure the phase of carrier wave signals. This allows the units to calculate their relative position to within millimeters, although their absolute position is accurate only to the same accuracy as the computed position of the base station. The typical nominal accuracy for these systems is 1 centimeter ± 2 parts-per-million (ppm) horizontally and 2 centimeters ± 2 ppm vertically.
+
+The range to a satellite is essentially calculated by multiplying the carrier wavelength times the number of whole cycles between the satellite and the rover and adding the phase difference. Determining the number of cycles is non-trivial, since signals may be shifted in phase by one or more cycles. This results in an error equal to the error in the estimated number of cycles times the wavelength, which is 19 cm for the L1 signal. Solving this so-called integer ambiguity search problem results in centimeter precision. The error can be reduced with sophisticated statistical methods that compare the measurements from the coarse-acquisition (C/A) signals and by comparing the resulting ranges between multiple satellites.
+
+<p align="center">
+   <img src="https://github.com/user-attachments/assets/037d431c-70c4-4af1-8ce2-39d379c60d37" height="400">
+</p>
+
+#### How MRover Uses RTK
+
+Our RTK configuration currently consists of one base station module and one rover module. The easiest way to remember our configuration is as follows, the base station rtk module will be located on the MRover base station and the rover rtk module will be located on the MRover rover.
+
+ - Networking: the base station's RTCM corrections are sent over LCM to the rover where they are written over serial directly to the rover's gps module. The result being that if the base station is working correctly and you can communicate with the rover then the connection between the base station and rover gps modules has already been established.
+
+ - On the base station, the `base_station/gps` program should be run to interface with the base station gps module, the device file for the base station gps module may vary based on what devices are currently plugged in but it is expected to be a `ttyACM` device where a number starting from zero is appended to the device name to specify which device is which. Expect the base station gps filepath to be `/dev/ttyACM0` and you should probably be fine. If you need to change the file path to the mounted device file you can do so by changing the config file located in `config/gps/config.json`. The relevant key to change is `filename` for the `base_station` object.
+
+ - On the rover, the `jetson/gps` program should be run to interface with the rover gps module, the device file for the rover gps module may vary based on the devices that are currently plugged in but will most likely be some variant of `/dev/ttyACM`. Expect the rover gps filepath to be `/dev/ttyACM0` when running on the physical rover. If you are testing both the rover and base station gps modules connected to a single computer, then first plug in the base_station and then the rover, the rover gps module should be mounted to the device file `/dev/ttyACM1`. If you need to change the expected filepath you can do so on the config `config/gps/config.json` the object of interest is currently labeled `onboard` but may at some point be renamed to `jetson`. The relevant field is `filename`.
+
+#### The Config
+
+The config is located in `config/gps` and holds configuration information for both the base station and rover gps code.
+
+For rover:
+ - `baudrate`: The baud rate the rover gps module is configured to communicate at over serial
+
+ - `filename`: The path to the device file that the rover gps module is mounted to
+
+ - `max_error_count`: The number of consecutive exceptions that can occur before the error is propagated forward and crashes the program
+
+ - `sleep`: The amount of time in seconds that the gps code should take to release priority to other co-routines (listen for rtcm corrections)
+
+For basestation: 
+
+ - `baudrate`: The baud rate the base station gps module is configured to communicate at over serial
+
+ - `filename`: The path to the device file that the base staion gps module is mounted to
+
+ - `buffsize`: The size in bytes that each lcm message should be. Too small of a buffsize may result in the rover module not accepting the rtcm corrections and too large of a buffsize may cause networking issues
 
 
 ## IMU
@@ -45,9 +84,13 @@ To get this data from serial to the ROS network, we have an IMU driver node. thi
 
 For information on the design process and decisions behind the IMU driver, read [this discussion](https://github.com/umrover/mrover-ros/discussions/167).
 
+## Cameras
 
-__TODO__: add section about cameras and visual odometry
+We currently use the [ZED 2i](https://www.stereolabs.com/products/zed-2). Existing algorithms have the capability of detecting visual features seen by the camera and matching them across frames, allowing us to determine how they have shifted over time. We can then use this information to derive the camera's movement and estimate pose in a technique known as visual odometry.
 
+![feature_matching](https://github.com/user-attachments/assets/a32186d4-9885-44ec-9c2f-0f68e340db31)
+
+Functions such as the [8-Point Algorithm](https://docs.opencv.org/4.x/da/de9/tutorial_py_epipolar_geometry.html) can identify the rotation and translation matrices $R$ and $T$ from 8 (as its name suggests) matched features. Put together, these produce a `odom->base_link` transform that describes pose.
 
 
 # GPS Linearization
@@ -90,7 +133,7 @@ For the purposes of this explanation, we will abstract away any sensor processin
 Since pose is relative (see SE3 wiki entry), we need to define where the robot is relative to some "fixed" frame. Fixed in this case means it does not move relative to the thing/place we are navigating in, which we will call the world. We will use the "map" frame as our fixed frame, and the pose of the robot will be defined relative to that frame, i.e. it will be defined as a transform from map to the robot.
 
 ### `base_link`
-The base_link frame is simply the frame of the robot. It is rigidly attached to the robot, and in our case is located at the center of the chassis (TODO: is this true?).
+The base_link frame is simply the frame of the robot. It is rigidly attached to the robot, and in our case is located at the center of the chassis.
 
 ### `odom`
 The odom frame is an intermediate frame in between map and base_link. It doesn't really have a physical representation, but it gives us a good way to separate local and global data sources. Odom essentially acts as a local reference frame for the robot. This means that the pose of the robot relative to the odom frame should always be locally accurate, but doesn't need to be globally accurate.
@@ -180,9 +223,3 @@ The estimate is computed using the state prediction, Kalman gain, and the differ
 ## Global EKF
 
 To get a globally accurate estimate of the rover's pose, we use an EKF that fuses GPS and IMU data. The EKF outputs a more accurate, less noisy pose estimate which is then published to the TF tree effectively as the `map->base_link` transform.
-
-TODO:
-
-### Sensor Inputs
-
-### Output Publishing Configuration
