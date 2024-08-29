@@ -32,7 +32,7 @@ Now proceed to [perception-specific page](./Autonomy-Starter-Project---Perceptio
 
 
 # Localization
-Make sure you read the beginning of the [Localization page](./Localization) before working on this part of the project.
+Make sure you read the "GPS", "IMU", "GPS Linearization", and "Guide to Localization Frames" sections from the [Localization page](./Localization) before working on this part of the project (RTK is beyond the scope of our starter project but recommended).
 
 For localization, you will write a ROS node that uses GPS and IMU data to figure out where the rover is, and then publish this information as a transform in the TF tree. Here is the interface your node should follow:
 
