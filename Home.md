@@ -22,4 +22,4 @@ Reach out to software leadership at [rover-software-team@umich.edu](mailto:rover
 
 MRover, and specifically the Software Branch, is committed to creating an environment in which all members are comfortable. Any student at UMich should be able to join the Software Branch, put in the work, and feel included as a valued member. A culture of inclusivity will lead to Software members being able to contribute their best work and get the most out of their experience.
 
-All MRover Software members, from leads to returners to new members, are responsible for contributing to and maintaining a welcoming and collaborative environment. If you as an individual have any concerns at any time, please tell a lead. You can also reach out to Prashant Saxena, the Vice President, or another EBoard member.
+All MRover Software members, from leads to returners to new members, are responsible for contributing to and maintaining a welcoming and collaborative environment. If you as an individual have any concerns at any time, please tell a lead. You can also reach out to Ben Houle, the Vice President, or another EBoard member.
