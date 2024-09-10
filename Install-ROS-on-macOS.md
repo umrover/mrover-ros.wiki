@@ -12,13 +12,13 @@ Although it is not officially supported, we have had success using RoboStack to 
 6. Ensure you are in the mrover repository: `cd ~/ros2_ws/src/mrover`
 7. Create the virtual environment, activate it, and configure it (it is OK if the last command complains):
 ```
-mamba create python=3.10 -n ros_env
-mamba activate ros_env
+mamba create python=3.10 -n ros2_env
+mamba activate ros2_env
 conda config --env --add channels conda-forge
 conda config --env --add channels robostack-staging
 conda config --env --remove channels defaults
 ```
-8. Now you should see "ros_env" somewhere in your prompt.
+8. Now you should see "ros2_env" somewhere in your prompt.
 9. Install needed packages:
 ```
 mamba install ros-humble-desktop
@@ -30,10 +30,10 @@ mamba install compilers ccache ninja cmake pkg-config make opencv assimp bullet 
 13. `cd ~/catkin_ws` and do `catkin init`
 14. Run `catkin build`. Add `-i` for extra fun
 
-Every time you open a shell, you need to run: `mamba activate ros_env && source ~/catkin_ws/devel/setup.zsh`
+Every time you open a shell, you need to run: `mamba activate ros2_env && source ~/ros2_ws/install/setup.zsh`
 
 Optionally you can add the following line to the end of `~/.zshrc` for a shortcut
 
-`alias mrover="cd ~/catkin_ws/src/mrover && mamba activate ros_env && source ~/catkin_ws/devel/setup.zsh"`
+`alias mrover="cd ~/ros2_ws/src/mrover && mamba activate ros2_env && source ~/catkin_ws/install/setup.zsh"`
 
 After adding and restarting your shell once, you should now be able to run `mrover` from anywhere to navigate to the repository, activate the virtual environment and source the setup script.
