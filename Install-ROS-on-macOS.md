@@ -22,7 +22,7 @@ conda config --env --remove channels defaults
 9. Install needed packages:
 ```
 mamba install ros-humble-desktop
-mamba install compilers ccache ninja cmake pkg-config make opencv assimp bullet glfw fmt
+mamba install compilers ccache ninja cmake pkg-config make opencv assimp bullet glfw fmt colcon-common-extensions
 ```
 10. Checkout ali branch containing build scripts: `git checkout ali`
 11. Build dawn: `./scripts/build_dawn.sh`
