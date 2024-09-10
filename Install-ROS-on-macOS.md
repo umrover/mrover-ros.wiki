@@ -12,7 +12,7 @@ Although it is not officially supported, we have had success using RoboStack to 
 6. Ensure you are in the mrover repository: `cd ~/ros2_ws/src/mrover`
 7. Create the virtual environment, activate it, and configure it (it is OK if the last command complains):
 ```
-mamba create python=3.10 -n ros2_env
+mamba create python=3.11 -n ros2_env
 mamba activate ros2_env
 conda config --env --add channels conda-forge
 conda config --env --add channels robostack-staging
@@ -21,14 +21,13 @@ conda config --env --remove channels defaults
 8. Now you should see "ros2_env" somewhere in your prompt.
 9. Install needed packages:
 ```
-mamba install ros-humble-desktop
-mamba install compilers ccache ninja cmake pkg-config make opencv assimp bullet glfw fmt colcon-common-extensions
+mamba install ros-humble-rviz2 ros-humble-ros-base ros-humble-xacro colcon-common-extensions
+mamba install clangxx ccache ninja cmake pkg-config opencv assimp bullet glfw boost
 ```
 10. Checkout ali branch containing build scripts: `git checkout ali`
-11. Build dawn: `./scripts/build_dawn.sh`
+11. Build dawn: `CC=/usr/bin/clang CXX=/usr/bin/clang++ ./scripts/build_dawn.sh`
 12. Install Python dependencies: `pip3 install -e ".[dev]"`
-13. `cd ~/catkin_ws` and do `catkin init`
-14. Run `catkin build`. Add `-i` for extra fun
+13. `cd ~/ros2_ws/src/mrover` and do `./build.sh`
 
 Every time you open a shell, you need to run: `mamba activate ros2_env && source ~/ros2_ws/install/setup.zsh`
 
